@@ -1,10 +1,8 @@
 # How to configure the remoting api
 
-### Client
+## Client
 
-To configure the remoting providers on the client side the program needs a configuration object with all the accessible methods from the server. 
-
-A call to **api.js** will return such a configuration:
+To configure the remoting providers on the client side the program needs a configuration object with all the accessible methods from the server. A call to **api.js** will return such a configuration:
 ```
     <script type="text/javascript" src="action/api.js"></script>
 ```
