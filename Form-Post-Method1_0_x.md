@@ -1,17 +1,16 @@
-# How to configure a method that handles form posts with Version 1.0.x
-
 ## Server
 
 Form post methods need to fulfill some requirements:
 - These annotation are present
-- **@ExtDirectMethod(ExtDirectMethodType.FORM_POST)**
-- @ResponseBody
-- @RequestMapping
+    - `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)`
+    - `@ResponseBody`
+    - `@RequestMapping`
 - The value of the @RequestMapping *method* attribute is RequestMethod.POST
 - The method is a member of a Spring MVC @Controller bean
 - The method returns an instance of [ExtDirectResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponse.html)
 
     
+```
     @Controller
     public class Profile {
     
@@ -29,10 +28,9 @@ Form post methods need to fulfill some requirements:
         ExtDirectResponseBuilder builder = new ExtDirectResponseBuilder(request);
         builder.addErrors(locale, result);
         return builder.build();
-    
-      }
-    
+      }    
     }
+```
 
 Such a method supports all the arguments a normal Spring MVC method does:<br/>
 http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html/mvc.html#mvc-ann-requestmapping-arguments
