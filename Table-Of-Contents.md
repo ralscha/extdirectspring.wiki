@@ -3,6 +3,7 @@
 - [Changelog 1.0.x](Changelog1_0_x)
 - [Migration 1.0 -> 1.1](Migraton1_0_to_1_1)
 - [[Setup Maven]]
+
 - Configuration
     - [Spring XML](ConfigSpringXML)
     - [Spring Java Config]ConfigSpringJava)
