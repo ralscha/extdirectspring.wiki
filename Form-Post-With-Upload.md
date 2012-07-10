@@ -6,7 +6,7 @@ The FORM_POST with upload method handling changed in version 1.1.0.
 Don't forget to configure a multipartResolver in the Spring context file
 and add commons-fileupload and commons-io libraries to the classpath if necessary ([[Setup Maven]]). 
 
-Requirements are the same a [[Form Post Method|normal FORM_POST]] method has.
+Requirements are the same as a [[Form Post Method]] method has.
 
 - These annotation are present
     - `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)`
