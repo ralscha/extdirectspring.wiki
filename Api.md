@@ -1,27 +1,36 @@
 # How to configure the remoting api
 
-## Client
+### Client
 
-To configure the remoting providers on the client side the program needs a configuration object with all the accessible 
-methods from the server. A call to **api.js** will deliver such a configuration. 
+To configure the remoting providers on the client side the program needs a configuration object with all the accessible methods from the server. 
+
+A call to **api.js** will return such a configuration:
+```
     <script type="text/javascript" src="action/api.js"></script>
+```
 *action* must match the *url-pattern* value of the DispatcherSerlvet in web.xml. 
-The output of this call will be created on the fly. api.js returns the output on one line. 
-If you need a more readable output for debugging change the call to **api-debug.js**.
+
+The output of this call will be created on the fly. api.js returns the output on one line. If you need a more readable output for debugging change the call to **api-debug.js**:
+```
     <script type="text/javascript" src="action/api-debug.js"></script>
+```
 
 After the api configuration import add the object to Ext.Direct with the addProvider method.
+
+```
       //Ext JS 3
       Ext.Direct.addProvider(Ext.app.REMOTING_API);
       
       //Ext JS 4.x and Sencha Touch 2
       Ext.direct.Manager.addProvider(Ext.app.REMOTING_API); 
-      
+```
+     
 After this statement the remote methods are accessible from JavaScript.
 
 If there are remoting and polling methods in the configuration it's possible to add the providers
 in one call.
 
+```
       //Ext JS 3
       Ext.Direct.addProvider(Ext.app.REMOTING_API, {
         id : 'messageProvider',
@@ -34,7 +43,7 @@ in one call.
         type: 'polling',
         url: Ext.app.POLLING_URLS.message
       });
-
+```
 
 ### Parameters
 
