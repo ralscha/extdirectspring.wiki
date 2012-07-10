@@ -16,7 +16,7 @@
 
 ## 1.1.1 - June 13, 2012
 
-- Added the method ExtDirectResponseBuilder.setException(Exception exception). This method creates an *exception* response. Primarly used for implementations of [HandlerExceptionResolver](http://static.springsource.org/spring/docs/3.0.x/api/org/springframework/web/servlet/HandlerExceptionResolver.html). Needed for exception handling of **FORM_POST** methods. This is possible with 1.0.x but was forgotten to implement in 1.1.0
+- Added the method ExtDirectResponseBuilder.setException(Exception exception). This method creates an *exception* response. Primarly used for implementations of [HandlerExceptionResolver](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/servlet/HandlerExceptionResolver.html). Needed for exception handling of **FORM_POST** methods. This is possible with 1.0.x but was forgotten to implement in 1.1.0
 
 - Fix for [Issue 32](../issues/32). Bug introduced with version 1.1.0 and it looks like it only appears with JDK-based proxies. The afterPropertiesSet (InitializingBean) method of RouterController was reading all the beans of the application context and got the normal bean instead of the JDK-based proxies. Looks like the afterPropertiesSet is running before the proxy bean post processor. Now the registration of the methods happens in the bean `ch.ralscha.extdirectspring.controller.MethodRegistrar` after receiving the `ContextRefreshedEvent`. At this point everything in the application context is proxied.
 

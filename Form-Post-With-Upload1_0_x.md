@@ -12,7 +12,7 @@ Requirements are a bit different compared to a FormPostMethod.
 - The method is a member of a Spring MVC @Controller bean
 - The method has to write the response directly into the response and returns nothing
 
-In addition add a parameter of type [MultipartFile](http://www.rasc.ch/spring/org/springframework/web/multipart/MultipartFile.html) to have access to the uploaded file.
+In addition add a parameter of type [MultipartFile](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html) to have access to the uploaded file.
 
     @Controller
     public class UploadController {

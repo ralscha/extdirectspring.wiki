@@ -2,11 +2,11 @@
 
 ## 1.0.17 - April 30, 2012
 
-- Fix for [Issue 30](http://code.google.com/p/extdirectspring/issues/detail?id=30). @DateTimeFormat where not recognized when the method was proxied (e.g. Spring-Security @PreAuthorize)
+- Fix for [Issue 30](../issues/30). @DateTimeFormat where not recognized when the method was proxied (e.g. Spring-Security @PreAuthorize)
 
 ## 1.0.16 - March 31, 2012
 
-- Fix for [Issue 29](http://code.google.com/p/extdirectspring/issues/detail?id=29). The errors object in the response from a FORM_POST method now always contains the errors for the field inside an array. This makes it possible to send more than one error back for one specific field.
+- Fix for [Issue 29](../issues/29). The errors object in the response from a FORM_POST method now always contains the errors for the field inside an array. This makes it possible to send more than one error back for one specific field.
    Old: 
 ```
     {"type":"rpc","tid":5,"action":"userService",
@@ -24,8 +24,8 @@
 
 ## 1.0.15 - February 29, 2012
 
-- Fix for [Issue 26](http://code.google.com/p/extdirectspring/issues/detail?id=26). Regression tests failed when test machine use native Locale. Now the test sets the default locale to Locale.US
-- Fix for [Issue 28](http://code.google.com/p/extdirectspring/issues/detail?id=26). Added entryClass to the ExtDirectMethod annotation. This specifies a concrete type of a collection entry if it using an interface.
+- Fix for [Issue 26](../issues/26). Regression tests failed when test machine use native Locale. Now the test sets the default locale to Locale.US
+- Fix for [Issue 28](../issues/28). Added entryClass to the ExtDirectMethod annotation. This specifies a concrete type of a collection entry if it using an interface.
 
 ## 1.0.14 - January 31, 2012
 
@@ -49,7 +49,7 @@
 
 - Updated to Jackson 1.9.1
 
-- Fix [Issue 6](http://code.google.com/p/extdirectspring/issues/detail?id=6) : Ignore beans when getObjectType()/ctx.getType() returns null. For example a FactoryBean that returns null from getObectType()
+- Fix [Issue 6](../issues/6) : Ignore beans when getObjectType()/ctx.getType() returns null. For example a FactoryBean that returns null from getObectType()
 
 - STORE_MODIFY methods are now able to handle single object parameters. Additional to the handling of collection parameters.
 
@@ -69,12 +69,12 @@
 ## 1.0.12 - August 31, 2011
 
 - Fix: Changed scope in pom.xml of org.easytesting.fest-assert library to test. Was runtime in release 1.0.11
-- Fix [Issue 17](http://code.google.com/p/extdirectspring/issues/detail?id=17) : Overriding a generic method generates a overloaded method. The library now handles this case instead of throwing an exception.
-- Fix [Issue 18](http://code.google.com/p/extdirectspring/issues/detail?id=18) : Added a params property in the class [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest). This property contains the parameters of extraParams.
+- Fix [Issue 17](../issues/17) : Overriding a generic method generates a overloaded method. The library now handles this case instead of throwing an exception.
+- Fix [Issue 18](../issues/18) : Added a params property in the class [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest). This property contains the parameters of extraParams.
 
 ## 1.0.11 - July 30, 2011
 
-- Fix [Issue 13](http://code.google.com/p/extdirectspring/issues/detail?id=13) : Allow @ExtDirectMethod to be on a interface method. In previous versions the library couldn't find the names of the parameters. @RequestParam on the other hand has to be on the implementing method. Same behaviour as Spring MVC.
+- Fix [Issue 13](../issues/13) : Allow @ExtDirectMethod to be on a interface method. In previous versions the library couldn't find the names of the parameters. @RequestParam on the other hand has to be on the implementing method. Same behaviour as Spring MVC.
 
 - Fix: When calling store.filter('property', value) (with remoteFilter: true) the library threw an exception. Now it creates a [NumericFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/NumericFilter.html), [BooleanFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/BooleanFilter.html) or a [StringFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/StringFilter.html) depending on the type of the value. [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) contains the list of all the filters.
 
@@ -98,7 +98,7 @@
       filter : [{"type":"list","value":"small,medium","field":"size"}]
 ```
   extdirectspring handles both formats transparently. No special configuration on the client side necessary.
-- Support for [@DateTimeFormat](http://www.rasc.ch/spring/org/springframework/format/annotation/DateTimeFormat.html) and [@NumberFormat](http://www.rasc.ch/spring/org/springframework/format/annotation/NumberFormat.html)
+- Support for [@DateTimeFormat](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/format/annotation/DateTimeFormat.html) and [@NumberFormat](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/format/annotation/NumberFormat.html)
 ```
     @ExtDirectMethod
     	public Map<String, Object> aMethod(@DateTimeFormat(iso = ISO.DATE_TIME) Date aDate, 
@@ -106,7 +106,7 @@
     ...
     }
 ```
-- Added new  [simple mvc example](http://eds.rasc.ch/demo/extjs4/simple/index.html). Based on the [application architecture description](http://www.rasc.ch/ext/docs/index.html#/guide/application_architecture) from the api doc.
+- Added new [simple mvc example](http://eds.rasc.ch/demo/extjs4/simple/index.html). Based on the [application architecture description](http://www.rasc.ch/ext/docs/index.html#/guide/application_architecture) from the api doc.
 
 ## 1.0.9 - May 29, 2011
 
@@ -129,7 +129,7 @@
 
 - Library is now able to handle single object or array request for STORE_MODIFY methods. It's no longer necessary to specify *listful* or *allowSingle* in the DirectStore configuration.
 
-- Move the ObjectMapper instances from ExtDirectSpringUtil into a new Spring managed bean (ch.ralscha.extdirectspring.util.JsonHandler). Fix for [Issue 11](http://code.google.com/p/extdirectspring/issues/detail?id=11)
+- Move the ObjectMapper instances from ExtDirectSpringUtil into a new Spring managed bean (ch.ralscha.extdirectspring.util.JsonHandler). Fix for [Issue 11](../issues/11)
 
 - Added synchronizeOnSession to the configuration object. If true execution of all methods (except FORM_POST methods) is synchronized on the session object. To serialize parallel invocations from the same client. Allows to work with session objects in a thread safe manner.
 ```
@@ -152,7 +152,7 @@
 
 - Added sorters collections to the [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) class. Ext JS 4 is able to send multiple sort informations in a direct request. The sorters collections contains an instance of [SortInfo](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/SortInfo.html) for every sent sort data. A Ext JS 3.x client only sends one sort column and information is stored in the *sort* and *dir* fields. The library adds a SortInfo instance to the sorters collection in this case. It's recommended to use the sorters collection, this way the Spring service works with both versions.
 
-- Fix [Issue 10](http://code.google.com/p/extdirectspring/issues/detail?id=10): Changed the signature of the RouterController.router method. This way StringHttpMessageConverter is no longer processing the request. Requests and (as before) responses go through MappingJacksonHttpMessageConverter. StringHttpMessageConverter has problems with character encoding because he defaults to ISO-8859-1 if the http request header does not contain a charset parameter, but the request data is encoded with UTF-8.
+- Fix [Issue 10](../issues/10): Changed the signature of the RouterController.router method. This way StringHttpMessageConverter is no longer processing the request. Requests and (as before) responses go through MappingJacksonHttpMessageConverter. StringHttpMessageConverter has problems with character encoding because he defaults to ISO-8859-1 if the http request header does not contain a charset parameter, but the request data is encoded with UTF-8.
 
 - Refactored the conversion support and fixed an if statement that was never called. Now if the source and target type are the same no conversion occures. If the Spring conversionService is able to convert the object it will convert it. In all other cases the ObjectMapper.convertValue tries to convert the value.
 
@@ -185,7 +185,7 @@
           }
     });
 ```
-- New way to configure exception messages in response json. See [ConfigureExceptionMessage](http://code.google.com/p/extdirectspring/wiki/ConfigureExceptionMessage) for an example.
+- New way to configure exception messages in response json. See [[Configuration]] for a description.
 
 
 ## 1.0.6 - January 29, 2011
@@ -209,7 +209,7 @@
 - Spring 3.0.5
 - Jackson 1.6.2
 - Backward incompatible change: Response of a STORE_READ method is now always wrapped in an ExtDirectStoreResponse object. Change root: '' in DirectStore config to root: 'records'
-- Fix [Issue 6](http://code.google.com/p/extdirectspring/issues/detail?id=6): ApiController does support abstract beans in the ApplicationContext
+- Fix [Issue 6](../issues/6): ApiController does support abstract beans in the ApplicationContext
 - Add new [ExtDirectRawJsonStoreResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectRawJsonStoreResponse.html) class. You can use this class as a reponse to a DirectStore request if the data is already in json format (e.g. result of a MongoDB query).
 
 ## 1.0.3 - October 17, 2010
@@ -226,7 +226,7 @@
 - Support for Grid Filtering. New demo http://eds.rasc.ch/demo/extjs3/gridfilter.html
 - New demo with Pivot and DirectStore: http://eds.rasc.ch/demo/extjs3/pivot.html
 - New demos with GridPanel and Grouping: http://eds.rasc.ch/demo/extjs3/total.html and http://eds.rasc.ch/demo/extjs3/hybrid.html
-- Fix [Issue 2](http://code.google.com/p/extdirectspring/issues/detail?id=2): Recognize @RequestMapping on class level
+- Fix [Issue 2](../issues/2): Recognize @RequestMapping on class level
 - Spring 3.0.4
 
 ## 1.0.1 - July 23, 2010

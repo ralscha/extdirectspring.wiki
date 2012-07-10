@@ -47,8 +47,8 @@ Server object parameters may be added in any order.
 The client does not see these server object parameters and calls the 
 **doSomething** method like this `testAction.doSomething(1, 2, 3, callback);`
 
-The library also supports [@DateTimeFormat](http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/format/annotation/DateTimeFormat.html) 
-and [@NumberFormat](http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/format/annotation/NumberFormat.html) 
+The library also supports [@DateTimeFormat](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/format/annotation/DateTimeFormat.html) 
+and [@NumberFormat](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/format/annotation/NumberFormat.html) 
 annotation. 
 
       @ExtDirectMethod

@@ -15,7 +15,7 @@ Requirements are the same as a [[Form Post Method]] method has.
 - The method is a member of a Spring MVC @Controller bean
 - The method returns nothing (void) and has to write the response with the help of [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
 
-In addition add one or more parameter(s) of type [MultipartFile](http://www.rasc.ch/spring/org/springframework/web/multipart/MultipartFile.html) to have access to the uploaded file(s).
+In addition add one or more parameter(s) of type [MultipartFile](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html) to have access to the uploaded file(s).
 
     @Controller
     public class UploadController {
