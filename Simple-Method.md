@@ -57,7 +57,6 @@ annotation besides the parameters.
       }
 
 
-----
 ## Client
 
 The name of the Spring bean is the action name on the client side. 
@@ -109,7 +108,7 @@ A program can simply listen to this events by adding listeners to the Ext.direct
       Ext.direct.Manager.on('exception', function(e) {	
         //do something here
       });	
-----
+
 ## Examples
 
 - http://eds.rasc.ch/demo/extjs3/simple.html
