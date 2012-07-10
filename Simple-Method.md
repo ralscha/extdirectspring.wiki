@@ -60,13 +60,13 @@ annotation besides the parameters.
 ## Client
 
 The name of the Spring bean is the action name on the client side. 
-This statement **{{{testAction.doEcho('ping', callback)}}}** will call the method *doEcho* in the 
-Spring bean *testAction* on the server. 
+This statement **`testAction.doEcho('ping', callback)`** will call the method *doEcho* in the 
+Spring bean **testAction** on the server. 
 Calls from the client are always asynchronous therefore they need a callback function, 
 that gets called when the server returns a result. The callback function is the 
 parameter after the values in the method call. If the server method does not have any parameters the 
-callback is the only parameter **{{{testAction.anotherAction(callback)}}}**. As the last parameter it's
-possible to specify the scope in which the callback should run in: **{{{testAction.doSomething(1, 2, 3, callback, this)}}}**.
+callback is the only parameter **`testAction.anotherAction(callback)`**. As the last parameter it's
+possible to specify the scope in which the callback should run in: **`testAction.doSomething(1, 2, 3, callback, this)`**.
 
 The order and number of the parameters is important and has to match the method signature on the 
 server side (without the server objects). 
@@ -79,6 +79,7 @@ omit the callback function.
       var callback = function(result, e) {
         // do something with the result
       }; 
+
 The function is called when the server returns a result or throws an exception. A Ext.Direct callback function is called with two arguments:
 - **result** - this argument contains the data the server method returned
 - **e** - is a Ext.Direct.RemotingEvent (Ext JS 3) or Ext.direct.RemotingEvent (Ext JS 4.x and Sencha Touch 2)
