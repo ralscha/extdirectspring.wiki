@@ -1,9 +1,9 @@
 The FORM_POST with upload method handling changed in version 1.1.0. 
-[Here](FormPostWithUpload1_0_x) you find the documentation if you use this kind of FORM_POST methods with version 1.0.x.
+[Here](Form Post With Upload1_0_x) you find the documentation if you use this kind of FORM_POST methods with version 1.0.x.
 
 ## Server
 
-Don't forget to configure a multipartResolver in the Spring context file ([bc70543a2ea1672a7d72b35f3c165dce)
+Don't forget to configure a multipartResolver in the Spring context file
 and add commons-fileupload and commons-io libraries to the classpath if necessary ([[Setup Maven]]). 
 
 Requirements are the same a [[Form Post Method|normal FORM_POST]] method has.
