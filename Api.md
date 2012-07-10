@@ -45,8 +45,8 @@ api.js supports these query parameters:
 <table>
   <tr><td>apiNs</td><td>Namespace the remoting api variable will be created in</td><td>Defaults to Ext.app</td></tr>
   <tr><td>actionNs</td><td>Namespace the action beans will be created in</td><td>Defaults to the browser global scope</td></tr>
-  <tr><td>remotingApiVar</td><td>Name of the remoting api variable</td><td>Defaults to _REMOTING_API_</td></tr>
-  <tr><td>pollingUrlsVar</td><td>Name of the variable which contains the polling URLs</td><td>Defaults to _POLLING_URLS_</td></tr>
+  <tr><td>remotingApiVar</td><td>Name of the remoting api variable</td><td>Defaults to REMOTING_API</td></tr>
+  <tr><td>pollingUrlsVar</td><td>Name of the variable which contains the polling URLs</td><td>Defaults to POLLING_URLS</td></tr>
   <tr><td>group</td><td>Name of one or more api groups. Multiple groups separated with comma</td><td>Defaults to empty</td></tr>
   <tr><td>fullRouterUrl</td><td>true or false. If true the URL property contains the full router URL</td><td>Defaults to false</td></tr>
 </table>
@@ -56,6 +56,7 @@ api.js supports these query parameters:
     <script type="text/javascript" src="action/api.js?apiNs=RemoteNs&actionNs=MyApp&remotingApiVar=REMOTEAPI&pollingUrlsVar=POLLURLS"></script>
 
 The example above will create a RemoteNs.REMOTEAPI variable:
+
     //Ext JS 3
     Ext.Direct.addProvider(RemoteNs.REMOTEAPI);
     
@@ -63,9 +64,11 @@ The example above will create a RemoteNs.REMOTEAPI variable:
     Ext.direct.Manager.addProvider(RemoteNs.REMOTEAPI); 
 
 Actions are part of the MyApp namespace: 
+
       MyApp.testAction.doEcho('test', function(result, e){...});  
 
 Polling URLs are part of the POLLURLS object:  
+
     //Ext JS 3
     Ext.Direct.addProvider({
       type: 'polling',
