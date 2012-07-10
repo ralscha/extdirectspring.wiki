@@ -10,9 +10,9 @@ Every donation is **very much appreciated**.
 
 If you have some spare time then there is no better way to help an open source project than to get involved at one level or another. Contributions are very much appreciated and needed in any of the following ways:
 
-- Help diagnose and [report problems](http://code.google.com/p/extdirectspring/issues/list)
-- Suggest fixes by [sending in patches](http://code.google.com/p/extdirectspring/issues/list)
-- Improve the [code](http://code.google.com/p/extdirectspring/source/checkout)
+- Help diagnose and [report problems](https://github.com/ralscha/extdirectspring/issues)
+- Suggest fixes by [sending in patches](https://github.com/ralscha/extdirectspring/issues)
+- Improve the [code](https://github.com/ralscha/extdirectspring)
 - Help with unit and end-to-end testing
 - Provide peer support on our [forum](http://groups.google.com/group/extdirectspring) or on the [Sencha forum](http://www.sencha.com/forum/forumdisplay.php?47-Ext.Direct).
 - Publish an article on your blog (send the link) to educate others regarding some aspect of the project
