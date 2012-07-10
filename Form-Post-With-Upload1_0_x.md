@@ -30,8 +30,7 @@ In addition add a parameter of type [MultipartFile](http://www.rasc.ch/spring/or
     }
 
 The class ExtDirectResponseBuilder helps building the response. The handler has to call 
-[ExtDirectResponseBuilder.buildAndWriteUploadResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html#buildAndWriteUploadResponse(javax.servlet.http.HttpServletResponse)) 
-at the end of the method to write the response into the output stream of HttpServletResponse.
+`ExtDirectResponseBuilder.buildAndWriteUploadResponse` at the end of the method to write the response into the output stream of HttpServletResponse.
 
 
 ## Client Ext JS 3.x
