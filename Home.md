@@ -15,9 +15,9 @@
   - [[Simple Named Parameter Method]]
   - [[Polling Method]]
   - DirectStore
-    - [[Store Read Method]]
-    - [[Store Modify Method]]
-    - [[Tree Load Method]]
+      - [[Store Read Method]]
+      - [[Store Modify Method]]
+      - [[Tree Load Method]]
   - Form
     - [[Form Load Method]]
     - [[Form Post Method]]
