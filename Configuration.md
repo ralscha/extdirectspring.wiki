@@ -13,7 +13,6 @@ The three properties **timeout**, **maxRetries** and **enableBuffer** configure 
 A call to api.js is sending these parameters, if specified, to the client as part of the remoting configuration. 
 
 Example output of a call to api-debug.js with the above configuration present in the Spring context.
-    Ext.ns('Ext.app');
     
     Ext.app.REMOTING_API = {
       "url" : "/controller/router",
