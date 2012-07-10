@@ -11,7 +11,7 @@
     - [[Api]]
     - [[Configuration]]
 - Server Methods
-  - [[Simple Method|Simple]]
+  - [[Simple Method]]
   - [[Simple Named Parameter Method|Simple Named Parameter]]
   - [[Polling Method|Polling]]
   - DirectStore
