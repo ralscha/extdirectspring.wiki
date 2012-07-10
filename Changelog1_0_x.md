@@ -30,17 +30,19 @@
 ## 1.0.14 - January 31, 2012
 
 - Added timeout, maxRetries and enableBuffer to the configuration object. [Description about these properties](http://docs.sencha.com/ext-js/4-0/#!/api/Ext.direct.RemotingProvider)
-
+```
          <bean id="extDirectSpringConfiguration" 
           class="ch.ralscha.extdirectspring.controller.Configuration" 
           p:timeout="12000" p:maxRetries="10" p:enableBuffer="false"/>
+```
 
 ## 1.0.13 - October 31, 2011
 
 - Enhancement: Allow api requests to ask for multiple groups (separated with comma)
 ```  
     /controller/api.js?group=group1,group2,group3
-```  
+```
+
 - Enhancement: Allow a method to be in multiple groups
 ```   
     ExtDirectMethod(group = "group1,group2,group3")
