@@ -20,17 +20,13 @@ Form post methods need to fulfill some requirements:
                                   HttpServletResponse response, 
                                   @Valid BasicInfo basicInfo, 
                                   BindingResult result) {
-    
         if (!result.hasErrors()) {
           if (basicInfo.getEmail().equals("aaron@extjs.com")) {
             result.rejectValue("email", null, "email already taken");
           }
         }
-    
         ExtDirectResponseBuilder.create(request, response).addErrors(result).buildAndWrite();
-    
       }
-    
     }
 
 Such a method supports all the arguments a normal Spring MVC method does:<br/>
