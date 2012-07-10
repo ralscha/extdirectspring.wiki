@@ -1,34 +1,30 @@
-# How to configure the remoting api
-
 ## Client
 
 To configure the remoting providers on the client side the program needs a configuration object with all the accessible methods from the server. A call to **api.js** will return such a configuration:
-```
+
     <script type="text/javascript" src="action/api.js"></script>
-```
+
 *action* must match the *url-pattern* value of the DispatcherSerlvet in web.xml. 
 
 The output of this call will be created on the fly. api.js returns the output on one line. If you need a more readable output for debugging change the call to **api-debug.js**:
-```
+
     <script type="text/javascript" src="action/api-debug.js"></script>
-```
+
 
 After the api configuration import add the object to Ext.Direct with the addProvider method.
 
-```
       //Ext JS 3
       Ext.Direct.addProvider(Ext.app.REMOTING_API);
       
       //Ext JS 4.x and Sencha Touch 2
       Ext.direct.Manager.addProvider(Ext.app.REMOTING_API); 
-```
+
      
 After this statement the remote methods are accessible from JavaScript.
 
 If there are remoting and polling methods in the configuration it's possible to add the providers
 in one call.
 
-```
       //Ext JS 3
       Ext.Direct.addProvider(Ext.app.REMOTING_API, {
         id : 'messageProvider',
@@ -41,9 +37,8 @@ in one call.
         type: 'polling',
         url: Ext.app.POLLING_URLS.message
       });
-```
 
-### Parameters
+###Parameters
 
 api.js supports these query parameters:
 
@@ -56,7 +51,7 @@ api.js supports these query parameters:
   <tr><td>fullRouterUrl</td><td>true or false. If true the URL property contains the full router URL</td><td>Defaults to false</td></tr>
 </table>
 
-**Example**
+####Example
 
     <script type="text/javascript" src="action/api.js?apiNs=RemoteNs&actionNs=MyApp&remotingApiVar=REMOTEAPI&pollingUrlsVar=POLLURLS"></script>
 
@@ -89,7 +84,7 @@ Polling URLs are part of the POLLURLS object:
 If an application consists of multiple HTML pages and the JavaScript code does not need to access all 
 server methods on every page, its possible to group the methods and expose only a subset of the server methods on a certain page.
 
-** Example **<br/>
+###Example
 There are two server methods available and we only want to call the first method on one page and the second method on another page.
 
 First thing to do is adding an attribute *group* to the **@ExtDirectMethod** annotation. 
@@ -105,15 +100,17 @@ First thing to do is adding an attribute *group* to the **@ExtDirectMethod** ann
         ...
       }
     }
-A method can be part of more than one group. The group names have to be separated with a comma
-      @ExtDirectMethod(group = "group3,group4,group5")
+
+A method can be part of more than one group. The group names have to be separated with a comma `@ExtDirectMethod(group = "group3,group4,group5")`
 
 On the first HTML page we add this script tag. The api.js will only import the configuration for the multiply method.
+    
     <script type="text/javascript" src="action/api.js?group=group1"></script>
 
 And on the second page we use this script tag. That call will only import the doEcho method.
+
     <script type="text/javascript" src="action/api.js?group=group2"></script>
 
-The query parameter *group* can request more than one group. 
-The following example imports both methods into the code.
+The query parameter *group* can request more than one group. The following example imports both methods into the code.
+
     <script type="text/javascript" src="action/api.js?group=group1,group2"></script>
