@@ -13,7 +13,7 @@ Requirements are the same as a [[Form Post Method]] method has.
     - `@RequestMapping`
 - The value of the @RequestMapping _method_ attribute is RequestMethod.POST
 - The method is a member of a Spring MVC @Controller bean
-- The method returns nothing (void) and has to write the response with the help of [http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html ExtDirectResponseBuilder](Config SpringXML],).
+- The method returns nothing (void) and has to write the response with the help of [http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html].
 
 In addition add one or more parameter(s) of type [MultipartFile](http://www.rasc.ch/spring/org/springframework/web/multipart/MultipartFile.html) to have access to the uploaded file(s).
 
