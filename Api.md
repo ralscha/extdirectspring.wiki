@@ -43,7 +43,7 @@ in one call.
 api.js supports these query parameters:
 
 <table>
-  <tr><td>apiNs</td><td>Namespace the remoting api variable will be created in</td><td>Defaults to *Ext.app*</td></tr>
+  <tr><td>apiNs</td><td>Namespace the remoting api variable will be created in</td><td>Defaults to Ext.app</td></tr>
   <tr><td>actionNs</td><td>Namespace the action beans will be created in</td><td>Defaults to the browser global scope</td></tr>
   <tr><td>remotingApiVar</td><td>Name of the remoting api variable</td><td>Defaults to _REMOTING_API_</td></tr>
   <tr><td>pollingUrlsVar</td><td>Name of the variable which contains the polling URLs</td><td>Defaults to _POLLING_URLS_</td></tr>
