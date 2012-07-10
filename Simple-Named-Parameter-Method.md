@@ -30,7 +30,7 @@ Calling named parameter methods only works if the code is compiled with debug st
 
 The library then reads the names of the parameters from the @RequestParam annotation. The annotation has precedence. The library always takes the parameter from @RequestParam if it exists, even when debug informations are available.
 
-Like [[Simple Named Remote Method]] named parameter methods supports these sever objects:
+Like [[Simple Method]]s, named parameter methods supports these sever objects:
 
 - **HttpServletResponse**
 - **HttpServletRequest**
