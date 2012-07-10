@@ -13,7 +13,7 @@ To make a server method accessible it needs to be annotated with **@ExtDirectMet
       public long multiply(long num) {
         return num * 8;
       }
-    
+    }
 
 and then call the method from JavaScript
 
