@@ -9,19 +9,17 @@
 - Fix for [Issue 29](http://code.google.com/p/extdirectspring/issues/detail?id=29). The errors object in the response from a FORM_POST method now always contains the errors for the field inside an array. This makes it possible to send more than one error back for one specific field.
    Old: 
 
-{"type":"rpc","tid":5,"action":"userService",
-"method":"userFormPost",
-"result":{"errors":{"email":"Email already taken",
-"userName":"Username already taken"},"success":false}}
+    {"type":"rpc","tid":5,"action":"userService",
+     "method":"userFormPost",
+     "result":{"errors":{"email":"Email already taken",
+     "userName":"Username already taken"},"success":false}}
 
    New:
 
-{"type":"rpc","tid":5,"action":"userService",
-"method":"userFormPost",
-"result":{"errors":{"email":[already taken"]("Email),
-"userName":[already taken","a second error"]("Username)},"success":false}}
-
-
+    {"type":"rpc","tid":5,"action":"userService",
+     "method":"userFormPost",
+     "result":{"errors":{"email":[already taken"]("Email),
+     "userName":[already taken","a second error"]("Username)},"success":false}}
 
 ## 1.0.15 - February 29, 2012
 
@@ -31,6 +29,7 @@
 ## 1.0.14 - January 31, 2012
 
 - Added timeout, maxRetries and enableBuffer to the configuration object. [Description about these properties](http://docs.sencha.com/ext-js/4-0/#!/api/Ext.direct.RemotingProvider)
+
          <bean id="extDirectSpringConfiguration" 
           class="ch.ralscha.extdirectspring.controller.Configuration" 
           p:timeout="12000" p:maxRetries="10" p:enableBuffer="false"/>
@@ -61,7 +60,6 @@
 
 	}
    
-
     If the client is able to send one or many records you have to use a collection. For example a Store with autoSync=false and the user changes one or more records before he starts a manual sync.
    
 	@ExtDirectMethod(ExtDirectMethodType.STORE_MODIFY)
@@ -92,9 +90,13 @@
 ## 1.0.10 - June 30, 2011
 
 - Default data format for list filter in Ext JS 4.0.2 is now a json array:
+
       filter : [{"type":"list","value":["small","medium"],"field":"size"}]
+
   Ext JS 4.0.1 and Ext JS 3.x use the comma separated format
+
       filter : [{"type":"list","value":"small,medium","field":"size"}]
+
   extdirectspring handles both formats transparently. No special configuration on the client side necessary.
 - Support for [@DateTimeFormat](http://www.rasc.ch/spring/org/springframework/format/annotation/DateTimeFormat.html) and [@NumberFormat](http://www.rasc.ch/spring/org/springframework/format/annotation/NumberFormat.html)
 
