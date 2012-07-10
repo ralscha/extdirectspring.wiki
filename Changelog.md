@@ -26,8 +26,8 @@
 - Spring 3.0.7 is now the minimum requirement. Apart from that the library should still work with Java 1.5 and Servlet 2.4.
   
 - Removed deprecated code:
-- ExtDirectMethodType.TREE_LOADER. Replace it with ExtDirectMethodType.TREE_LOAD
-- Removed autowiring of Map "extDirectSpringExceptionToMessage". Replace it with a "extDirectSpringConfiguration" bean. [[Configuration]]
+  - ExtDirectMethodType.TREE_LOADER. Replace it with ExtDirectMethodType.TREE_LOAD
+  - Removed autowiring of Map "extDirectSpringExceptionToMessage". Replace it with a "extDirectSpringConfiguration" bean. [[Configuration]]
   
 - The library writes JSON into the response with the help of the JsonHandler bean.
     It no longer uses the MappingJacksonHttpMessageConverter from Spring. 
@@ -57,5 +57,4 @@
 ```
 
 ----
-
 [Changelog for older version 1.0.x](Changelog1_0_x)
