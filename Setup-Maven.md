@@ -1,5 +1,3 @@
-# How to add ExtDirectSpring to a Maven project
-
 ## Release
 
 Adding **ExtDirectSpring** to a Maven project needs the following dependency configuration. 
@@ -39,6 +37,7 @@ Snapshots are available from the Sonatype repository.
 ## Additional libraries
 
 For file uploads these two libraries are necessary if the project is running on a Servlet 2.5 server:
+
       <dependency>
         <groupId>commons-fileupload</groupId>
         <artifactId>commons-fileupload</artifactId>
