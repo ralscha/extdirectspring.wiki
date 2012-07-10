@@ -10,7 +10,7 @@
 
 - Fix for writing output in the classes [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) and [ApiController](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/ApiController.html). The library used getBytes() but that does not work if the application is running on a platform where the default character set is not UTF-8. Now both classes use getBytes("UTF-8").
 
-- Fix for Issue 32. Added method **setSuccess(boolean flag)** to the class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
+- Fix for [Issue 32](issues/32). Added method **setSuccess(boolean flag)** to the class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
 
 - Added code that wraps the result of a **TREE_LOAD** method in a collection if it's not already a collection or an array.
 
