@@ -21,6 +21,7 @@
      "result":{"errors":{"email":[already taken"]("Email),
      "userName":[already taken","a second error"]("Username)},"success":false}}
 ```
+
 ## 1.0.15 - February 29, 2012
 
 - Fix for [Issue 26](http://code.google.com/p/extdirectspring/issues/detail?id=26). Regression tests failed when test machine use native Locale. Now the test sets the default locale to Locale.US
