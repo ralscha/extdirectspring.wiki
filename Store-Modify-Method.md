@@ -1,8 +1,6 @@
-# How to configure a method that handles a create/update/destroy request of a DirectStore
-
 ## Server
 
-**Create/Update**
+####Create/Update
 
 A method that handles create and update requests from a DirectStore is is annotated 
 with **@ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)**. 
@@ -44,9 +42,7 @@ In this case the server only get's one record at a time.
 The single object method is also appropriate if there is no store and the methods save() and destroy() from the Model class are used.
 
 
-**Destroy**<br/>
-
-*Ext JS 3.x*<br/>
+####Destroy Ext JS 3.x
 
 Compared to create and update methods a destroy method only receives a collection with the ids and returns a collection with ids.
 
@@ -64,7 +60,7 @@ Compared to create and update methods a destroy method only receives a collectio
 
 The method can veto the destroy request by returning an empty collection.
 
-*Ext JS 4.x and Sencha Touch 2*<br/>
+####Destroy Ext JS 4.x and Sencha Touch 2
 
 The way destroy methods work changed with Ext JS 4.x. The client now sends the whole object to the server 
 like in the Create and Update methods. It also looks like there is no way to veto the destry method any more. 
@@ -79,20 +75,17 @@ on the client side, as long he's not reloading the data.
       }
     }
 
-----
+
 ## Client Ext JS 3.x
 
 On the client we need a instance of a JsonWriter. The *listful* property of the JsonWriter must be set to true. This way the writer always sends a list to the server even if there is only one insert, update or destroy record. Also the *encode* property  must have the value false. If the *writeAllFields* is true all fields of a record will be sent to the server, if false only changed fields are transmitted. 
 
-      
       var writer = new Ext.data.JsonWriter( {
         writeAllFields: true,
         listful: true,
         encode: false
       });
     
-
-
 The create/read/update/delete methods are specified in the api configuration. 
 
       var directStore = new Ext.data.DirectStore( {
@@ -143,13 +136,11 @@ but I prefer to create the model and the store class separately.
       model : 'Person'
     });
 
-----
+
 ## Examples
 
 - http://eds.rasc.ch/demo/extjs3/grid.html
-  
 - http://eds.rasc.ch/demo/extjs4/rowedit.html
 - http://eds.rasc.ch/demo/extjs4/roweditpaging.html
-  
 - http://eds.rasc.ch/demo/extjs41/rowedit.html
 - http://eds.rasc.ch/demo/extjs41/roweditpaging.html
