@@ -42,19 +42,19 @@
 - FORM_POST handling changed. These methods now must have a return type of void and no longer need the @ResponseBody annotation.
     With the help of ExtDirectResponseBuilder has to be created and written into the response. 
     There is no longer a difference between methods with and without file upload. 
-```java        
+
     ExtDirectResponseBuilder.create(servletRequest, servletResponse)
        .addResultProperty("key", value)
        .addErrors(...)
 	   .buildAndWrite(); 
-```
+
     OR
-```java    
+
     ExtDirectResponseBuilder builder = new ExtDirectResponseBuilder(servletRequest, servletResponse);
     builder.addResultProperty("key", value);
     builder.addErrors(...);
     builder.buildAndWrite(); 
-```
+
 
 ----
 [Changelog for older version 1.0.x](Changelog1_0_x)
