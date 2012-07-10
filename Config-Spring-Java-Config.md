@@ -1,10 +1,7 @@
-# How to setup ExtDirectSpring with Spring JavaConfig
+A setup with JavaConfig still needs the DispatcherServlet described [here](Config-SpringXML).
 
-A setup with JavaConfig still needs the DispatcherServlet 
-described [here](ConfigSpringXML).
-
-The rest of the configuration is a translation of the 
-[XML Setup](ConfigSpringXML). 
+The rest of the configuration is a *translation* of the 
+[XML Setup](Config-SpringXML). 
 
     @Configuration
     @EnableWebMvc
@@ -21,17 +18,13 @@ The rest of the configuration is a translation of the
       //some more configuration
     }
 
-The MultipartResolver is only needed for file uploads. The CommonsMultipartResolver
-needs two additional libraries (commons-fileupload and commons-io)
+The MultipartResolver is only needed for file uploads. The CommonsMultipartResolver needs two additional libraries (commons-fileupload and commons-io)
 
-On a Servlet 3.0 container you could use the StandardServletMultipartResolver.
-The two libraries commons-fileupload and commons-io are no longer needed.
+On a Servlet 3.0 container you could use the StandardServletMultipartResolver. The two libraries commons-fileupload and commons-io are no longer needed.
 
       @Bean
       public MultipartResolver multipartResolver() {
         return new StandardServletMultipartResolver();
       }
 
-If you use this configuration don't forget to enable multipart 
-support on the DispatcherServlet ({{{<multipart-config />}}}). See 
-[XML Setup](ConfigSpringXML).
+If you use this configuration don't forget to enable multipart support on the DispatcherServlet (`<multipart-config />`). See [XML Setup](Config-SpringXML).
