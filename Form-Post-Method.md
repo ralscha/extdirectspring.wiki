@@ -12,7 +12,7 @@ Form post methods need to fulfill some requirements:
 - The method returns nothing (void) and has to write the response with the help of [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
 
 
-
+```
     @Controller
     public class Profile {
     
@@ -30,7 +30,7 @@ Form post methods need to fulfill some requirements:
         ExtDirectResponseBuilder.create(request, response).addErrors(result).buildAndWrite();
       }
     }
-
+```
 Such a method supports all the arguments a normal Spring MVC method does:<br/>
 http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html/mvc.html#mvc-ann-requestmapping-arguments
 
