@@ -27,7 +27,7 @@
   
 - Removed deprecated code:
   - ExtDirectMethodType.TREE_LOADER. Replace it with **ExtDirectMethodType.TREE_LOAD**
-  - Removed autowiring of Map "extDirectSpringExceptionToMessage". Replace it with a "extDirectSpringConfiguration" bean. [[Configuration]]
+  - Removed autowiring of Map *extDirectSpringExceptionToMessage*. Replace it with a **extDirectSpringConfiguration** bean. [[Configuration]]
   
 - The library writes JSON into the response with the help of the **JsonHandler** bean. It no longer uses the MappingJacksonHttpMessageConverter from Spring. There is a new config parameter **streamResponse** that specifies if the Jackson ObjectMapper should write the response directly into the response without setting the http header Content-Length (true) or first write the response into an internal buffer, set the Content-Length header and write the JSON into the Servlet response (false, default).
   
