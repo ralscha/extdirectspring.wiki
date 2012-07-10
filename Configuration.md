@@ -1,13 +1,12 @@
 With the class [ch.ralscha.extdirectspring.controller.Configuration](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/Configuration.html) 
 it is possible to tweak different aspects of ExtDirectSpring.
 
-
 ## RemotingProvider Configuration
 
 The three properties **timeout**, **maxRetries** and **enableBuffer** configure a RemotingProvider.
 [Description about these properties](http://docs.sencha.com/ext-js/4-0/#!/api/Ext.direct.RemotingProvider).
 
-         <bean id="extDirectSpringConfiguration" 
+    <bean id="extDirectSpringConfiguration" 
           class="ch.ralscha.extdirectspring.controller.Configuration" 
           p:timeout="12000" p:maxRetries="10" p:enableBuffer="false"/>
 
@@ -41,8 +40,7 @@ This is useful when the server method needs to manipulate session objects.
           class="ch.ralscha.extdirectspring.controller.Configuration" 
           p:synchronizeOnSession="true"
 
-Instead of globally turn on this feature every method can individually specify the synchronizeOnSession with the @ExtDirectMethod
-annotation.
+Instead of globally turn on this feature every method can individually specify the synchronizeOnSession with the @ExtDirectMethod annotation.
 
     @ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY, synchronizeOnSession=true)
     public List<User> create(List<User> newUsers) {
@@ -71,8 +69,8 @@ back to the client. *message* contains the text "Server Error" and *type* the te
       }
     ]
 
-To tweak this behavior add a bean with id *extDirectSpringConfiguration* and type 
-*ch.ralscha.extdirectspring.controller.Configuration* to the Spring context.
+To tweak this behavior add a bean with id **extDirectSpringConfiguration** and type 
+[ch.ralscha.extdirectspring.controller.Configuration](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/Configuration.html) to the Spring context.
 
     <context:component-scan base-package="ch.ralscha.extdirectspring" />
     <mvc:annotation-driven />
@@ -101,7 +99,7 @@ To tweak this behavior add a bean with id *extDirectSpringConfiguration* and typ
   <tr><td>exceptionToMessage</td><td>Mapping from exception class (key) to message (value)</td><td>Default: empty</td></tr>
 </table>
 
-Rules for response field *message*:
+Rules for response field **message**:
 
 1. If there is a mapping for the exception in exceptionToMessage and the value is not null send this value.
 1. If there is a mapping for the exception in exceptionToMessage and the value is null send exception.getMessage().
