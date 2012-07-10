@@ -6,7 +6,7 @@
 - [Migration 1.0 -> 1.1](wiki/Migraton1_0_to_1_1)
 - [[Setup Maven]]
 - Configuration
-    - [Spring XML](wiki/ConfigSpringXML)
+    - [Spring XML](wiki/Config-SpringXML)
     - [Spring Java Config](wiki/Config-Spring-Java-Config)
     - [[Api]]
     - [[Configuration]]
