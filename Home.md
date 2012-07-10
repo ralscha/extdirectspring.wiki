@@ -3,13 +3,13 @@
 - [[Introduction]]
 - [Changelog 1.1.x](wiki/Changelog)
 - [Changelog 1.0.x](wiki/Changelog1_0_x)
-- [Migration 1.0 -> 1.1](Migraton1_0_to_1_1)
+- [Migration 1.0 -> 1.1](wiki/Migraton1_0_to_1_1)
 - [[Setup Maven]]
 - Configuration
-    - [Spring XML](ConfigSpringXML)
-    - [Spring Java Config](Config-Spring-Java-Config)
+    - [Spring XML](wiki/ConfigSpringXML)
+    - [Spring Java Config](wiki/Config-Spring-Java-Config)
     - [[Api]]
-    - [Additional Options](Configuration)
+    - [Additional Options](wiki/Configuration)
 - Server Methods
   - [[Simple Method|Simple]]
   - [[Simple Named Parameter Method|Simple Named Parameter]]
@@ -24,4 +24,4 @@
     - [[Form Post With Upload|Post with Upload]]
     - [[Form Post Exception Handling|Exception Handling]]
 - [[Links]]
-- [Donation](Donate)
+- [Donation](wiki/Donate)
