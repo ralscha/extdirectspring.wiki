@@ -1,5 +1,3 @@
-# Link Collection
-
 - [Sencha Homepage](http://www.sencha.com)
 - [Ext.Direct Specification](http://www.sencha.com/products/js/direct.php)
 - Other Java Ext Direct Implementations
