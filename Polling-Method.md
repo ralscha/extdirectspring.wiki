@@ -123,7 +123,7 @@ Every time JavaScript polls the server method it creates an event containing the
     });
 
 #### Ext JS 4.x and Sencha Touch 2
-With these two libraries add the listener directly to the PollingProvers *data* event. Either adding the listener direct in the config object or at a later time with add listener.
+With these two libraries add the listener directly to the PollingProvers *data* event. Either adding the listener direct in the config object or at a later time with addListener.
 
     Ext.direct.Manager.addProvider({
       type: 'polling',
