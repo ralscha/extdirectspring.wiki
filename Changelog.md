@@ -10,7 +10,7 @@
 
 - Fix for writing output in the classes [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) and [ApiController](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/ApiController.html). The library used getBytes() but that does not work if the application is running on a platform where the default character set is not UTF-8. Now both classes use getBytes("UTF-8").
 
-- Fix for [Issue 32](../issues/32). Added method **setSuccess(boolean flag)** to the class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
+- Fix for [Issue 33](../issues/33). Added method **setSuccess(boolean flag)** to the class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
 
 - Added code that wraps the result of a **TREE_LOAD** method in a collection if it's not already a collection or an array.
 
@@ -18,7 +18,7 @@
 
 - Added the method ExtDirectResponseBuilder.setException(Exception exception). This method creates an *exception* response. Primarly used for implementations of [HandlerExceptionResolver](http://static.springsource.org/spring/docs/3.0.x/api/org/springframework/web/servlet/HandlerExceptionResolver.html). Needed for exception handling of **FORM_POST** methods. This is possible with 1.0.x but was forgotten to implement in 1.1.0
 
-- Fix for Issue 32. Bug introduced with version 1.1.0 and it looks like it only appears with JDK-based proxies. The afterPropertiesSet (InitializingBean) method of RouterController was reading all the beans of the application context and got the normal bean instead of the JDK-based proxies. Looks like the afterPropertiesSet is running before the proxy bean post processor. Now the registration of the methods happens in the bean `ch.ralscha.extdirectspring.controller.MethodRegistrar` after receiving the `ContextRefreshedEvent`. At this point everything in the application context is proxied.
+- Fix for [Issue 32](../issues/32). Bug introduced with version 1.1.0 and it looks like it only appears with JDK-based proxies. The afterPropertiesSet (InitializingBean) method of RouterController was reading all the beans of the application context and got the normal bean instead of the JDK-based proxies. Looks like the afterPropertiesSet is running before the proxy bean post processor. Now the registration of the methods happens in the bean `ch.ralscha.extdirectspring.controller.MethodRegistrar` after receiving the `ContextRefreshedEvent`. At this point everything in the application context is proxied.
 
 
 ## 1.1.0 - May 29, 2012
