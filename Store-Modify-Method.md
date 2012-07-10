@@ -78,7 +78,7 @@ on the client side, as long he's not reloading the data.
 
 ## Client Ext JS 3.x
 
-On the client we need a instance of a JsonWriter. The *listful* property of the JsonWriter must be set to true. This way the writer always sends a list to the server even if there is only one insert, update or destroy record. Also the *encode* property  must have the value false. If the *writeAllFields* is true all fields of a record will be sent to the server, if false only changed fields are transmitted. 
+On the client we need an instance of a JsonWriter. The *listful* property of the JsonWriter must be set to true. This way the writer always sends a list to the server even if there is only one insert, update or destroy record. Also the *encode* property  must have the value false. If the *writeAllFields* is true all fields of a record will be sent to the server, if false only changed fields are transmitted. 
 
       var writer = new Ext.data.JsonWriter( {
         writeAllFields: true,
