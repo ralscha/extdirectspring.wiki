@@ -1,23 +1,31 @@
 - [[Introduction]]
+
 - [Changelog 1.1.x](Changelog)
 - [Changelog 1.0.x](Changelog1_0_x)
+
 - [Migration 1.0 -> 1.1](Migraton1_0_to_1_1)
-- [[Setup Maven|Setup Maven]]
-- [Config Spring XML](ConfigSpringXML)
-- [[Config Spring Java Config|Config Spring JavaConfig]]
-- [[Api]]
-- [[Simple Method|Simple]]
-- [[Simple Named Parameter Method|Simple Named Parameter]]
-- [[Polling Method|Polling]]
-- DirectStore
-  - [[Store Read Method|Read]]
-  - [[Store Modify Method|Modify]]
-  - [[Tree Load Method|Tree Load]]
-- Form
-  - [[Form Load Method|Load]]
-  - [[Form Post Method|Post]]
-  - [[Form Post With Upload|Post with Upload]]
-  - [[Form Post Exception Handling|Exception Handling]]
-- [[Configuration]]
+
+- [[Setup Maven]]
+
+- Configuration
+  - [Config Spring XML](ConfigSpringXML)
+  - [[Config Spring Java Config|Config Spring JavaConfig]]
+  - [[Api]]
+  - [[Configuration]]
+
+- Server Methods
+  - [[Simple Method|Simple]]
+  - [[Simple Named Parameter Method|Simple Named Parameter]]
+  - [[Polling Method|Polling]]
+  - DirectStore
+    - [[Store Read Method|Read]]
+    - [[Store Modify Method|Modify]]
+    - [[Tree Load Method|Tree Load]]
+  - Form
+    - [[Form Load Method|Load]]
+    - [[Form Post Method|Post]]
+    - [[Form Post With Upload|Post with Upload]]
+    - [[Form Post Exception Handling|Exception Handling]]
+
 - [[Links]]
 - [Donation](Donate)
