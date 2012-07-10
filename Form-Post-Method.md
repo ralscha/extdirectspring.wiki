@@ -1,5 +1,3 @@
-# How to configure a method that handles form posts with Version 1.1.x
-
 The FORM_POST method handling changed in version 1.1.0. 
 [Here](FormPostMethod1_0_x) you find the documentation if you use FORM_POST methods with 1.0.x.
 
@@ -7,8 +5,8 @@ The FORM_POST method handling changed in version 1.1.0.
 
 Form post methods need to fulfill some requirements:
 - These annotation are present
-- **@ExtDirectMethod(ExtDirectMethodType.FORM_POST)**
-- @RequestMapping
+- `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)`
+- `@RequestMapping`
 - The value of the @RequestMapping *method* attribute is RequestMethod.POST
 - The method is a member of a Spring MVC @Controller bean
 - The method returns nothing (void) and has to write the response with the help of [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
@@ -42,11 +40,10 @@ http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html
 Validation is also working the same way:<br/>
 http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html/validation.html#validation-mvc
 
-The class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) 
-helps building the response and writes it into the http servlet response. 
+The class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) helps building the response and writes it into the http servlet response. 
 
 See also [[Form Post Exception Handling|Exception Handling]]
-----
+
 ## Client
 
 To configure a form post handler simply configure the *submit* property in the api configuration of BasicForm.
@@ -72,11 +69,9 @@ It's possible to send additional parameters with the **submit** method.
         }
       });
 
-----
+
 ## Examples
 
 - http://eds.rasc.ch/demo/extjs3/form.html
-  
 - http://eds.rasc.ch/demo/extjs4/form.html
-  
 - http://eds.rasc.ch/demo/extjs41/form.html
