@@ -26,7 +26,7 @@ If the methods needs access to server objects, like request and response, add th
       }
 
 
-**ExtDirectSpring** supports these server object parameters:
+ExtDirectSpring supports these server object parameters:
 
 - **HttpServletResponse**
 - **HttpServletRequest**
