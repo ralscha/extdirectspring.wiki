@@ -5,8 +5,8 @@ The FORM_POST method handling changed in version 1.1.0.
 
 Form post methods need to fulfill some requirements:
 - These annotation are present
-- `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)`
-- `@RequestMapping`
+    - `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)`
+    - `@RequestMapping`
 - The value of the @RequestMapping *method* attribute is RequestMethod.POST
 - The method is a member of a Spring MVC @Controller bean
 - The method returns nothing (void) and has to write the response with the help of [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
