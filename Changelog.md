@@ -29,19 +29,15 @@
   - ExtDirectMethodType.TREE_LOADER. Replace it with ExtDirectMethodType.TREE_LOAD
   - Removed autowiring of Map "extDirectSpringExceptionToMessage". Replace it with a "extDirectSpringConfiguration" bean. [[Configuration]]
   
-- The library writes JSON into the response with the help of the JsonHandler bean.
-    It no longer uses the MappingJacksonHttpMessageConverter from Spring. 
-    There is a new config parameter "streamResponse" that specifies if the Jackson ObjectMapper 
-    should write the response directly into the response without setting the http header Content-Length (true) 
-    or first write the response into an internal buffer, set the Content-Length header and write the JSON into the Servlet response (false, default).
+- The library writes JSON into the response with the help of the JsonHandler bean. It no longer uses the MappingJacksonHttpMessageConverter from Spring. There is a new config parameter *streamResponse* that specifies if the Jackson ObjectMapper should write the response directly into the response without setting the http header Content-Length (true) or first write the response into an internal buffer, set the Content-Length header and write the JSON into the Servlet response (false, default).
   
-- @ExtDirectMethod annotation scanning happens now at the application startup and logs errors and warning if there are configuration errors. Version 1.0.x scanned for annotated methods at the first request to api.js.
+- @ExtDirectMethod annotation scanning now happens at the application startup and logs errors and warning if there are configuration errors. Version 1.0.x is scanning for annotated methods at the first request to api.js.
       
 - Added support for @RequestHeader annotation.
       
 - FORM_POST handling changed. These methods now must have a return type of void and no longer need the @ResponseBody annotation.
-    With the help of ExtDirectResponseBuilder has to be created and written into the response. 
-    There is no longer a difference between methods with and without file upload. 
+    With the help of ExtDirectResponseBuilder the result has to be created and written into the http response. 
+    There is no longer a difference between methods with file upload and without file upload. 
 
         ExtDirectResponseBuilder.create(servletRequest, servletResponse)
              .addResultProperty("key", value)
