@@ -1,9 +1,7 @@
-# How to configure and call a simple remote method
-
 ## Server
 
 The methods that should be accessible from JavaScript need to be annotated with **@ExtDirectMethod**.
-The methods have to be members of a Spring managed bean.
+Such an annotated method has to be a member of a Spring managed bean.
 
     @Service
     public class TestAction {
@@ -19,7 +17,7 @@ The methods have to be members of a Spring managed bean.
       }
     }
 
-If the methods needs access to server objects like request and response add the parameters to the method signature.
+If the methods needs access to server objects, like request and response, add the parameters to the method signature.
 
       @ExtDirectMethod
       public String doEcho(String message, HttpServletRequest request) {
@@ -116,7 +114,5 @@ A program can simply listen to this events by adding listeners to the Ext.direct
 
 - http://eds.rasc.ch/demo/extjs3/simple.html
 - http://eds.rasc.ch/demo/extjs3/direct.html
-  
 - http://eds.rasc.ch/demo/extjs4/direct.html
-  
 - http://eds.rasc.ch/demo/extjs41/direct.html
