@@ -97,9 +97,9 @@ In JavaScript you have the option of configuring a polling provider either direc
 
 *interval* specifies how often the server method will be called. The configuration above will call handleMessage3 every 9 seconds (9000 milliseconds). 
 If the *interval* property is omitted it defaults to 3000 (3 seconds). Polling starts immediately after the call to addProvider(). 
-It's possible to stop and start the polling with a call to **pollProvider.disconnect()** respectively **pollProvider.connect()**. 
+It's possible to stop and start the polling with a call to `pollProvider.disconnect()` respectively `pollProvider.connect()`. 
 If there is an *id* assigned to the polling provider a call to 
-**Ext.Direct.getProvider('myPollingProvider') / Ext.direct.Manager.getProvider('myPollingProvider')** 
+`Ext.Direct.getProvider('myPollingProvider')` / `Ext.direct.Manager.getProvider('myPollingProvider')` 
 returns the PollingProvider instance.
 
 #### Ext JS 3
