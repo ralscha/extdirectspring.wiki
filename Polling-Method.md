@@ -1,14 +1,12 @@
-# How to configure and call a polling method
-
 ## Server
 
-**ExtDirectSpring** supports polling services with (POST) and without (GET) parameters. 
-To configure a polling method it must be annotated with **@ExtDirectMethod(value = ExtDirectMethodType.POLL, event = "eventName")**. 
+ExtDirectSpring supports polling services with (POST) and without (GET) parameters. 
+To configure a polling method it must be annotated with `@ExtDirectMethod(value = ExtDirectMethodType.POLL, event = "eventName")`. 
 The method must be part of a Spring managed bean. The *event* attribute is the name of the event and is optional. 
 If omitted the name of the method will be used as the event name. If a polling method needs to support parameters 
-they have to be annotated with **@RequestParam**. The *value* attribute must match the name of the request parameter 
-and is optional if the code is compiled with debug informations. If there is no value attribute Spring tries to read the name 
-of the parameter from the debug informations.
+they have to be annotated with `@RequestParam`. The *value* attribute must match the name of the request parameter 
+and is optional if the code is compiled with debug informations. If there is no value attribute Spring tries to read the name of the parameter from the debug informations.
+
     @Service
     public class Poll {
     
@@ -32,22 +30,19 @@ of the parameter from the debug informations.
         ...
       }
 
-The annotation [@RequestParam](http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) 
-works the same way as in Spring MVC. The parameter *id* from handleMessage2 is mandatory and an exception will be thrown if it's 
-missing in the request. In handleMessage3 the parameter is optional and will be set to 1 if it's missing. 
-In handleMessage4 the parameter is optional too, but will be set to null if it's missing. 
+The annotation [@RequestParam](http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) works the same way as in Spring MVC. The parameter *id* from handleMessage2 is mandatory and an exception will be thrown if it's missing in the request. In handleMessage3 the parameter is optional and will be set to 1 if it's missing. In handleMessage4 the parameter is optional too, but will be set to null if it's missing. 
 
 The signature of a polling method can also contain server object parameters like a simple method.
 
     @ExtDirectMethod(value = ExtDirectMethodType.POLL)
-      public String message5(HttpServletResponse response, HttpServletRequest request,
-                             HttpSession session, Locale locale, 
-                             @RequestParam(value = "id") int id) {
+    public String message5(HttpServletResponse response, HttpServletRequest request,
+                           HttpSession session, Locale locale, 
+                           @RequestParam(value = "id") int id) {
         ...
+    }
 
 The parameters may appear in any order and the name of the parameter is irrelevant. 
 
-----
 
 ## Client
 
@@ -84,7 +79,6 @@ In JavaScript you have the option of configuring a polling provider either direc
 
 *baseParams* specifies an object containing properties which are sent as parameters with every polling request.
 
-
       //Ext JS 3.x 
       Ext.Direct.addProvider({
         id: 'myPollingProvider',
@@ -108,9 +102,8 @@ If there is an *id* assigned to the polling provider a call to
 **Ext.Direct.getProvider('myPollingProvider') / Ext.direct.Manager.getProvider('myPollingProvider')** 
 returns the PollingProvider instance.
 
-*Ext JS 3*<br/>
-Every time JavaScript polls the server method it creates an event containing the result. With **Ext.Direct.on** a listener can be registered 
-on these events and do something with the result.
+#### Ext JS 3
+Every time JavaScript polls the server method it creates an event containing the result. With **Ext.Direct.on** a listener can be registered on these events and do something with the result.
 
     Ext.Direct.on({
       message1: function(e) {
@@ -129,9 +122,8 @@ on these events and do something with the result.
         },
     });
 
-*Ext JS 4.x and Sencha Touch 2*<br/>
-With these two libraries add the listener directly to the PollingProvers *data* event.
-Either adding the listener direct in the config object or at a later time with add listener.
+#### Ext JS 4.x and Sencha Touch 2
+With these two libraries add the listener directly to the PollingProvers *data* event. Either adding the listener direct in the config object or at a later time with add listener.
 
     Ext.direct.Manager.addProvider({
       type: 'polling',
@@ -161,15 +153,11 @@ The event e contains these properties
 - **status** - *true* if call was successful or *false* something went wrong
 - **type** - *'event'* or *'exception'* if there was an error
 
-----
-
 ## Examples
 
 - http://eds.rasc.ch/demo/extjs3/direct.html
 - http://eds.rasc.ch/demo/extjs3/dynamic.html
-  
 - http://eds.rasc.ch/demo/extjs4/direct.html
 - http://eds.rasc.ch/demo/extjs4/live.html
-    
 - http://eds.rasc.ch/demo/extjs41/direct.html
 - http://eds.rasc.ch/demo/extjs41/live.html
