@@ -9,7 +9,7 @@
     - [Spring XML](wiki/ConfigSpringXML)
     - [Spring Java Config](wiki/Config-Spring-Java-Config)
     - [[Api]]
-    - [Additional Options](wiki/Configuration)
+    - [[Configuration]]
 - Server Methods
   - [[Simple Method|Simple]]
   - [[Simple Named Parameter Method|Simple Named Parameter]]
