@@ -193,7 +193,7 @@
 - Bugfix in ApiController. Check if it's a valid form post method uses now the bean class instead of declaring class of the method. Old code didn't work in case of subclasses.
 - JDK 1.5 compliance
 - Jackson 1.7.1
-- It's now possible to customize the message field in the response in case of a server exception. Simply add a map bean to your spring context below the line{{{<context:component-scan base-package="ch.ralscha.extdirectspring"/>}}}
+- It's now possible to customize the message field in the response in case of a server exception. Simply add a map bean to your spring context below the line`<context:component-scan base-package="ch.ralscha.extdirectspring"/>`
 ```
     <util:map id="extDirectSpringExceptionToMessage" key-type="java.lang.Class" value-type="java.lang.String">
       <entry key="org.springframework.security.access.AccessDeniedException" value="Access is denied"/>
