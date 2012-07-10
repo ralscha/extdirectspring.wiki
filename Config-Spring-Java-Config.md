@@ -1,7 +1,4 @@
-A setup with JavaConfig still needs the DispatcherServlet described [here](Config-SpringXML).
-
-The rest of the configuration is a *translation* of the 
-[XML Setup](Config-SpringXML). 
+A setup with JavaConfig still needs the DispatcherServlet described [here](Config-SpringXML). The rest of the configuration is a *translation* of the [XML Setup](Config-SpringXML). 
 
     @Configuration
     @EnableWebMvc
