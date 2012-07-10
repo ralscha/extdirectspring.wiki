@@ -36,7 +36,7 @@ In addition add one or more parameter(s) of type [MultipartFile](http://www.rasc
 
 The class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) helps building the response and writes it into the http servlet response. 
 
-See also [[Form Post Exception Handling|Exception Handling]]
+See also [[Form Post Exception Handling]]
 
 
 ## Client Ext JS 3.x
