@@ -8,19 +8,19 @@
 
 - Fix for [Issue 29](http://code.google.com/p/extdirectspring/issues/detail?id=29). The errors object in the response from a FORM_POST method now always contains the errors for the field inside an array. This makes it possible to send more than one error back for one specific field.
    Old: 
-   {{{
+
 {"type":"rpc","tid":5,"action":"userService",
 "method":"userFormPost",
 "result":{"errors":{"email":"Email already taken",
 "userName":"Username already taken"},"success":false}}
-   }}}
+
    New:
-   {{{
+
 {"type":"rpc","tid":5,"action":"userService",
 "method":"userFormPost",
 "result":{"errors":{"email":[already taken"]("Email),
 "userName":[already taken","a second error"]("Username)},"success":false}}
-   }}}
+
 
 
 ## 1.0.15 - February 29, 2012
@@ -38,15 +38,15 @@
 ## 1.0.13 - October 31, 2011
 
 - Enhancement: Allow api requests to ask for multiple groups (separated with comma)
-    {{{
+  
     /controller/api.js?group=group1,group2,group3
-    }}}
+  
 - Enhancement: Allow a method to be in multiple groups
-    {{{
+   
     ExtDirectMethod(group = "group1,group2,group3")
     public String aMethod(String aParameter) {
     }
-    }}}
+   
 
 - Updated to Jackson 1.9.1
 
@@ -55,20 +55,20 @@
 - STORE_MODIFY methods are now able to handle single object parameters. Additional to the handling of collection parameters.
 
     A store modify method that handles one record. The client is only   allowed to send one record. For example: Ext.data.Model.save()
-    {{{
+   
 	@ExtDirectMethod(ExtDirectMethodType.STORE_MODIFY)
 	public Contact update(Contact modifiedContact) {
 
 	}
-    }}}
+   
 
     If the client is able to send one or many records you have to use a collection. For example a Store with autoSync=false and the user changes one or more records before he starts a manual sync.
-    {{{
+   
 	@ExtDirectMethod(ExtDirectMethodType.STORE_MODIFY)
 	public List<Contact> update(List<Contact> modifiedContacts) {
 
 	}
-    }}}
+  
 ## 1.0.12 - August 31, 2011
 
 - Fix: Changed scope in pom.xml of org.easytesting.fest-assert library to test. Was runtime in release 1.0.11
@@ -82,6 +82,7 @@
 - Fix: When calling store.filter('property', value) (with remoteFilter: true) the library threw an exception. Now it creates a [NumericFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/NumericFilter.html), [BooleanFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/BooleanFilter.html) or a [StringFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/StringFilter.html) depending on the type of the value. [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) contains the list of all the filters.
 
 - New archetype with Ext JS 4, Spring 3.1, Jpa, Hibernate and Spring Security.
+
     mvn archetype:generate 
         -DarchetypeArtifactId=starter-archetype 
         -DarchetypeGroupId=ch.ralscha -DarchetypeVersion=1.0.0 
@@ -96,11 +97,13 @@
       filter : [{"type":"list","value":"small,medium","field":"size"}]
   extdirectspring handles both formats transparently. No special configuration on the client side necessary.
 - Support for [@DateTimeFormat](http://www.rasc.ch/spring/org/springframework/format/annotation/DateTimeFormat.html) and [@NumberFormat](http://www.rasc.ch/spring/org/springframework/format/annotation/NumberFormat.html)
+
     @ExtDirectMethod
     	public Map<String, Object> aMethod(@DateTimeFormat(iso = ISO.DATE_TIME) Date aDate, 
     			@NumberFormat(style = NumberFormat.Style.PERCENT) BigDecimal percent) {
     ...
     }
+
 - Added new  [simple mvc example](http://eds.rasc.ch/demo/extjs4/simple/index.html). Based on the [application architecture description](http://www.rasc.ch/ext/docs/index.html#/guide/application_architecture) from the api doc.
 
 ## 1.0.9 - May 29, 2011
@@ -108,14 +111,18 @@
 - Updated Ext JS 4 examples to version 4.0.1. Added new examples [Simple Combobox](http://eds.rasc.ch/demo/extjs4/combobox.html), [RowEditor](http://eds.rasc.ch/demo/extjs4/rowedit.html), [RowEditor with Paging](http://eds.rasc.ch/demo/extjs4/roweditpaging.html), [Grid with Grouping](http://eds.rasc.ch/demo/extjs4/grouping.html)
 
 - Reverted the change from version 1.0.4. A response of a STORE_MODIFY and STORE_READ request is no longer automatically wrapped inside an ExtDirectStoreResponse object. This simplifies proxy configuration in Ext JS 4. If you need the 1.0.4 behaviour add this configuration to the spring context file:
+
       <bean id="extDirectSpringConfiguration" 
     	    class="ch.ralscha.extdirectspring.controller.Configuration" 
     	    p:alwaysWrapStoreResponse="true"/> 
+
   or change server method and always return an ExtDirectStoreResponse object
+
     @ExtDirectMethod(ExtDirectMethodType.STORE_READ)
     public ExtDirectStoreResponse<SomeObject> read(ExtDirectStoreReadRequest request) {
       return new ExtDirectStoreResponse<SomeObject>(myCollection);
     } 
+
   or change client code and remove the store config parameter root: 'records'
 
 - Library is now able to handle single object or array request for STORE_MODIFY methods. It's no longer necessary to specify *listful* or *allowSingle* in the DirectStore configuration.
@@ -123,11 +130,13 @@
 - Move the ObjectMapper instances from ExtDirectSpringUtil into a new Spring managed bean (ch.ralscha.extdirectspring.util.JsonHandler). Fix for [Issue 11](http://code.google.com/p/extdirectspring/issues/detail?id=11)
 
 - Added synchronizeOnSession to the configuration object. If true execution of all methods (except FORM_POST methods) is synchronized on the session object. To serialize parallel invocations from the same client. Allows to work with session objects in a thread safe manner.
+
       <bean id="extDirectSpringConfiguration" 
     	    class="ch.ralscha.extdirectspring.controller.Configuration" 
     	    p:synchronizeOnSession="true"/> 
 
 - Added synchronizeOnSession attribute to ExtDirectMethod annotation. If true execution of specified method is synchronized on the session object. Defaults to false. Does not work with FORM_POST methods.
+
     @ExtDirectMethod(value = ExtDirectMethodType.STORE_READ, group = "live", synchronizeOnSession=true)
     public List<SiteInfo> getSiteInfo(HttpSession session) {
     ...
@@ -160,6 +169,7 @@
 - New demos with Ext JS 4 (Developer Preview 4) [Generic Remoting](http://eds.rasc.ch/demo/extjs4/direct.html) [Form Integration](http://eds.rasc.ch/demo/extjs4/form.html)
 - No longer instantiate a ConversionService in RouterControler. Instead inject the FormattingConversionService that mvc:annotation-driven is creating.
 - Added a new annotation type @ExtDirectMethod(ExtDirectMethodType.TREE_LOADER). With this annotation a TreeLoader must use paramsAsHash: true instead of paramOrder. This way it's consistent with DirectStore methods. If the nodeParameter is missing the default value is 'node'.
+
     @ExtDirectMethod(ExtDirectMethodType.TREE_LOADER)
     List<Node> getTree(@RequestParam("id") String id, 
                        @RequestParam(value = "foo", required = false, defaultValue = "defaultValue") String foo) 
@@ -172,6 +182,7 @@
     	foo: 'empty'
           }
     });
+
 - New way to configure exception messages in response json. See [ConfigureExceptionMessage](http://code.google.com/p/extdirectspring/wiki/ConfigureExceptionMessage) for an example.
 
 
@@ -181,6 +192,7 @@
 - JDK 1.5 compliance
 - Jackson 1.7.1
 - It's now possible to customize the message field in the response in case of a server exception. Simply add a map bean to your spring context below the line{{{<context:component-scan base-package="ch.ralscha.extdirectspring"/>}}}
+
     <util:map id="extDirectSpringExceptionToMessage" key-type="java.lang.Class" value-type="java.lang.String">
       <entry key="org.springframework.security.access.AccessDeniedException" value="Access is denied"/>
     </util:map>  
