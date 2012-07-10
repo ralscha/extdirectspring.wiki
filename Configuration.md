@@ -33,7 +33,7 @@ RemotingProvider will then use these default values: timeout=30000, maxRetries=1
 
 ## synchronizeOnSession
 
-Defaults to false. Setting this property to true will wrap every call to a @ExtDirectMethod in a synchronized statements. 
+Defaults to false. Setting this property to true will wrap every call to a @ExtDirectMethod in a synchronized block. 
 This is useful when the server method needs to manipulate session objects. 
     <bean id="extDirectSpringConfiguration" 
           class="ch.ralscha.extdirectspring.controller.Configuration" 
