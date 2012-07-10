@@ -14,7 +14,7 @@ Named parameter methods on the server are annotated with @ExtDirectMethod and th
       }
     }
 
-Calling named parameter methods only works if the code is compiled with debug statements. There is no standard way in Java to determine the name of a parameter. Spring does some magic and reads the names from the debug information. If your code is not or cannot compiled with debug statements add @RequestParam annotations besides the parameters. 
+Calling named parameter methods only works if the code is compiled with debug statements. There is no standard way in Java to determine the name of a parameter. Spring does some magic and reads the names from the debug information. If your code is not or cannot compiled with debug statements add @RequestParam annotation in front of the parameters. 
 
     @Service
     public class NamedService {
