@@ -1,9 +1,6 @@
-# How to configure a method that handles read requests from DirectStore
-
 ## Server
 
-**ExtDirectSpring** supports different kind of read requests from a DirectStore. Requests that support filtering, sorting and/or paging and 
-requests that don't need all of these features. 
+ExtDirectSpring supports different kind of read requests from a DirectStore. Requests that support filtering, sorting and/or paging and requests that don't need all of these features. 
 
 A method that handles a simple read request from a DirectStore looks like this
 
@@ -12,12 +9,11 @@ A method that handles a simple read request from a DirectStore looks like this
          ...
       }
 
-A simple read method is annotated with **@ExtDirectMethod(ExtDirectMethodType.STORE_READ)** and returns a 
+A simple read method is annotated with `@ExtDirectMethod(ExtDirectMethodType.STORE_READ)` and returns a 
 collection of any object (may also return null).
 
 To support filtering, sorting and/or paging the method needs an additional parameter 
-of type [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) 
-that contains all the necessary informations. For this parameter the name does not matter.
+of type [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) that contains all the necessary informations. For this parameter the name does not matter.
 
       @ExtDirectMethod(ExtDirectMethodType.STORE_READ)
       public List<Person> loadAllPersons(ExtDirectStoreReadRequest request) {
@@ -26,8 +22,7 @@ that contains all the necessary informations. For this parameter the name does n
 
 
 If the client needs to support paging the method has to return an instance of the 
-class [ExtDirectStoreResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResponse.html). 
-This class wraps the collection and the total number of available rows.
+class [ExtDirectStoreResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResponse.html). This class wraps the collection and the total number of available rows.
 
       @ExtDirectMethod(ExtDirectMethodType.STORE_READ)
       public ExtDirectStoreResponse<Person> loadAllPersons(ExtDirectStoreReadRequest request) {
@@ -53,8 +48,7 @@ This class wraps the collection and the total number of available rows.
 
 The properties are null if there is no data, except the collection properties (sorters, groups, filters) which are set to an empty list.
 
-To create an instance of [ExtDirectStoreResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResponse.html) 
-call one of the available constructors.
+To create an instance of [ExtDirectStoreResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResponse.html) call one of the available constructors.
 
       //Use this constructor if there is no paging involved
       return new ExtDirectStoreResponse(aCollection);
@@ -68,7 +62,6 @@ call one of the available constructors.
       //The first two constructors set the success flag to true.
       return new ExtDirectStoreResponse(totalNoOfRows, aCollection, false);
 
-
 **Grid Filters**<br>
 The filters property of ExtDirectStoreReadRequest is a list of Filters. There are 5 implementation of the [Filter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/Filter.html) interface.
 - [BooleanFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/BooleanFilter.html)
@@ -80,17 +73,18 @@ The filters property of ExtDirectStoreReadRequest is a list of Filters. There ar
 The *field* property specifies the name of the field to filter on. The filter value is stored in the *value* property. 
 DateFilter and NumericFilter contain an additional property (*comparison*) that specifies if the value is less than, greater than or equal.
 
-----
 
 ## Client Ext JS 3.x
 
 A DirectStore without paging can be build like this.
+
       var simpleStore = new Ext.data.DirectStore( {
         paramsAsHash: true,
         root: 'records',
         directFn: personAction.loadAllPersons,
         fields: ['id', 'firstName', 'lastName']
       });
+
 The property *paramsAsHash* must be set to true. root property is always 'records'. 
 *directFn* specifies the server method to call for reading the data. 
 *fields* must correspond with the field names of the Java bean from the server.
@@ -101,7 +95,7 @@ DirectStore. If you want to start the load process manually set *autoLoad* to fa
 Don't set the **restful** property to true. ExtDirect does not work with restful DirectStores.
 
 A store with paging support 
-      //Ext JS 3
+
       var directStoreWithPaging = new Ext.data.DirectStore( {
         id: 'myStore',
         paramsAsHash: true,
@@ -116,7 +110,7 @@ There is an additional property *totalProperty* which specifies the name of a fi
 the total number of available rows. The name of this property corresponds with the names of the 
 property in the class [ExtDirectStoreResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResponse.html). 
 If the sort should happen on the server set the *remoteSort* property to true (defaults to false).
-<p></p>
+
 If you want initially load data into a paging GridPanel don't set the *autoLoad* property of the DirectStore 
 to true. If this property is true the store will load all data immediately. Instead omit the property 
 or set it to false and manually call the load method with the desired *start* and *limit* parameters. 
@@ -129,14 +123,11 @@ This is only necessary for the first call, subsequent calls will be handled by t
         }
       });
 
-
-----
-
 ## Client Ext JS 4.x and Sencha Touch 2.x
 
-A DirectStore can be created like this. 
-The configuration usually consists of a Model and a Store object. 
+A DirectStore can be created like this. The configuration usually consists of a Model and a Store object. 
 It's possible to omit the Model object and put everything into the Store configuration.
+
     Ext.define('MyModel', {
       extend: 'Ext.data.Model',
       fields: [ 'id', 'firstName', 'lastName' ]
@@ -177,9 +168,7 @@ It's possible to omit the Model object and put everything into the Store configu
     });
     
 
-My preferred solution is putting the proxy configuration into the model. 
-This way it's possible to use the model class independently of a store and 
-methods like save() and destroy() are working.
+My preferred solution is putting the proxy configuration into the model. This way it's possible to use the model class independently of a store and methods like save() and destroy() are working.
 
 A store supports auto loading and remote sorting. The following configuration will load the data immediately
 after creation. Sorting will happen on the server and the data is initially sorted by *lastName* and
@@ -202,8 +191,7 @@ after creation. Sorting will happen on the server and the data is initially sort
 The default values are page=1, start=0 and limit=25 and the ExtDirectStoreReadRequest object contains this values.
 If paging is not supported the server method can simply ignore these values.
 
-The default paging size of 25 can be overridden with pageSize. 
-The following configuration sets the size to 50 rows. 
+The default paging size of 25 can be overridden with pageSize. The following configuration sets the size to 50 rows. 
 
     var store = Ext.create('Ext.data.Store', {
     	model: 'MyModel',
@@ -228,12 +216,12 @@ has to return a ExtDirectStoreResponse instance.
       }  
     });
 
-It's possibly to always specify {{{reader: { root: 'records'} }}} even the server method returns
+It's possibly to always specify `reader: { root: 'records'}` even when the server method returns
 a simple collection and not a ExtDirectStoreResponse. Ext JS is able to handle both responses.
 This way the same model can be used in a paging and a non-paging grid.
 
 Infinite scrolling is a new feature in Ext JS 4.x and is also supported. It only needs an additional
-property *buffered: true* in the store configuration.
+property ?buffered: true` in the store configuration.
 
     var store = Ext.create('Ext.data.Store', {
       pageSize: 200,
@@ -245,9 +233,6 @@ property *buffered: true* in the store configuration.
 Because infinite scrolling loads the data in pages the server method needs to support paging and
 returns ExtDirectStoreResponse. Also the root property of the proxy reader has to set to 'records'.
 
-
-----
-
 ## Examples
 
 - http://eds.rasc.ch/demo/extjs3/grid.html
@@ -255,7 +240,6 @@ returns ExtDirectStoreResponse. Also the root property of the proxy reader has t
 - http://eds.rasc.ch/demo/extjs3/rowexpander.html
 - http://eds.rasc.ch/demo/extjs3/pie.html
 - http://eds.rasc.ch/demo/extjs3/gridfilter.html
-
 - http://eds.rasc.ch/demo/extjs4/gridfilter.html
 - http://eds.rasc.ch/demo/extjs4/infinite.html
 - http://eds.rasc.ch/demo/extjs4/combobox.html
@@ -264,7 +248,6 @@ returns ExtDirectStoreResponse. Also the root property of the proxy reader has t
 - http://eds.rasc.ch/demo/extjs4/grouping.html
 - http://eds.rasc.ch/demo/extjs4/area.html
 - http://eds.rasc.ch/demo/extjs4/grid.html
-  
 - http://eds.rasc.ch/demo/extjs41/gridfilter.html
 - http://eds.rasc.ch/demo/extjs41/infinite.html
 - http://eds.rasc.ch/demo/extjs41/combobox.html
