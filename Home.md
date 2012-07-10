@@ -12,16 +12,16 @@
     - [[Configuration]]
 - Server Methods
   - [[Simple Method]]
-  - [[Simple Named Parameter Method|Simple Named Parameter]]
-  - [[Polling Method|Polling]]
+  - [[Simple Named Parameter Method]]
+  - [[Polling Method]]
   - DirectStore
-    - [[Store Read Method|Read]]
-    - [[Store Modify Method|Modify]]
-    - [[Tree Load Method|Tree Load]]
+    - [[Store Read Method]]
+    - [[Store Modify Method]]
+    - [[Tree Load Method]]
   - Form
-    - [[Form Load Method|Load]]
-    - [[Form Post Method|Post]]
-    - [[Form Post With Upload|Post with Upload]]
-    - [[Form Post Exception Handling|Exception Handling]]
+    - [[Form Load Method]]
+    - [[Form Post Method]]
+    - [[Form Post With Upload]]
+    - [[Form Post Exception Handling]]
 - [[Links]]
 - [Donation](wiki/Donate)
