@@ -4,10 +4,10 @@
 - [Migration 1.0 -> 1.1](Migraton1_0_to_1_1)
 - [[Setup Maven]]
 - Configuration
-  - [Spring XML](ConfigSpringXML)
-  - [Spring Java Config]ConfigSpringJava)
-  - [[Api]]
-  - [Additional Options](Configuration)
+    - [Spring XML](ConfigSpringXML)
+    - [Spring Java Config]ConfigSpringJava)
+    - [[Api]]
+    - [Additional Options](Configuration)
 - Server Methods
   - [[Simple Method|Simple]]
   - [[Simple Named Parameter Method|Simple Named Parameter]]
