@@ -8,19 +8,19 @@
 
 - Fix for [Issue 29](http://code.google.com/p/extdirectspring/issues/detail?id=29). The errors object in the response from a FORM_POST method now always contains the errors for the field inside an array. This makes it possible to send more than one error back for one specific field.
    Old: 
-
+```
     {"type":"rpc","tid":5,"action":"userService",
      "method":"userFormPost",
      "result":{"errors":{"email":"Email already taken",
      "userName":"Username already taken"},"success":false}}
-
+```
    New:
-
+```
     {"type":"rpc","tid":5,"action":"userService",
      "method":"userFormPost",
      "result":{"errors":{"email":[already taken"]("Email),
      "userName":[already taken","a second error"]("Username)},"success":false}}
-
+```
 ## 1.0.15 - February 29, 2012
 
 - Fix for [Issue 26](http://code.google.com/p/extdirectspring/issues/detail?id=26). Regression tests failed when test machine use native Locale. Now the test sets the default locale to Locale.US
