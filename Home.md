@@ -1,5 +1,3 @@
-#Ext Direct Spring
-
 ##Table of Contents
 
 - [[Introduction]]
