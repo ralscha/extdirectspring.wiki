@@ -10,7 +10,7 @@ The three properties **timeout**, **maxRetries** and **enableBuffer** configure 
           class="ch.ralscha.extdirectspring.controller.Configuration" 
           p:timeout="12000" p:maxRetries="10" p:enableBuffer="false"/>
 
-A call to api.js is sending these parameters if specified to the client as part of the remoting configuration. 
+A call to api.js is sending these parameters, if specified, to the client as part of the remoting configuration. 
 
 Example output of a call to api-debug.js with the above configuration present in the Spring context.
     Ext.ns('Ext.app');
@@ -29,7 +29,7 @@ Example output of a call to api-debug.js with the above configuration present in
       "enableBuffer" : false
     };
 
-If not specified the server does not send these three properties to the client. 
+If not specified the server does not send these properties to the client. 
 RemotingProvider will then use these default values: timeout=30000, maxRetries=1 and enableBuffer=10   
 
 ## synchronizeOnSession
@@ -40,7 +40,7 @@ This is useful when the server method needs to manipulate session objects.
           class="ch.ralscha.extdirectspring.controller.Configuration" 
           p:synchronizeOnSession="true"
 
-Instead of globally turn on this feature every method can individually specify the synchronizeOnSession with the @ExtDirectMethod annotation.
+Instead of globally turn on this feature, every method can individually specify the synchronizeOnSession with the @ExtDirectMethod annotation.
 
     @ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY, synchronizeOnSession=true)
     public List<User> create(List<User> newUsers) {
