@@ -39,7 +39,7 @@ http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html
 
 The class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) helps building the response and writes it into the http servlet response. 
 
-See also [[Form Post Exception Handling|Exception Handling]]
+See also [[Form Post Exception Handling]]
 
 ## Client
 
