@@ -54,13 +54,13 @@
 - STORE_MODIFY methods are now able to handle single object parameters. Additional to the handling of collection parameters.
 
     A store modify method that handles one record. The client is only allowed to send one record. For example: Ext.data.Model.save()
-```   
+```
 	@ExtDirectMethod(ExtDirectMethodType.STORE_MODIFY)
 	public Contact update(Contact modifiedContact) {
 	}
-```   
+```
     If the client is able to send one or many records you have to use a collection. For example a Store with autoSync=false and the user changes one or more records before he starts a manual sync.
-```   
+```
 	@ExtDirectMethod(ExtDirectMethodType.STORE_MODIFY)
 	public List<Contact> update(List<Contact> modifiedContacts) {
 	}
