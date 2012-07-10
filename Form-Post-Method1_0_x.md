@@ -40,7 +40,8 @@ http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html
 
 The class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) 
 helps building the mandatory response object [ExtDirectResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponse.html).
-----
+
+
 ## Client
 
 To configure a form post handler simply configure the *submit* property in the api configuration of BasicForm.
