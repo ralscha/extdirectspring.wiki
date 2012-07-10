@@ -38,15 +38,14 @@
 
 ## 1.0.13 - October 31, 2011
 
-- Enhancement: Allow api requests to ask for multiple groups (separated with comma)
-```/controller/api.js?group=group1,group2,group3```
+- Enhancement: Allow api requests to ask for multiple groups (separated with comma): ```/controller/api.js?group=group1,group2,group3```
 
 - Enhancement: Allow a method to be in multiple groups
-```   
+```
     ExtDirectMethod(group = "group1,group2,group3")
     public String aMethod(String aParameter) {
     }
-```   
+```
 
 - Updated to Jackson 1.9.1
 
