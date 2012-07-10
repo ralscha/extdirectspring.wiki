@@ -67,11 +67,8 @@ It's possible to send additional parameters with the **submit** method.
         }
       });
 
-----
-## Examples
 
+## Examples
 - http://eds.rasc.ch/demo/extjs3/form.html
-  
 - http://eds.rasc.ch/demo/extjs4/form.html
-  
 - http://eds.rasc.ch/demo/extjs41/form.html
