@@ -32,19 +32,45 @@ class [ExtDirectStoreResponse](http://jenkins.rasc.ch/jenkins/job/ExtDirectSprin
 
 
 [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) contains these properties
-|| **query** || String || This property is used for combo boxes where queryMode is 'remote'. <br>If the user types something into the combo box, requests are sent to the server and this property contains the user input. ||
-|| **limit** || Integer || If the control on the client side uses paging this parameter specifies the number of records the server should send back in one request ||
-|| **start** || Integer || In a paging request this specifies the starting index. The program has to send the data rows from *start* until *start+limit-1* back ||
-|| **page**  || Integer || In a paging request specifies the requested page. Ext JS 3.0 only sends limit and start, Ext JS 4.x additionally sends *page*. ||
-|| **sort** || String || Name of the field to sort the list ||
-|| **dir** || String || Sort direction. "ASC" for ascending and "DESC" for descending ||
-|| **groupBy** || String || Name of the field to group the list ||
-|| **groupDir** || String || Sort direction of the group field. "ASC" for ascending and "DESC" for descending ||
-|| **sorters** || List SortInfo || Ext JS 4.x supports more than one sorter for a grid. This collection contains all the specified sort informations. ||
-|| **groups** || List GroupInfo || Ext JS 4.x supports more than one group for a grid. This collection contains all the specifed group informations. || 
-|| **filters** || List Filter || List of Grid Filters ||
-|| **params** || Map || Contains all the parameters the client specified in the extraParams property ||
 
+<table>
+<tr>
+<td>query</td><td>String</td><td>This property is used for combo boxes where queryMode is 'remote'. If the user types something into the combo box, requests are sent to the server and this property contains the user input.</td>
+</tr>
+<tr>
+<td>limit</td><td>Integer</td><td>If the control on the client side uses paging this parameter specifies the number of records the server should send back in one request</td>
+</tr>
+<tr>
+<td>start</td><td>Integer</td><td>In a paging request this specifies the starting index. The program has to send the data rows from *start* until *start+limit-1* back</td>
+</tr>
+<tr>
+<td>page</td><td>Integer</td><td>In a paging request specifies the requested page. Ext JS 3.0 only sends limit and start, Ext JS 4.x additionally sends *page*.</td>
+</tr>
+<tr>
+<td>sort</td><td>String</td><td>Name of the field to sort the list</td>
+</tr>
+<tr>
+<td>dir</td><td>String</td><td>Sort direction. "ASC" for ascending and "DESC" for descending</td>
+</tr>
+<tr>
+</td><td>groupBy</td><td>String</td><td>Name of the field to group the list</td>
+</tr>
+<tr>
+<td>groupDir</td><td>String</td><td>Sort direction of the group field. "ASC" for ascending and "DESC" for descending</td>
+</tr>
+<tr>
+<td>sorters</td><td>List SortInfo</td><td>Ext JS 4.x supports more than one sorter for a grid. This collection contains all the specified sort informations.</td>
+</tr>
+<tr>
+<td>groups</td><td>List GroupInfo</td><td>Ext JS 4.x supports more than one group for a grid. This collection contains all the specifed group informations.</td>
+</tr>
+<tr>
+<td>filters</td><td>List Filter</td><td>List of Grid Filters</td>
+</tr>
+<tr>
+<td>params</td><td>Map</td><td>Contains all the parameters the client specified in the extraParams property</td>
+</tr>
+</table>
 
 The properties are null if there is no data, except the collection properties (sorters, groups, filters) which are set to an empty list.
 
@@ -62,7 +88,7 @@ To create an instance of [ExtDirectStoreResponse](http://jenkins.rasc.ch/jenkins
       //The first two constructors set the success flag to true.
       return new ExtDirectStoreResponse(totalNoOfRows, aCollection, false);
 
-**Grid Filters**<br>
+####Grid Filters
 The filters property of ExtDirectStoreReadRequest is a list of Filters. There are 5 implementation of the [Filter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/Filter.html) interface.
 - [BooleanFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/BooleanFilter.html)
 - [DateFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/DateFilter.html)
@@ -201,7 +227,7 @@ The default paging size of 25 can be overridden with pageSize. The following con
     });
 
 To support paging it's mandatory to specify the root property of the proxy reader.
-With ExtDirectSpring this is always {{{reader: { root: 'records'} }}} and the server method
+With ExtDirectSpring this is always `reader: { root: 'records'}` and the server method
 has to return a ExtDirectStoreResponse instance.
 
     Ext.define('MyModel', {
