@@ -11,7 +11,6 @@ Form post methods need to fulfill some requirements:
 - The method is a member of a Spring MVC @Controller bean
 - The method returns nothing (void) and has to write the response with the help of [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
 
-    
     @Controller
     public class Profile {
     
