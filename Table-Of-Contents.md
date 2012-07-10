@@ -6,7 +6,7 @@
 
 - Configuration
     - [Spring XML](ConfigSpringXML)
-    - [Spring Java Config]ConfigSpringJava)
+    - [Spring Java Config](Config-Spring-Java-Config)
     - [[Api]]
     - [Additional Options](Configuration)
 - Server Methods
