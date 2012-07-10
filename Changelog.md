@@ -43,18 +43,17 @@
     With the help of ExtDirectResponseBuilder has to be created and written into the response. 
     There is no longer a difference between methods with and without file upload. 
 
-    ExtDirectResponseBuilder.create(servletRequest, servletResponse)
-       .addResultProperty("key", value)
-       .addErrors(...)
-	   .buildAndWrite(); 
+        ExtDirectResponseBuilder.create(servletRequest, servletResponse)
+          .addResultProperty("key", value)
+          .addErrors(...)
+	  .buildAndWrite(); 
 
     OR
 
-    ExtDirectResponseBuilder builder = new ExtDirectResponseBuilder(servletRequest, servletResponse);
-    builder.addResultProperty("key", value);
-    builder.addErrors(...);
-    builder.buildAndWrite(); 
-
+        ExtDirectResponseBuilder builder = new ExtDirectResponseBuilder(servletRequest, servletResponse);
+        builder.addResultProperty("key", value);
+        builder.addErrors(...);
+        builder.buildAndWrite(); 
 
 ----
 [Changelog for older version 1.0.x](Changelog1_0_x)
