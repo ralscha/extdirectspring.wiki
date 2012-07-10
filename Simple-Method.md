@@ -49,7 +49,7 @@ The client does not see these server object parameters and calls the
 
 The library also supports [@DateTimeFormat](http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/format/annotation/DateTimeFormat.html) 
 and [@NumberFormat](http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/format/annotation/NumberFormat.html) 
-annotation besides the parameters. 
+annotation. 
 
       @ExtDirectMethod
       public Map<String, Object> aMethod(@DateTimeFormat(iso = ISO.DATE_TIME) Date aDate, 
