@@ -1,6 +1,4 @@
-# How to setup ExtDirectSpring with Spring XML
-
-**ExtDirectSpring** has to be embedded in a Spring MVC application. 
+ExtDirectSpring has to be embedded in a Spring MVC application. 
 Spring MVC needs a dispatcher servlet, which is specified in web.xml
 
     <servlet>
@@ -14,10 +12,7 @@ Spring MVC needs a dispatcher servlet, which is specified in web.xml
       <url-pattern>/action/*</url-pattern>
     </servlet-mapping>
 
-With this configuration the corresponding Spring context file must be 
-located in the same directory as web.xml and 
-the name is action-servlet.xml. Another possibility is to specify 
-the name and location of the file with the *contextConfigLocation* 
+With this configuration the corresponding Spring context file must be located in the same directory as web.xml and the name is action-servlet.xml. Another possibility is to specify the name and location of the file with the *contextConfigLocation* 
 init parameter.
 
     <servlet>
@@ -46,16 +41,15 @@ Either way the Spring context file should look like this.
       
     </beans>
 
-The *component-scan* and *annotation-driven* tags are mandatory for 
-**ExtDirectSpring**. The *multipartResolver* bean is only needed for 
-file uploads and can be omitted. 
+The **component-scan** and **annotation-driven** tags are mandatory for ExtDirectSpring. The **multipartResolver** bean is only needed for file uploads and can be omitted. 
 
 On a Servlet 3.0 server it's possible to replace the CommonsMultipartResolver with the StandardServletMultipartResolver 
+
     <bean id="multipartResolver"
           class="org.springframework.web.multipart.support.StandardServletMultipartResolver">
     </bean>
-This resolver uses the multipart support in Servlet 3.0. To make it work it's also 
-necessary to enable multipart support on the servlet. 
+
+This resolver uses the multipart support in Servlet 3.0. To make it work it's also necessary to enable multipart support on the servlet. 
 
     <servlet>
       <servlet-name>controller</servlet-name>
