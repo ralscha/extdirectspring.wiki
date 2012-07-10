@@ -2,7 +2,7 @@
 
 ExtDirectSpring supports polling services with (POST) and without (GET) parameters. 
 To configure a polling method it must be annotated with `@ExtDirectMethod(value = ExtDirectMethodType.POLL, event = "eventName")`. 
-The method must be part of a Spring managed bean. The *event* attribute is the name of the event and is optional. 
+The method must be a member of a Spring managed bean. The *event* attribute is the name of the event and is optional. 
 If omitted the name of the method will be used as the event name. If a polling method needs to support parameters 
 they have to be annotated with `@RequestParam`. The *value* attribute must match the name of the request parameter 
 and is optional if the code is compiled with debug informations. If there is no value attribute Spring tries to read the name of the parameter from the debug informations.
