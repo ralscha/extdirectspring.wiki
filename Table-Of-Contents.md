@@ -5,7 +5,7 @@
 - [[Setup Maven]]
 
 - Configuration
-  - [Config Spring XML](ConfigSpringXML)
+ - [Config Spring XML](ConfigSpringXML)
   - [[Config Spring Java Config|Config Spring JavaConfig]]
   - [[Api]]
   - [[Configuration]]
