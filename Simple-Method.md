@@ -45,11 +45,12 @@ Server object parameters may be added in any order.
       }
 
 The client does not see these server object parameters and calls the 
-*doSomething* method like this {{{testAction.doSomething(1, 2, 3, callback);}}}
+**doSomething** method like this `testAction.doSomething(1, 2, 3, callback);`
 
 The library also supports [@DateTimeFormat](http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/format/annotation/DateTimeFormat.html) 
 and [@NumberFormat](http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/format/annotation/NumberFormat.html) 
 annotation besides the parameters. 
+
       @ExtDirectMethod
       public Map<String, Object> aMethod(@DateTimeFormat(iso = ISO.DATE_TIME) Date aDate, 
                                          @NumberFormat(style = NumberFormat.Style.PERCENT) BigDecimal percent) {
@@ -60,13 +61,13 @@ annotation besides the parameters.
 ## Client
 
 The name of the Spring bean is the action name on the client side. 
-This statement **`testAction.doEcho('ping', callback)`** will call the method *doEcho* in the 
+This statement `testAction.doEcho('ping', callback)` will call the method **doEcho** in the 
 Spring bean **testAction** on the server. 
 Calls from the client are always asynchronous therefore they need a callback function, 
 that gets called when the server returns a result. The callback function is the 
 parameter after the values in the method call. If the server method does not have any parameters the 
-callback is the only parameter **`testAction.anotherAction(callback)`**. As the last parameter it's
-possible to specify the scope in which the callback should run in: **`testAction.doSomething(1, 2, 3, callback, this)`**.
+callback is the only parameter `testAction.anotherAction(callback)`. As the last parameter it's
+possible to specify the scope in which the callback should run in: `testAction.doSomething(1, 2, 3, callback, this)`.
 
 The order and number of the parameters is important and has to match the method signature on the 
 server side (without the server objects). 
@@ -96,10 +97,11 @@ The event object has some useful properties and methods:
 
 ### Events
 
-The Direct Manager supports two events *event* and *exception*. 
-The *event* is fired every time a direct call is returned to the client.
-The *exception* is fired is fired when an exception occurred.
+The Direct Manager supports two events **event** and **exception**. 
+The **event** is fired every time a direct call is returned to the client.
+The **exception** is fired when an exception occurred.
 A program can simply listen to this events by adding listeners to the Ext.direct.Manager
+
       //Ext JS 4.x and Sencha Touch 2
       
       Ext.direct.Manager.on('event', function(e) {
