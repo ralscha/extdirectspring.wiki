@@ -1,5 +1,5 @@
 The FORM_POST method handling changed in version 1.1.0. 
-[Here](FormPostMethod1_0_x) you find the documentation if you use FORM_POST methods with 1.0.x.
+[Here](Form Post Method1_0_x) you find the documentation if you use FORM_POST methods with 1.0.x.
 
 ## Server
 
