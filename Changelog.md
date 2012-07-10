@@ -51,9 +51,9 @@
     OR
 ```java    
     ExtDirectResponseBuilder builder = new ExtDirectResponseBuilder(servletRequest, servletResponse);
-	builder.addResultProperty("key", value);
+    builder.addResultProperty("key", value);
     builder.addErrors(...);
-	builder.buildAndWrite(); 
+    builder.buildAndWrite(); 
 ```
 
 ----
