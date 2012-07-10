@@ -82,7 +82,7 @@ Polling URLs are part of the POLLURLS object:
     });
 
 
-### Group
+###Group
 
 If an application consists of multiple HTML pages and the JavaScript code does not need to access all 
 server methods on every page, its possible to group the methods and expose only a subset of the server methods on a certain page.
@@ -90,7 +90,8 @@ server methods on every page, its possible to group the methods and expose only 
 ####Example
 There are two server methods available and we only want to call the first method on one page and the second method on another page.
 
-First thing to do is adding an attribute *group* to the **@ExtDirectMethod** annotation. 
+First thing to do is adding an attribute *group* to the @ExtDirectMethod annotation. 
+
     @Component
     public class TestAction {
       @ExtDirectMethod(group = "group1")
