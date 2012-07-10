@@ -44,9 +44,9 @@
     There is no longer a difference between methods with and without file upload. 
 
         ExtDirectResponseBuilder.create(servletRequest, servletResponse)
-          .addResultProperty("key", value)
-          .addErrors(...)
-	  .buildAndWrite(); 
+             .addResultProperty("key", value)
+             .addErrors(...)
+             .buildAndWrite(); 
 
     OR
 
