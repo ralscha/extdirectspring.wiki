@@ -1,3 +1,7 @@
+## 1.2.1-SNAPSHOT (Scheduled: tbd)
+
+*no changes yet*
+
 ## 1.2.0 - July 31, 2012
 
 - Push Jackson to version 2.0
