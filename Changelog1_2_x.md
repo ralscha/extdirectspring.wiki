@@ -9,3 +9,5 @@
 
   If you stuck on Java 1.5 use version 1.1.x. This release is still supported. 
 
+----
+[Changelog for older version 1.1.x](Changelog1_1_x)
