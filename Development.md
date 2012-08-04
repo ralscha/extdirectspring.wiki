@@ -1,4 +1,4 @@
-## Branch Strategy for ExtDirectSpring
+## Branch Strategy
 
 [[BranchStrategy.png]]
 
