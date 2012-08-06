@@ -6,9 +6,9 @@
   The content-type is configurable with Configuration.setJsContentType(String jsContentType)
   
 ```
-         <bean id="extDirectSpringConfiguration" 
-          class="ch.ralscha.extdirectspring.controller.Configuration" 
-          p:jsContentType="application/x-javascript"/>
+<bean id="extDirectSpringConfiguration" 
+      class="ch.ralscha.extdirectspring.controller.Configuration" 
+      p:jsContentType="application/x-javascript"/>
 ```  
 
 ## 1.2.0 - July 31, 2012
