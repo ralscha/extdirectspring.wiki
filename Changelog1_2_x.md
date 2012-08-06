@@ -4,7 +4,6 @@
   According to [RFC 4329](http://www.rfc-editor.org/rfc/rfc4329.txt) this is the official type for JavaScript.<br/> 
   Earlier version sent "application/x-javascript".<br/>
   The content-type is configurable with Configuration.setJsContentType(String jsContentType)
-  
 ```
 <bean id="extDirectSpringConfiguration" 
       class="ch.ralscha.extdirectspring.controller.Configuration" 
