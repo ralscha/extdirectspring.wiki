@@ -1,8 +1,8 @@
 ## 1.2.1-SNAPSHOT (Scheduled: tbd)
 
-- Responses of api.js and api-debug.js are now sent with the Content-Type "application/javascript".
+- Responses of api.js and api-debug.js are now sent with the Content-Type "application/javascript".<br/>
   According to [RFC 4329](http://www.rfc-editor.org/rfc/rfc4329.txt) this is the official type for JavaScript.<br/> 
-  Earlier version sent "application/x-javascript".<br/>   
+  Earlier version sent "application/x-javascript".<br/>
   The content-type is configurable with Configuration.setJsContentType(String jsContentType)
   
 ```
