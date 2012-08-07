@@ -1,14 +1,14 @@
 ##Table of Contents
 
 - [[Introduction]]
-- [Changelog 1.2.x](wiki/Changelog1_2_x)
-- [Changelog 1.1.x](wiki/Changelog1_1_x)
-- [Changelog 1.0.x](wiki/Changelog1_0_x)
-- [Migration 1.0 -> 1.1](wiki/Migraton1_0_to_1_1)
+- [Changelog 1.2.x](Changelog1_2_x)
+- [Changelog 1.1.x](Changelog1_1_x)
+- [Changelog 1.0.x](Changelog1_0_x)
+- [Migration 1.0 -> 1.1](Migraton1_0_to_1_1)
 - [[Setup Maven]]
 - Configuration
-    - [Spring XML](wiki/Config-SpringXML)
-    - [Spring Java Config](wiki/Config-Spring-Java-Config)
+    - [Spring XML](Config-SpringXML)
+    - [Spring Java Config](Config-Spring-Java-Config)
     - [[Api]]
     - [[Configuration]]
 - Server Methods
@@ -26,4 +26,4 @@
       - [[Form Post Exception Handling]]
 - [[Development]]      
 - [[Links]]
-- [Donation](wiki/Donate)
+- [Donation](Donate)
