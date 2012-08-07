@@ -1,29 +1,22 @@
-##Table of Contents
+**ExtDirectSpring** is a library that connects [Ext JS (3.x,4.x)](http://www.sencha.com/products/js/) 
+and [Sencha Touch 2](http://www.sencha.com/products/touch/) JavaScript applications with 
+[Spring 3 MVC](http://www.springsource.org/) back ends. The library implements 
+the [Ext.Direct](http://www.sencha.com/products/js/direct.php) specification. It supports all 
+the features of Ext.Direct, from simple remote calls to form posts with file upload.
 
-- [[Introduction]]
-- [Changelog 1.2.x](wiki/Changelog1_2_x)
-- [Changelog 1.1.x](wiki/Changelog1_1_x)
-- [Changelog 1.0.x](wiki/Changelog1_0_x)
-- [Migration 1.0 -> 1.1](wiki/Migraton1_0_to_1_1)
-- [[Setup Maven]]
-- Configuration
-    - [Spring XML](wiki/Config-SpringXML)
-    - [Spring Java Config](wiki/Config-Spring-Java-Config)
-    - [[Api]]
-    - [[Configuration]]
-- Server Methods
-  - [[Simple Method]]
-  - [[Simple Named Parameter Method]]
-  - [[Polling Method]]
-  - DirectStore
-      - [[Store Read Method]]
-      - [[Store Modify Method]]
-      - [[Tree Load Method]]
-  - Form
-      - [[Form Load Method]]
-      - [[Form Post Method]]
-      - [[Form Post With Upload]]
-      - [[Form Post Exception Handling]]
-- [[Development]]      
-- [[Links]]
-- [Donation](wiki/Donate)
+To make a server method accessible it needs to be annotated with **@ExtDirectMethod**
+
+    @Service
+    public class TestAction {
+    
+      @ExtDirectMethod
+      public long multiply(long num) {
+        return num * 8;
+      }
+    }
+
+and then call the method from JavaScript
+
+    testAction.multiply(2, function(result) {
+      Ext.MessageBox.alert("Result", result);
+    });

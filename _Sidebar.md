@@ -1,6 +1,6 @@
 ##Table of Contents
 
-- [[Introduction]]
+- [[Introduction](Home)]
 - [Changelog 1.2.x](Changelog1_2_x)
 - [Changelog 1.1.x](Changelog1_1_x)
 - [Changelog 1.0.x](Changelog1_0_x)
