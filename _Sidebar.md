@@ -1,29 +1,29 @@
 ##Table of Contents
 
-- [Introduction](Home)
-- [Changelog 1.2.x](Changelog1_2_x)
-- [Changelog 1.1.x](Changelog1_1_x)
-- [Changelog 1.0.x](Changelog1_0_x)
-- [Migration 1.0 -> 1.1](Migraton1_0_to_1_1)
-- [[Setup Maven]]
+- [Introduction](https://github.com/ralscha/extdirectspring/wiki/)
+- [Changelog 1.2.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_2_x)
+- [Changelog 1.1.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_1_x)
+- [Changelog 1.0.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_0_x)
+- [Migration 1.0 -> 1.1](https://github.com/ralscha/extdirectspring/wiki/Migraton1_0_to_1_1)
+- [Setup Maven](https://github.com/ralscha/extdirectspring/wiki/Setup-Maven)
 - Configuration
-    - [Spring XML](Config-SpringXML)
-    - [Spring Java Config](Config-Spring-Java-Config)
-    - [[Api]]
-    - [[Configuration]]
+    - [Spring XML](https://github.com/ralscha/extdirectspring/wiki/Config-SpringXML)
+    - [Spring Java Config](https://github.com/ralscha/extdirectspring/wiki/Config-Spring-Java-Config)
+    - [Api](https://github.com/ralscha/extdirectspring/wiki/Api)
+    - [Configuration](https://github.com/ralscha/extdirectspring/wiki/Configuration)
 - Server Methods
-  - [[Simple Method]]
-  - [[Simple Named Parameter Method]]
-  - [[Polling Method]]
+  - [Simple Method](https://github.com/ralscha/extdirectspring/wiki/Simple-Method)
+  - [Simple Named Parameter Method](https://github.com/ralscha/extdirectspring/wiki/Simple-Named-Parameter-Method)
+  - [Polling Method](https://github.com/ralscha/extdirectspring/wiki/Polling-Method)
   - DirectStore
-      - [[Store Read Method]]
-      - [[Store Modify Method]]
-      - [[Tree Load Method]]
+      - [Store Read Method](https://github.com/ralscha/extdirectspring/wiki/Store-Read-Method)
+      - [Store Modify Method](https://github.com/ralscha/extdirectspring/wiki/Store-Modify-Method)
+      - [Tree Load Method](https://github.com/ralscha/extdirectspring/wiki/Tree-Load-Method)
   - Form
-      - [[Form Load Method]]
-      - [[Form Post Method]]
-      - [[Form Post With Upload]]
-      - [[Form Post Exception Handling]]
-- [[Development]]      
-- [[Links]]
-- [Donation](Donate)
+      - [Form Load Method](https://github.com/ralscha/extdirectspring/wiki/Form-Load-Method)
+      - [Form Post Method](https://github.com/ralscha/extdirectspring/wiki/Form-Post-Method)
+      - [Form Post With Upload](https://github.com/ralscha/extdirectspring/wiki/Form-Post-With-Upload)
+      - [Form Post Exception Handling](https://github.com/ralscha/extdirectspring/wiki/Form-Post-Exception-Handling)
+- [Development](https://github.com/ralscha/extdirectspring/wiki/Development)
+- [Links](https://github.com/ralscha/extdirectspring/wiki/Links)
+- [Donation](https://github.com/ralscha/extdirectspring/wiki/Donate)
