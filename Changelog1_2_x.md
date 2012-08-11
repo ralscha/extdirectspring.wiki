@@ -9,10 +9,10 @@ The content-type is configurable with Configuration.setJsContentType(String jsCo
       p:jsContentType="application/x-javascript"/>
 ```
 
-- The library now adds HTTP response headers to force caching on the client if request to **api.js** is fingerprinted.  
-These headers are: _Vary_, _Expires_, _ETag_ and _Cache-Control_  
+- The library now adds HTTP response headers to force caching on the client if request to **api.js** is fingerprinted. These headers are: _Vary_, _Expires_, _ETag_ and _Cache-Control_  
 This only happens when the URL is fingerprinted like this example: http://myserver/.../api-1.0.js  
-After the word 'api' a hyphen and after that any character follows. Examples: api-a.js, api-1.1.1.js, api-ac12e5f914.js, api-20120808101545.js
+After the word 'api' a hyphen and after that any character follows.  
+Examples: api-a.js, api-1.1.1.js, api-ac12e5f914.js, api-20120808101545.js
 
 ## 1.2.0 - July 31, 2012
 
