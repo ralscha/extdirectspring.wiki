@@ -30,7 +30,6 @@ public class Profile {
     }
 }
 ```
-```
 
 - Renamed ExtDirectStoreResponse to ExtDirectStoreResult. Makes it clear that this is not the actual response but 
 is wrapped in an ExtDirectResponse instance (result property) before the framework converts it into a JSON.
