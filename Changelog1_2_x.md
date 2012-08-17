@@ -42,14 +42,14 @@ public class Profile {
 }
 ```
 
-- Renamed ExtDirectStoreResponse to ExtDirectStoreResult. Makes it clear that this is not the actual response but 
+- Renamed ExtDirectStoreResponse to ExtDirectStoreReadResult. Makes it clear that this is not the actual response but 
 is wrapped in an ExtDirectResponse instance (result property) before the framework converts it into a JSON.
 This way we have a consistent naming scheme.   
-ExtDirectFormLoadResult (FORM_LOAD), ExtDirectFormPostResult (FORM_POST), ExtDirectStoreResult (STORE_READ)  
+ExtDirectFormLoadResult (FORM_LOAD), ExtDirectFormPostResult (FORM_POST), ExtDirectStoreReadResult (STORE_READ)  
 And if you look at the JSON the result object corresponds to one of these Result classes.
 
     ExtDirectStoreResponse is now a subclass of ExtDirectStoreResult and is annotated with @Deprecated. This way existing code still compiles and works but reports a deprecated warning.    
-Same for ExtDirectRawJsonStoreResult/ExtDirectRawJsonStoreResponse.
+Same for ExtDirectRawJsonStoreResult/ExtDirectRawJsonStoreReadResult.
 
 
 ## 1.2.0 - July 31, 2012
