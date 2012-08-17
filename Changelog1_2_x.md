@@ -14,7 +14,7 @@ This only happens when the URL is fingerprinted like this example: http://myserv
 After the word 'api' a hyphen and after that any character follows.  
 Examples: api-a.js, api-1.1.1.js, api-ac12e5f914.js, api-20120808101545.js
 
-- FORM_POST methods no longer need to be a member of a @Controller class and no longer need the @RequestMapping annotation. They can now be a member of any Spring managed bean (@Service, @Component, ...) like all the other extdirectspring method types. But they have to return an instance of ExtDirectFormPostResponse.  
+- FORM_POST methods no longer need to be a member of a @Controller class and no longer need the @RequestMapping annotation. They can now be a member of any Spring managed bean (@Service, @Component, ...) like all the other extdirectspring method types. But they have to return an instance of ExtDirectFormPostResult.  
 The old way with @Controller,@RequestMapping, return type void and ExtDirectResponseBuilder still works, so there is no need to change old code.  
 Example:
 ```
@@ -35,9 +35,9 @@ public class Profile {
 @Service
 public class Profile {
     @ExtDirectMethod(value = ExtDirectMethodType.FORM_POST, group = "form")
-    public ExtDirectFormPostResponse updateBasicInfo(@Valid BasicInfo basicInfo, BindingResult result) {
+    public ExtDirectFormPostResult updateBasicInfo(@Valid BasicInfo basicInfo, BindingResult result) {
         //....
-        return new ExtDirectFormPostResponse(result);
+        return new ExtDirectFormPostResult(result);
     }
 }
 ```
