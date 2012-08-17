@@ -37,8 +37,7 @@ This way we have a consistent naming scheme.
 ExtDirectFormLoadResult (FORM_LOAD), ExtDirectFormPostResult (FORM_POST), ExtDirectStoreResult (STORE_READ)  
 And if you look at the JSON the result object corresponds to one of these Result classes.
 
-ExtDirectStoreResponse is now a subclass of ExtDirectStoreResult and is annotated with @Deprecated. This way
-existing code still compiles and works but reports a deprecated warning.    
+    ExtDirectStoreResponse is now a subclass of ExtDirectStoreResult and is annotated with @Deprecated. This way existing code still compiles and works but reports a deprecated warning.    
 Same for ExtDirectRawJsonStoreResult/ExtDirectRawJsonStoreResponse.
  
 //NEW
