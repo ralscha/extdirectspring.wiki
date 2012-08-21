@@ -18,7 +18,7 @@ Examples: api-a.js, api-1.1.1.js, api-ac12e5f914.js, api-20120808101545.js
 The old way with @Controller,@RequestMapping, return type void and ExtDirectResponseBuilder still works, so there is no need to change old code.  
 Example:
 ```
-//OLD
+//OLD. Still supported
 @Controller
 public class Profile {
     @ExtDirectMethod(ExtDirectMethodType.FORM_POST)
