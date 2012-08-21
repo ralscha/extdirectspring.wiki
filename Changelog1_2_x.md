@@ -51,6 +51,24 @@ And if you look at the JSON the result object corresponds to one of these Result
     ExtDirectStoreResponse is now a subclass of ExtDirectStoreReadResult and is annotated with @Deprecated. This way existing code still compiles and works but reports a deprecated warning.    
 Same for ExtDirectRawJsonStoreResult/ExtDirectRawJsonStoreReadResult.
 
+- Support for concurrent execution of batched method calls. This is disabled by default. To enable it set Configuration.batchedMethodsExecutionPolicy to CONCURRENT and specify
+a thread pool Configuration.batchedMethodsExecutorService. If policy is set to CONCURRENT and no executor service is specified the library will create a 
+fixed thread pool with 5 threads (Executors.newFixedThreadPool(5)).  
+Example:  
+```
+	<bean id="threadPool" class="org.springframework.scheduling.concurrent.ThreadPoolExecutorFactoryBean">
+	  <property name="corePoolSize" value="50" />
+	  <property name="maxPoolSize" value="200" />
+	  <property name="queueCapacity" value="5000" />
+	</bean>
+
+	<bean id="extDirectSpringConfiguration" class="ch.ralscha.extdirectspring.controller.Configuration">
+	    <property name="batchedMethodsExecutionPolicy" value="CONCURRENT" />
+	    <property name="batchedMethodsExecutorService" ref="threadPool"/>
+	</bean>
+```
+
+- Support for [FilterBar](https://market.sencha.com/users/68/extensions/95) plugin.
 
 ## 1.2.0 - July 31, 2012
 
