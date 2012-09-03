@@ -1,4 +1,4 @@
-## 1.2.1-SNAPSHOT (Scheduled: tbd)
+## 1.2.1-SNAPSHOT (Scheduled: September 30, 2012)
 
 - Responses of **api.js** and **api-debug.js** are now sent with the Content-Type "application/javascript". According to [RFC 4329](http://www.rfc-editor.org/rfc/rfc4329.txt) this is the official type for JavaScript. 
 Earlier version of the library sent "application/x-javascript".  
