@@ -1,4 +1,5 @@
 ## 1.2.2-SNAPSHOT (Scheduled: tbd)
+_no changes yet_
 
 ## 1.2.1 - September 30, 2012
 
