@@ -1,42 +1,31 @@
-The FORM_POST with upload method handling changed in version 1.1.0. 
-[Here](Form Post With Upload1_0_x) you find the documentation if you use this kind of FORM_POST methods with version 1.0.x.
+Since 1.2.1 the library is able to handle FORM_POST the same way as all the other method types. 
+FORM_POST methods in 1.1.x style are still supported. See documentation here: [Form Post Methods 1.1.x](Form Post With Upload1_1_x) 
+If you use version 1.0.x of the library see documentation here: [Form Post Methods 1.0.x](Form Post With Upload1_0_x)   
+If you write 1.2.1 style FORM_POST methods exception handling described here [[Form Post Exception Handling]] is *not needed*. 
 
 ## Server
 
-Don't forget to configure a multipartResolver in the Spring context file
-and add commons-fileupload and commons-io libraries to the classpath if necessary ([[Setup Maven]]). 
+A FORM_POST method handles submits of a Ext.form.Panel. The method has to be annotated with `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)` and it has to
+return an instance of (ExtDirectFormPostResult)[http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectFormPostResult.html].
+If such a method should handle file uploads make sure there is a multipartResolver in the Spring context configured and the libraries commons-fileupload and commons-io
+are in the classpath if necessary ([[Setup Maven]]). 
+ 
+A FORM_POST method that handles file uploads normally has one or more parameters of type type [MultipartFile](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html)
+to access the uploaded file(s).
 
-Requirements are the same as a [[Form Post Method]] method has.
+    @Service
+    public class UploadService {
 
-- These annotations are present
-    - `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)`
-    - `@RequestMapping`
-- The value of the @RequestMapping _method_ attribute is RequestMethod.POST
-- The method is a member of a Spring MVC @Controller bean
-- The method returns nothing (void) and has to write the response with the help of [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
+        @ExtDirectMethod(ExtDirectMethodType.FORM_POST)
+        public ExtDirectFormPostResult uploadTest(@RequestParam("fileUpload") MultipartFile file) throws IOException {
 
-In addition add one or more parameter(s) of type [MultipartFile](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html) to have access to the uploaded file(s).
+            ExtDirectFormPostResult resp = new ExtDirectFormPostResult(true);
 
-    @Controller
-    public class UploadController {
-    
-      @ExtDirectMethod(ExtDirectMethodType.FORM_POST)
-      @RequestMapping(value = "/uploadTest", method = RequestMethod.POST)
-      public void uploadTest(Locale locale, 
-                             HttpServletRequest request, 
-                             HttpServletResponse response,
-                             @RequestParam("fileUpload") MultipartFile file) throws IOException {
-    
-        ExtDirectResponseBuilder builder = new ExtDirectResponseBuilder(request, response);
-        ...
-        builder.successful();
-        builder.buildAndWrite();
-      }
+            if (file != null && !file.isEmpty()) {
+                resp.addResultProperty("fileContents", new String(file.getBytes(), StandardCharsets.ISO_8859_1));
+            }
+            return resp;
     }
-
-The class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) helps building the response and writes it into the http servlet response. 
-
-See also [[Form Post Exception Handling]]
 
 
 ## Client Ext JS 3.x

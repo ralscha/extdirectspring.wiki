@@ -1,35 +1,31 @@
-The FORM_POST method handling changed in version 1.1.0. 
-[Here](Form Post Method1_0_x) you find the documentation if you use FORM_POST methods with 1.0.x.
+Since 1.2.1 the library is able to handle FORM_POST the same way as all the other method types. 
+FORM_POST methods in 1.1.x style are still supported. See documentation here: [Form Post Methods 1.1.x](Form Post Method1_1_x) 
+If you use version 1.0.x of the library see documentation here: [Form Post Methods 1.0.x](Form Post Method1_0_x)   
+If you write 1.2.1 style FORM_POST methods exception handling described here [[Form Post Exception Handling]] is *not needed*. 
 
 ## Server
 
-Form post methods need to fulfill some requirements:
-- These annotations are present
-    - `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)`
-    - `@RequestMapping`
-- The value of the @RequestMapping *method* attribute is RequestMethod.POST
-- The method is a member of a Spring MVC @Controller bean
-- The method returns nothing (void) and has to write the response with the help of [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
-
+A FORM_POST method handles submits of a Ext.form.Panel. The method has to be annotated with `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)` and it has to
+return an instance of (ExtDirectFormPostResult)[http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectFormPostResult.html].
 
 ```
-    @Controller
-    public class Profile {
-    
-      @ExtDirectMethod(ExtDirectMethodType.FORM_POST)
-      @RequestMapping(value = "/updateBasicInfo", method = RequestMethod.POST)
-      public void updateBasicInfo(HttpServletRequest request,
-                                  HttpServletResponse response, 
-                                  @Valid BasicInfo basicInfo, 
-                                  BindingResult result) {
-        if (!result.hasErrors()) {
-          if (basicInfo.getEmail().equals("aaron@extjs.com")) {
-            result.rejectValue("email", null, "email already taken");
-          }
-        }
-        ExtDirectResponseBuilder.create(request, response).addErrors(result).buildAndWrite();
-      }
-    }
+@Service
+public class Profile {
+
+	//...	
+
+	@ExtDirectMethod(ExtDirectMethodType.FORM_POST)
+	public ExtDirectFormPostResult updateBasicInfo(@Valid BasicInfo basicInfo, BindingResult result) {
+
+		if (!result.hasErrors()) {
+			if (basicInfo.getEmail().equals("aaron@extjs.com")) {
+				result.rejectValue("email", null, "email already taken");
+			}
+		}
+
+		return new ExtDirectFormPostResult(result);
+	}
+}
 ```
 Such a method supports all the arguments a normal Spring MVC method does:<br/>
 http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/mvc.html#mvc-ann-requestmapping-arguments
@@ -37,9 +33,7 @@ http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html
 Validation is also working the same way:<br/>
 http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/validation.html#validation-mvc
 
-The class [ExtDirectResponseBuilder](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) helps building the response and writes it into the http servlet response. 
 
-See also [[Form Post Exception Handling]]
 
 ## Client
 
