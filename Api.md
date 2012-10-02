@@ -120,7 +120,7 @@ The query parameter *group* can request more than one group. The following examp
     <script type="text/javascript" src="action/api.js?group=group1,group2"></script>
 
 
-###Cacheing (since 1.2.1)
+###Caching (since 1.2.1)
 
 When the request to api.js is fingerprinted the library adds the following http headers to the response:
   _Vary_ 
