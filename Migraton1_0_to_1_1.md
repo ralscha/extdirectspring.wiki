@@ -21,14 +21,14 @@ All the deprecated code from 1.0.x was removed.
   
 ### Method scanning
 
-Method scanning now happens during startup of the application. In 1.0.x the scanning happend after the first request to api.js. This new behavior allows the library to report configuration problems and errors during startup. If something is not working look for warnings and errors in the log output.
+Method scanning now happens during startup of the application. In 1.0.x the scanning happened after the first request to api.js. This new behavior allows the library to report configuration problems and errors during startup. If something is not working look for warnings and errors in the log output.
 
 
 ### JSON Handling
 
 In version 1.0.x json serializing is handled by the [MappingJacksonHttpMessageConverter](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/http/converter/json/MappingJacksonHttpMessageConverter.html) and by ExtDirectSprings own [JsonHandler](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/util/JsonHandler.html). Deserializing is handled by MappingJacksonHttpMessageConverter. 
 
-In version 1.1.x serializing and deserializing is handled by the [JsonHandler](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/util/JsonHandler.html). MappingJacksonHttpMessageConverter is no longer needed for ExtDirectSpring 1.1. If there is a special configured MappingJacksonHttpMessageConverter in the appliation you have to change this and configure the JsonHandler instead. Here an example with Spring JavaConfig. 
+In version 1.1.x serializing and deserializing is handled by the [JsonHandler](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/util/JsonHandler.html). MappingJacksonHttpMessageConverter is no longer needed for ExtDirectSpring 1.1. If there is a specially configured MappingJacksonHttpMessageConverter in the application you have to change this and configure the JsonHandler instead. Here an example with Spring JavaConfig. 
 
     @Bean
     public JsonHandler jsonHandler() {	
