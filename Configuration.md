@@ -55,6 +55,15 @@ This property specifies that the Jackson ObjectMapper should work like in versio
 
 Instead of globally turn on this feature every method can individually configure the streamResponse property with the @ExtDirectMethod annotation.
 
+## Content-Type for api.js (since 1.2.1)
+By default responses to **api.js** and **api-debug.js** requests are sent with Content-Type "application/javascript". This value can be changed with the config option _jsContentType_
+
+```
+<bean id="extDirectSpringConfiguration" 
+      class="ch.ralscha.extdirectspring.controller.Configuration" 
+      p:jsContentType="application/x-javascript"/>
+```
+
 ## Error Messages
 
 If an exception happens on the server and there is no special configuration present the server sends this response
