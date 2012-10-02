@@ -18,7 +18,7 @@ After the word 'api' a hyphen and after that any character follows.
 Examples: api-a.js, api-1.1.1.js, api-ac12e5f914.js, api-20120808101545.js
 
 - FORM_POST methods no longer need to be a member of a @Controller class and no longer need the @RequestMapping annotation. They can now be a member of any Spring managed bean (@Service, @Component, ...) like all the other extdirectspring method types. But they have to return an instance of ExtDirectFormPostResult.  
-The old way with @Controller,@RequestMapping, return type void and ExtDirectResponseBuilder still works, so there is no need to change old code.  
+The old way with @Controller, @RequestMapping, return type void and ExtDirectResponseBuilder still works, so there is no need to change old code.  
 Example:
 ```
 //OLD. Still supported
@@ -45,9 +45,7 @@ public class Profile {
 }
 ```
 
-- Renamed ExtDirectStoreResponse to ExtDirectStoreReadResult. Makes it clear that this is not the actual response but 
-is wrapped in an ExtDirectResponse instance (result property) before the framework converts it into a JSON.
-This way we have a consistent naming scheme.   
+- Renamed ExtDirectStoreResponse to ExtDirectStoreReadResult. Makes it clear that this is not the actual response but is wrapped in an ExtDirectResponse instance (result property) before the framework converts it into a JSON. This way we have a consistent naming scheme.   
 ExtDirectFormLoadResult (FORM_LOAD), ExtDirectFormPostResult (FORM_POST), ExtDirectStoreReadResult (STORE_READ)  
 And if you look at the JSON the result object corresponds to one of these Result classes.
 
@@ -55,7 +53,7 @@ And if you look at the JSON the result object corresponds to one of these Result
 Same for ExtDirectRawJsonStoreResult/ExtDirectRawJsonStoreReadResult.
 
 - Support for concurrent execution of batched method calls. This is disabled by default. To enable it set Configuration.batchedMethodsExecutionPolicy to CONCURRENT and specify
-a thread pool Configuration.batchedMethodsExecutorService. If policy is set to CONCURRENT and no executor service is specified the library will create a 
+a thread pool Configuration.batchedMethodsExecutorService. If the policy is set to CONCURRENT and no executor service is specified the library will create a 
 fixed thread pool with 5 threads (Executors.newFixedThreadPool(5)).  
 Example:  
 ```
@@ -78,7 +76,10 @@ Example:
 - Push Jackson to version 2.0
 - New minimal requirements for this release are: Java 1.6, Spring 3.1.2, Jackson 2.0.5 and Servlet 2.4
 
-  If you stuck on Java 1.5 use version 1.1.x. This release is still supported. 
+  If you stuck with Java 1.5 use version 1.1.x. This release is still supported. 
+
+----
+[ Java 1.5 use version 1.1.x. This release is still supported. 
 
 ----
 [Changelog for older version 1.1.x](Changelog1_1_x)
