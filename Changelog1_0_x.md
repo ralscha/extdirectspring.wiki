@@ -2,11 +2,11 @@
 
 ## 1.0.17 - April 30, 2012
 
-- Fix for [Issue 30](../issues/30). @DateTimeFormat where not recognized when the method was proxied (e.g. Spring-Security @PreAuthorize)
+- Fix for [Issue 30](../issues/30). @DateTimeFormat were not recognized when the method was proxied (e.g. Spring-Security @PreAuthorize)
 
 ## 1.0.16 - March 31, 2012
 
-- Fix for [Issue 29](../issues/29). The errors object in the response from a FORM_POST method now always contains the errors for the field inside an array. This makes it possible to send more than one error back for one specific field.
+- Fix for [Issue 29](../issues/29). The errors object in the response from a FORM_POST method now always contains the errors for the field in an array. This makes it possible to send more than one error back for one specific field.
    Old: 
 ```
     {"type":"rpc","tid":5,"action":"userService",
@@ -24,8 +24,8 @@
 
 ## 1.0.15 - February 29, 2012
 
-- Fix for [Issue 26](../issues/26). Regression tests failed when test machine use native Locale. Now the test sets the default locale to Locale.US
-- Fix for [Issue 28](../issues/28). Added entryClass to the ExtDirectMethod annotation. This specifies a concrete type of a collection entry if it using an interface.
+- Fix for [Issue 26](../issues/26). Regression tests failed when test machine uses native Locale. Now the test sets the default locale to Locale.US
+- Fix for [Issue 28](../issues/28). Added entryClass to the ExtDirectMethod annotation. This specifies a concrete type of a collection entry if its using an interface.
 
 ## 1.0.14 - January 31, 2012
 
@@ -59,7 +59,7 @@
 	public Contact update(Contact modifiedContact) {
 	}
 ```
-    If the client is able to send one or many records you have to use a collection. For example a Store with autoSync=false and the user changes one or more records before he starts a manual sync.
+    If the client is able to send one or many records you have to use a collection. For example a Store with autoSync=false and the user changes one or more record before he starts a manual sync.
 ```
 	@ExtDirectMethod(ExtDirectMethodType.STORE_MODIFY)
 	public List<Contact> update(List<Contact> modifiedContacts) {
