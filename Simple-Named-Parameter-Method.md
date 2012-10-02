@@ -51,7 +51,7 @@ Server object parameters may be added in any order.
 
 ## Client
 
-Calling the server method is similar to calling simple methods. Instead of adding the parameters one by one separated by comma, these methods expect a JavaScript object with the name of the parameter as the key. The names have to match but the order doesn't matter. As usual the methods support a callback function as parameter after the values and a scope as the last parameter
+Calling the server method is similar to calling simple methods. Instead of adding the parameters one by one separated by a comma, these methods expect a JavaScript object with the name of the parameter as the key. The names have to match but the order doesn't matter. As usual the methods support a callback function as parameter after the values and a scope as the last parameter
 
     var values = {lastName: 'Doe', firstName: 'John', age: 27};
     namedService.showDetails(values, callbackFunction);
