@@ -4,7 +4,8 @@ and [Sencha Touch 2](http://www.sencha.com/products/touch/) JavaScript applicati
 the [Ext.Direct](http://www.sencha.com/products/js/direct.php) specification. It supports all 
 the features of Ext.Direct, from simple remote calls to form posts with file upload.
 
-To make a server method accessible it needs to be annotated with **@ExtDirectMethod**
+To make a server method accessible it needs to be annotated with **@ExtDirectMethod** and it has to be a
+member of a Spring managed bean.
 
     @Service
     public class TestAction {
