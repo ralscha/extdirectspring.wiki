@@ -1,14 +1,15 @@
-Since 1.2.1 the library is able to handle FORM_POST the same way as all the other method types. 
-FORM_POST methods in 1.1.x style are still supported. See documentation here: [Form Post Methods 1.1.x](Form Post With Upload1_1_x) 
-If you use version 1.0.x of the library see documentation here: [Form Post Methods 1.0.x](Form Post With Upload1_0_x)   
+Since 1.2.1 the library is able to handle FORM_POST the same way as all the other method types.  
+FORM_POST methods written in 1.1.x style are still supported. See documentation [here](Form Post With Upload1_1_x). 
+
+If you use version 1.0.x of the library see documentation [here](Form Post With Upload1_0_x).   
+
 If you write 1.2.1 style FORM_POST methods exception handling described here [[Form Post Exception Handling]] is *not needed*. 
 
 ## Server
 
 A FORM_POST method handles submits of a Ext.form.Panel. The method has to be annotated with `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)` and it has to
-return an instance of (ExtDirectFormPostResult)[http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectFormPostResult.html].
-If such a method should handle file uploads make sure there is a multipartResolver in the Spring context configured and the libraries commons-fileupload and commons-io
-are in the classpath if necessary ([[Setup Maven]]). 
+return an instance of [ExtDirectFormPostResult](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectFormPostResult.html).
+If such a method should handle file uploads make sure there is a multipartResolver configured in the Spring context and the libraries commons-fileupload and commons-io are in the classpath if necessary ([[Setup Maven]]). 
  
 A FORM_POST method that handles file uploads normally has one or more parameters of type type [MultipartFile](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html)
 to access the uploaded file(s).
