@@ -129,7 +129,9 @@ Rules for response field **message**:
  
 ## Concurrent execution of batched method calls
 
-This feature is disabled by default. If enabled batched method calls from the client are executed in parallel on the server side. To enable it set _batchedMethodsExecutionPolicy_ to CONCURRENT and specify a thread pool with _batchedMethodsExecutorService_. If no thread pool is specified the library will create a fixed thread pool with 5 threads (Executors.newFixedThreadPool(5)).  
+If this feature is disabled (default) batched methods are executed one after another on the request handling thread. This could be a problem if first a method is called that runs a long time, because every method that follows has to wait. 
+
+To solve this problem it's possible to execute the methods in parallel by enabling this feature. To enable it set _batchedMethodsExecutionPolicy_ to CONCURRENT and specify a thread pool with _batchedMethodsExecutorService_. If no thread pool is specified the library will create a fixed thread pool with 5 threads (Executors.newFixedThreadPool(5)).  
 
 Example:  
 ```
@@ -146,4 +148,25 @@ Example:
 ```
 
 or with JavaConfig
-TODO
+
+    @Bean
+    public ThreadPoolExecutorFactoryBean threadPoolExecutorFactoryBean() {
+        ThreadPoolExecutorFactoryBean factory = new ThreadPoolExecutorFactoryBean();
+        factory.setCorePoolSize(50);
+        factory.setMaxPoolSize(200);
+        factory.setQueueCapacity(5000);
+        return factory;
+    }
+    @Bean
+    public ch.ralscha.extdirectspring.controller.Configuration configuration() throws Exception {
+        ch.ralscha.extdirectspring.controller.Configuration config = new ch.ralscha.extdirectspring.controller.Configuration();
+        config.setBatchedMethodsExecutionPolicy(BatchedMethodsExecutionPolicy.CONCURRENT);
+        config.setBatchedMethodsExecutorService(threadPoolExecutorFactoryBean().getObject());
+        return config;
+    }
+
+Be aware that enabling this feature can decrease performance in certain cases because of the thread handling overhead. Don't enable this feature without doing any performance measurements.
+
+If this feature is enabled and the client sends only one method call the library executes this method on the request handling thread and not with the help of the thread pool. In this case there is no thread handling performance penalty. 
+
+Remark: Form Posts can only execute one method and do not support batching. 
