@@ -17,7 +17,7 @@ Such an annotated method has to be a member of a Spring managed bean.
       }
     }
 
-If the methods needs access to server objects, like request and response, add the parameters to the method signature.
+If the methods need access to server objects, like request and response, add the parameters to the method signature.
 
       @ExtDirectMethod
       public String doEcho(String message, HttpServletRequest request) {
@@ -100,7 +100,7 @@ The event object has some useful properties and methods:
 The Direct Manager supports two events **event** and **exception**. 
 The **event** is fired every time a direct call is returned to the client.
 The **exception** is fired when an exception occurred.
-A program can simply listen to this events by adding listeners to the Ext.direct.Manager
+A program can simply listen to those events by adding listeners to the Ext.direct.Manager
 
       //Ext JS 4.x and Sencha Touch 2
       
