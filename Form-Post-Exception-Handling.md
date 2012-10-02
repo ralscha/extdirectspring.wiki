@@ -1,4 +1,4 @@
-_This article is not relevant if FORM_POST methods are written in the [1.2.1](Form-Post-Method) style._
+**This article is not relevant if FORM_POST methods are written in the [1.2.1](Form-Post-Method) style.**
 
 FORM_POST methods written with the [1.1.x](Form-Post-Method1_1_x) style are handled by the Springframework. That means ExtDirectSpring cannot catch and manage exceptions that are thrown in such methods. For all the other method types ExtDirectSpring catches the exceptions, converts them into json messages and sends them to the client.
 
