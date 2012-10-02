@@ -25,16 +25,16 @@ a property *leaf* that is false or true depending if the node has children or no
     
     }
 
-The client always sends a id field to the server, that contains the node id which the client is interested in. The name of the parameter has to match the config parameter 'nodeParam' from TreeStore or 'nodeParameter' from TreeLoader.
+The client always sends an id field to the server, that contains the node id which the client is interested in. The name of the parameter has to match the config parameter 'nodeParam' from TreeStore or 'nodeParameter' from TreeLoader.
 
-The first time the client will send a id "root" to the server. The server method may only send all the direct children 
+The first time the client will send an id "root" to the server. The server method may only send all the direct children 
 for this node id back. This way a load on demand tree can be implemented. 
 
 A TREE_LOAD method has to return a single object if it contains the root node and without the root node it has to return a collection or an array.
 
 The method is also able to handle additional request parameters. Parameters have to be annotated with @RequestParam if the code is not compiled with debug statements on or the name differs from the request parameter name. The value attribute has to match the name of the request parameter. 
 If there is no value attribute the name of the parameter is used. *defaultValue* and *required* attribute of the [@RequestParam](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) 
-annotation are supported and work the same way as in Spring MVC. Server object parameters are also supported (see [[Simple Method]]).
+annotation is supported and work the same way as in Spring MVC. Server object parameters are also supported (see [[Simple Method]]).
 
 ## Client Ext JS 3.x
 
@@ -65,7 +65,7 @@ The Ext.tree.TreeLoader is responsible to load the data from the server method.
 ## Client Ext JS 4.x
 
 Ext JS 4.x contains a Ext.data.TreeStore that loads the data for a tree panel. *nodeParam* specifies the node id name that 
-has to match the name of parameter on the server side.
+has to match the name of the parameter on the server side.
 
     var store = Ext.create('Ext.data.TreeStore', {
         nodeParam: 'id',
