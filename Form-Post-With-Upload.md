@@ -8,7 +8,7 @@ and add commons-fileupload and commons-io libraries to the classpath if necessar
 
 Requirements are the same as a [[Form Post Method]] method has.
 
-- These annotation are present
+- These annotations are present
     - `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)`
     - `@RequestMapping`
 - The value of the @RequestMapping _method_ attribute is RequestMethod.POST
