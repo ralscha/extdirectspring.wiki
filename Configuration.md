@@ -47,7 +47,7 @@ Instead of globally turn on this feature, every method can individually specify 
       //...
     }
 
-FORM_POST method do not support this feature.
+FORM_POST methods do not support this feature.
 
 ## streamResponse (since 1.1.0)
 
