@@ -1,5 +1,5 @@
 Since 1.2.1 the library is able to handle FORM_POST the same way as all the other method types.  
-FORM_POST methods in 1.1.x style are still supported. See documentation [here](Form Post Method1_1_x). 
+FORM_POST methods written in 1.1.x style are still supported. See documentation [here](Form Post Method1_1_x). 
 
 If you use version 1.0.x of the library see documentation [here](Form Post Method1_0_x).
 
