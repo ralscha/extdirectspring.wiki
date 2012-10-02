@@ -1,7 +1,3 @@
-## 1.1.4-SNAPSHOT (Scheduled: tbd)
-
-*no changes yet*
-
 ## 1.1.3 - July 1, 2012
 
 - Revert the 1.1.2 change that automatically wraps responses of **TREE_LOAD** methods. This does not work if the result contains the root node in this case the method has to return only one object.
