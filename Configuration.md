@@ -127,3 +127,23 @@ Rules for response field **message**:
 1. If there is no mapping and sendExceptionMessage is false send defaultExceptionMessage.
  
  
+## Concurrent execution of batched method calls
+
+This feature is disabled by default. If enabled batched method calls from the client are executed in parallel on the server side. To enable it set _batchedMethodsExecutionPolicy_ to CONCURRENT and specify a thread pool with _batchedMethodsExecutorService_. If no thread pool is specified the library will create a fixed thread pool with 5 threads (Executors.newFixedThreadPool(5)).  
+
+Example:  
+```
+	<bean id="threadPool" class="org.springframework.scheduling.concurrent.ThreadPoolExecutorFactoryBean">
+	  <property name="corePoolSize" value="50" />
+	  <property name="maxPoolSize" value="200" />
+	  <property name="queueCapacity" value="5000" />
+	</bean>
+
+	<bean id="extDirectSpringConfiguration" class="ch.ralscha.extdirectspring.controller.Configuration">
+	    <property name="batchedMethodsExecutionPolicy" value="CONCURRENT" />
+	    <property name="batchedMethodsExecutorService" ref="threadPool"/>
+	</bean>
+```
+
+or with JavaConfig
+TODO
