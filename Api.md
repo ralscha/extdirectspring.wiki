@@ -123,10 +123,10 @@ The query parameter *group* can request more than one group. The following examp
 ###Caching (since 1.2.1)
 
 When the request to api.js is fingerprinted the library adds the following http headers to the response:
-  _Vary_ 
-  _Expires_
-  _ETag_
-  _Cache-Control_ 
+  * _Vary_ 
+  * _Expires_
+  * _ETag_
+  * _Cache-Control_ 
 
 These headers should force the client to cache the response. 
 A fingerprinted request looks like this:
