@@ -1,7 +1,6 @@
-Since 1.2.1
+**Since 1.2.1**
 
-ExtDirectSpring contains a simple helper class that inspects java classes and create the corresponding Javascript code for Model objects. The
-generator is able to create code for Ext JS 4.x and Sencha Touch 2.x
+ExtDirectSpring contains a simple [generator](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelGenerator.html) that inspects java classes and creates the corresponding Javascript code for [Model](http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Model) objects. The generator is able to create code for Ext JS 4.x and Sencha Touch 2.x.
 
 
 **Example**
@@ -44,12 +43,11 @@ the generator creates this Ext JS code
     });
 
 
-The fields of the class do not have to be annotated with a special annotation. The generator tries to read all
-public accessible properties. If a field should not be part of the generated code annotate it with @JsonIgnore.
-As default the generator takes the full qualified name of the class as the name of the model object and the 
+The fields of the class do not have to be annotated with a special annotation. The generator tries to read all public accessible properties. If a field should not be part of the generated code annotate it with [@JsonIgnore](http://fasterxml.github.com/jackson-annotations/javadoc/2.0.2/com/fasterxml/jackson/annotation/JsonIgnore.html).
+As default the generator takes the fully qualified name of the class as the name of the model object and the 
 name of the property as the name of the field.
 
-Datatypes are mapped according to this list if not overwritten with the @ModelField annotation (see below)
+Datatypes are mapped according to this list if not overwritten with the [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) annotation (see below)
 
 <table>
 <tr><th>Java</th><th>Ext JS/Sencha Touch</th></tr>
@@ -82,7 +80,7 @@ Datatypes are mapped according to this list if not overwritten with the @ModelFi
 </table>
 
  
-Part of the generator are the annotations @ModelField and @Model. With these two annotations the default behaviour can
+Part of the generator are the annotations [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and [@Model](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html). With these two annotations the default behaviour can
 be overwritten and additional informations can be specified that are written to the model object source code. 
 
 **@Model**
@@ -105,8 +103,8 @@ be overwritten and additional informations can be specified that are written to 
 <tr><td>value</td><td>Name of the field. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-name">name</a>. If not present the name of the property is used.</td></tr>
 <tr><td>type</td><td>Type of the field. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-type">type</a>. If not specified the library uses the list above to determine the type.</td></tr>
 <tr><td>defaultValue</td><td>Default value. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-defaultValue">defaultValue</a>'.</td></tr>
-<tr><td>dateFormat</td><td>Specifies format of date. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-dateFormat">dateFormat</a>. For a list of all supported formats see Sencha Doc: <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.Date">Ext.Date</a>. Will be ignored if the field is not a {@link ModelType#DATE} field.</td></tr>
-<tr><td>useNull</td><td>If true null value is used if value cannot be parsed. If false default values are used (0 for integer and float, "" for string and false for boolean). Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-useNull">useNull</a>.Only used if type of field is int, float, string or boolean.</td></tr>
+<tr><td>dateFormat</td><td>Specifies the format of date. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-dateFormat">dateFormat</a>. For a list of all supported formats see Sencha Doc: <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.Date">Ext.Date</a>. Will be ignored if the field is not a {@link ModelType#DATE} field.</td></tr>
+<tr><td>useNull</td><td>If true null value is used if the value cannot be parsed. If false default values are used (0 for integer and float, "" for string and false for boolean). Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-useNull">useNull</a>.Only used if type of field is int, float, string or boolean.</td></tr>
 </table>
 
 
@@ -187,4 +185,4 @@ Sencha Touch 2.x model object
 
 
 In the current version the generator does not support associations and validations. This is on the roadmap for one of the next version.
-
+   
