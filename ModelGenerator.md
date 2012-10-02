@@ -102,8 +102,8 @@ be overwritten and additional informations can be specified that are written to 
 <tr><th>Attribute</th><th>Description</th></tr>
 <tr><td>value</td><td>Name of the field. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-name">name</a>. If not present the name of the property is used.</td></tr>
 <tr><td>type</td><td>Type of the field. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-type">type</a>. If not specified the library uses the list above to determine the type.</td></tr>
-<tr><td>defaultValue</td><td>Default value. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-defaultValue">defaultValue</a>'.</td></tr>
-<tr><td>dateFormat</td><td>Specifies the format of date. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-dateFormat">dateFormat</a>. For a list of all supported formats see Sencha Doc: <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.Date">Ext.Date</a>. Will be ignored if the field is not a {@link ModelType#DATE} field.</td></tr>
+<tr><td>defaultValue</td><td>Default value. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-defaultValue">defaultValue</a>.</td></tr>
+<tr><td>dateFormat</td><td>Specifies the format of date. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-dateFormat">dateFormat</a>. For a list of all supported formats see Sencha Doc: <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.Date">Ext.Date</a>. Will be ignored if the field is not a date field.</td></tr>
 <tr><td>useNull</td><td>If true null value is used if the value cannot be parsed. If false default values are used (0 for integer and float, "" for string and false for boolean). Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-useNull">useNull</a>.Only used if type of field is int, float, string or boolean.</td></tr>
 </table>
 
