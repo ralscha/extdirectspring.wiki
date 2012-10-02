@@ -4,7 +4,7 @@ The FORM_POST method handling changed in version 1.1.0.
 ## Server
 
 Form post methods need to fulfill some requirements:
-- These annotation are present
+- These annotations are present
     - `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)`
     - `@RequestMapping`
 - The value of the @RequestMapping *method* attribute is RequestMethod.POST
@@ -43,7 +43,7 @@ See also [[Form Post Exception Handling]]
 
 ## Client
 
-To configure a form post handler simply configure the *submit* property in the api configuration of BasicForm.
+To configure a form post handler add the *submit* property in the api configuration of BasicForm.
 
       //Ext JS 3.x
       var basicInfo = new Ext.form.FormPanel( {
