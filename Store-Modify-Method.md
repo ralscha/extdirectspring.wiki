@@ -2,7 +2,7 @@
 
 ####Create/Update
 
-A method that handles create and update requests from a DirectStore is is annotated 
+A method that handles create and update requests from a DirectStore is annotated 
 with **@ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)**. 
 The method has either a parameter of type Collection or a single object. The return type is the same 
 as the parameter.
@@ -29,7 +29,7 @@ as the parameter.
       
       
 
-The data in the DirectStore will be updated after the server roundtrip. Therefore the server method 
+The data in the DirectStore will be updated after the server round-trip. Therefore the server method 
 has the opportunity to change or reject data by simply return changed data or return 
 nothing. A common use case would be adding the primary key to the object after a database insert. 
 
@@ -63,7 +63,7 @@ The method can veto the destroy request by returning an empty collection.
 ####Destroy Ext JS 4.x and Sencha Touch 2
 
 The way destroy methods work changed with Ext JS 4.x. The client now sends the whole object to the server 
-like in the Create and Update methods. It also looks like there is no way to veto the destry method any more. 
+like in the Create and Update methods. It also looks like there is no way to veto the destroy method any more. 
 Although the server can simply ignore the delete request, but the user does not see the record anymore 
 on the client side, as long he's not reloading the data.
 
@@ -78,7 +78,7 @@ on the client side, as long he's not reloading the data.
 
 ## Client Ext JS 3.x
 
-On the client we need an instance of a JsonWriter. The *listful* property of the JsonWriter must be set to true. This way the writer always sends a list to the server even if there is only one insert, update or destroy record. Also the *encode* property  must have the value false. If the *writeAllFields* is true all fields of a record will be sent to the server, if false only changed fields are transmitted. 
+On the client we need an instance of a JsonWriter. The *listful* property of the JsonWriter must be set to true. This way the writer always sends a list to the server even if there is only one insert, update or destroy record. Also the *encode* property  must have the value false. If the *writeAllFields* is true all fields of a record will be sent to the server, if false only the changed fields are transmitted. 
 
       var writer = new Ext.data.JsonWriter( {
         writeAllFields: true,
