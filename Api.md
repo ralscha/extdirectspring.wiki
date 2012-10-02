@@ -118,3 +118,21 @@ And on the second page we use this script tag. That call will only import the do
 The query parameter *group* can request more than one group. The following example imports both methods into the code.
 
     <script type="text/javascript" src="action/api.js?group=group1,group2"></script>
+
+
+###Cacheing (since 1.2.1)
+
+When the request to api.js is fingerprinted the library adds the following http headers to the response:
+  _Vary_ 
+  _Expires_
+  _ETag_
+  _Cache-Control_ 
+
+These headers should force the client to cache the response. 
+A fingerprinted request looks like this:
+     
+      <script type="text/javascript" src="action/api-1.0.js"></script>
+
+After the word 'api' a hyphen and after that any character follows.  
+More Examples: api-a.js, api-1.1.1.js, api-ac12e5f914.js, api-20120808101545.js
+
