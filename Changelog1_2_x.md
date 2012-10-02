@@ -70,6 +70,7 @@ Example:
 ```
 
 - Support for [FilterBar](https://market.sencha.com/users/68/extensions/95) plugin.
+- Added a simple model generator. See more information here: [[ModelGenerator]]
 
 ## 1.2.0 - July 31, 2012
 
