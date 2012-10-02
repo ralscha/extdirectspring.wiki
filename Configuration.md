@@ -47,7 +47,7 @@ Instead of globally turn on this feature, every method can individually specify 
       //...
     }
 
-FORM_POST methods do not support this feature.
+<del>FORM_POST methods do not support this feature.</del> FORM_POST methods support this as well if they are written in the new 1.2.1 style. They do not support this if they are written in the old style.
 
 ## streamResponse (since 1.1.0)
 
