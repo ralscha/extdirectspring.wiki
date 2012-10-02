@@ -1,6 +1,6 @@
 # Donate via Paypal
 
-Because some people asked me about donation. 
+Because some people asked me about a donation. 
 Here is a way to donate via PayPal.
 Every donation is **very much appreciated**.
 
