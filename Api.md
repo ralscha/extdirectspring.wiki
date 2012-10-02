@@ -136,3 +136,22 @@ A fingerprinted request looks like this:
 After the word 'api' a hyphen and after that any character follows.  
 More Examples: api-a.js, api-1.1.1.js, api-ac12e5f914.js, api-20120808101545.js
 
+####Example
+
+Request to api.js
+
+    HTTP/1.1 200 OK
+    Date: Tue, 02 Oct 2012 06:06:22 GMT
+    Content-Type: application/javascript;charset=UTF-8
+    Vary: Accept-Encoding
+
+
+Request to api-1.0.js
+
+    HTTP/1.1 200 OK
+    Date: Tue, 02 Oct 2012 06:05:40 GMT
+    Vary: Accept-Encoding
+    Expires: Sun, 31 Mar 2013 06:05:40 GMT
+    ETag: "04feffd452e5177c41d874defb0ae4a1c"
+    Cache-Control: public, max-age=15552000
+    Content-Type: application/javascript;charset=UTF-8
