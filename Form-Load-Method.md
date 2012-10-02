@@ -19,7 +19,7 @@ Server object parameters are also supported (see [[Simple Method]]).
 
 ## Client
 
-It's important that in the BasicForm configuration the *paramsAsHash* property is set to true. The names of the fields have to match the property names from the Java bean. The load method can be specified in the api configuration with the *load* property. Parameters specified in *baseParams* will always be sent together with the request.
+It's important that in the BasicForm configuration the *paramsAsHash* property is set to true. The names of the fields have to match the property names from the Java bean. The load method can be specified in the api configuration with the *load* property. The parameters specified in *baseParams* will always be sent together with the request.
 
     //Ext JS 3.x
     var basicInfo = new Ext.form.FormPanel( {
