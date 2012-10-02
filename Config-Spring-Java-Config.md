@@ -17,7 +17,7 @@ A setup with JavaConfig still needs the DispatcherServlet described [here](Confi
 
 The MultipartResolver is only needed for file uploads. The CommonsMultipartResolver needs two additional libraries (commons-fileupload and commons-io)
 
-On a Servlet 3.0 container you could use the StandardServletMultipartResolver. The two libraries commons-fileupload and commons-io are no longer needed.
+In a Servlet 3.0 container you could use the StandardServletMultipartResolver. The two libraries commons-fileupload and commons-io are no longer needed.
 
       @Bean
       public MultipartResolver multipartResolver() {
