@@ -64,6 +64,16 @@ By default responses to **api.js** and **api-debug.js** requests are sent with C
       p:jsContentType="application/x-javascript"/>
 ```
 
+or with JavaConfig
+
+    @Bean
+    public ch.ralscha.extdirectspring.controller.Configuration configuration() {
+        ch.ralscha.extdirectspring.controller.Configuration config = new ch.ralscha.extdirectspring.controller.Configuration();
+        config.setJsContentType("application/x-javascript")
+        return config;
+    }
+
+
 ## Error Messages
 
 If an exception happens on the server and there is no special configuration present the server sends this response
