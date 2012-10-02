@@ -24,6 +24,7 @@
       - [Form Post Method](https://github.com/ralscha/extdirectspring/wiki/Form-Post-Method)
       - [Form Post With Upload](https://github.com/ralscha/extdirectspring/wiki/Form-Post-With-Upload)
       - [Form Post Exception Handling](https://github.com/ralscha/extdirectspring/wiki/Form-Post-Exception-Handling)
+- [Model Generator](https://github.com/ralscha/extdirectspring/wiki/ModelGenerator)
 - [Development](https://github.com/ralscha/extdirectspring/wiki/Development)
 - [Links](https://github.com/ralscha/extdirectspring/wiki/Links)
 - [Donation](https://github.com/ralscha/extdirectspring/wiki/Donate)

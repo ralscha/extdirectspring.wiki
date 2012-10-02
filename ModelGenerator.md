@@ -1,0 +1,190 @@
+Since 1.2.1
+
+ExtDirectSpring contains a simple helper class that inspects java classes and create the corresponding Javascript code for Model objects. The
+generator is able to create code for Ext JS 4.x and Sencha Touch 2.x
+
+
+**Example**
+
+Provided with this class
+
+    package test;
+
+    public class User {
+        private Integer id;
+        private String firstName;
+        private String lastName;
+        private String email;
+        private String city;
+        
+        //get and set methods
+        //....
+}
+
+the generator creates this Ext JS code
+
+    Ext.define('test.User', {
+        extend: 'Ext.data.Model',
+        fields: [ {
+            name: 'id',
+            type: 'int'
+        }, {
+            name: 'firstName',
+            type: 'string'
+        }, {
+            name: 'lastName',
+            type: 'string'
+        }, {
+            name: 'email',
+            type: 'string'
+        }, {
+            name: 'city',
+            type: 'string'
+        } ]
+    });
+
+
+The fields of the class do not have to be annotated with a special annotation. The generator tries to read all
+public accessible properties. If a field should not be part of the generated code annotate it with @JsonIgnore.
+As default the generator takes the full qualified name of the class as the name of the model object and the 
+name of the property as the name of the field.
+
+Datatypes are mapped according to this list if not overwritten with the @ModelField annotation (see below)
+
+<table>
+<tr><th>Java</th><th>Ext JS/Sencha Touch</th></tr>
+<tr><td>Byte</td><td>int</td></tr>
+<tr><td>Short</td><td>int</td></tr>
+<tr><td>Integer</td><td>int</td></tr>
+<tr><td>Long</td><td>int</td></tr>
+<tr><td>BigInteger</td><td>int</td></tr>
+<tr><td>byte</td><td>int</td></tr>
+<tr><td>short</td><td>int</td></tr>
+<tr><td>int</td><td>int</td></tr>
+<tr><td>long</td><td>int</td></tr>
+
+<tr><td>Float</td><td>float</td></tr>
+<tr><td>Double</td><td>float</td></tr>
+<tr><td>BigDecimal</td><td>float</td></tr>
+<tr><td>float</td><td>float</td></tr>
+<tr><td>double</td><td>float</td></tr>
+
+<tr><td>String</td><td>string</td></tr>
+
+<tr><td>Date</td><td>date</td></tr>
+<tr><td>java.sql.Date</td><td>date</td></tr>
+<tr><td>Timestamp</td><td>date</td></tr>
+<tr><td>org.joda.time.DateTime</td><td>date</td></tr>
+<tr><td>org.joda.time.LocalDate</td><td>date</td></tr>
+
+<tr><td>Boolean</td><td>boolean</td></tr>
+<tr><td>boolean</td><td>boolean</td></tr>
+</table>
+
+ 
+Part of the generator are the annotations @ModelField and @Model. With these two annotations the default behaviour can
+be overwritten and additional informations can be specified that are written to the model object source code. 
+
+**@Model**
+
+<table>
+<tr><th>Attribute</th><th>Description</th></tr>
+<tr><td>value</td><td>"Classname" of the model. See <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Model">Ext.data.Model</a>. If not present full qualified name of the class is used.</td></tr>
+<tr><td>idProperty</td><td>Name of the id property. See <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Model-cfg-idProperty">Ext.data.Model#idProperty</a>. If not present default value of 'id' is used.</td></tr>
+<tr><td>paging</td><td>Set this to true if the read method returns an instance of ExtDirectStoreReadResult. This adds reader: { root: 'records' } to the proxy configuration</td></tr>
+<tr><td>readMethod</td><td>Specifies the read method. This is a ExtDirect reference in the form action.methodName. See <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Direct-cfg-api">Ext.data.proxy.Direct#api</a>. If only the readMethod is specified generator will write property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Direct-cfg-directFn">directFn</a> instead.</td></tr>
+<tr><td>createMethod</td><td>Specifies the create method. This is a ExtDirect reference in the form action.methodName. See <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Direct-cfg-api">Ext.data.proxy.Direct#api</a>.</td></tr>
+<tr><td>updateMethod</td><td>Specifies the update method. This is a ExtDirect reference in the form action.methodName. See <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Direct-cfg-api">Ext.data.proxy.Direct#api</a>.</td></tr>
+<tr><td>destroyMethod</td><td>Specifies the destroy method. This is a ExtDirect reference in the form action.methodName. See <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Direct-cfg-api">Ext.data.proxy.Direct#api</a>.</td></tr>
+</table>
+
+
+**@ModelField**
+<table>
+<tr><th>Attribute</th><th>Description</th></tr>
+<tr><td>value</td><td>Name of the field. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-name">name</a>. If not present the name of the property is used.</td></tr>
+<tr><td>type</td><td>Type of the field. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-type">type</a>. If not specified the library uses the list above to determine the type.</td></tr>
+<tr><td>defaultValue</td><td>Default value. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-defaultValue">defaultValue</a>'.</td></tr>
+<tr><td>dateFormat</td><td>Specifies format of date. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-dateFormat">dateFormat</a>. For a list of all supported formats see Sencha Doc: <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.Date">Ext.Date</a>. Will be ignored if the field is not a {@link ModelType#DATE} field.</td></tr>
+<tr><td>useNull</td><td>If true null value is used if value cannot be parsed. If false default values are used (0 for integer and float, "" for string and false for boolean). Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-useNull">useNull</a>.Only used if type of field is int, float, string or boolean.</td></tr>
+</table>
+
+
+**Example**
+
+Java class
+
+    @Model(value = "MyApp.Bean", idProperty = "myVerySpecialId", 
+            paging = true, readMethod = "beanService.read", 
+            createMethod = "beanService.create", updateMethod = "beanService.update", 
+            destroyMethod = "beanService.destroy")
+    public class Bean {
+
+        @ModelField("myVerySpecialId")
+        private int id;
+
+        private String name;
+
+        @ModelField(dateFormat = "c")
+        private Date dateOfBirth;
+
+        @JsonIgnore
+        private String password;
+
+        @ModelField(type = ModelType.STRING, useNull = true)
+        private Long something;
+
+        @ModelField(value = "active", defaultValue = "true")
+        private boolean flag;
+
+        //get and set methods
+        //....
+    }
+
+
+Sencha Touch 2.x model object
+
+    Ext.define('MyApp.Bean', {
+        extend : 'Ext.data.Model',
+        config : {
+            idProperty : 'myVerySpecialId',
+            fields : [ {
+                name : 'myVerySpecialId',
+                type : 'int'
+            }, {
+                name : 'name',
+                type : 'string'
+            }, {
+                name : 'dateOfBirth',
+                type : 'date',
+                dateFormat : 'c'
+            }, {
+                name : 'something',
+                type : 'string',
+                useNull : true
+            }, {
+                name : 'active',
+                type : 'boolean',
+                defaultValue : true
+            } ],
+            proxy : {
+                type : 'direct',
+                api : {
+                    read : beanService.read,
+                    create : beanService.create,
+                    update : beanService.update,
+                    destroy : beanService.destroy
+                },
+                reader : {
+                    root : 'records'
+                }
+            }
+        }
+    });
+
+
+
+
+
+In the current version the generator does not support associations and validations. This is on the roadmap for one of the next version.
+
