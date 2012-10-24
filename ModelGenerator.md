@@ -12,7 +12,7 @@ The important part here is the url in the @RequestMapping annotation. If the app
         @RequestMapping("/app/model/User.js")
         public void user(HttpServletRequest request, HttpServletResponse response) throws IOException {
             ModelGenerator.writeModel(request, response, User.class, OutputFormat.EXTJS4);
-            //or for touch 2
+            //or for Sencha Touch 2
             //ModelGenerator.writeModel(request, response, User.class, OutputFormat.TOUCH2);
         }
     }
@@ -96,6 +96,47 @@ Datatypes are mapped according to this list if not overwritten with the [@ModelF
 <tr><td>boolean</td><td>boolean</td></tr>
 </table>
 
+**Validation (since 1.2.2)**
+The generator is able to add validation configurations. The generator reads the [javax.validation](http://docs.oracle.com/javaee/6/api/javax/validation/constraints/package-summary.html) and 
+[Hibernate validator](http://www.hibernate.org/subprojects/validator.html) annotations and creates corresponding validation configurations. 
+The above call to ModelGenerator.writeModel does not add any validation configurations. The program has to call the method with an an additional parameter that specifies what 
+validations should be generated (IncludeValidation.BUILTIN or IncludeValidation.ALL).
+
+
+    ModelGenerator.writeModel(request, response, User.class, OutputFormat.EXTJS4, IncludeValidation.BUILTIN, false);
+This call only adds validations that are built into Ext JS and Sencha Touch.     
+
+<table>
+<tr><th>Java</th><th>Ext JS/Sencha Touch Code</th></tr>
+<tr><td>javax.validation.constraints.NotNull</td><td>presence</td></tr>
+<tr><td>org.hibernate.validator.constraints.NotEmpty</td><td>presence</td></tr>
+<tr><td>javax.validation.constraints.Size</td><td>length</td></tr>
+<tr><td>org.hibernate.validator.constraints.Length</td><td>length</td></tr>
+<tr><td>javax.validation.constraints.Pattern</td><td>format</td></tr>
+<tr><td>org.hibernate.validator.constraints.Email</td><td>email</td></tr>
+</table>
+
+
+   ModelGenerator.writeModel(request, response, User.class, OutputFormat.EXTJS4, IncludeValidation.BUILTIN, false);
+This call will all the above and the following additional validations.
+These validations are **not** built in Ext JS and Sencha Touch. You have to add the javascript code for this validations if you want to use them. 
+Here is an example: https://github.com/ralscha/extdirectspring-demo/blob/master/src/main/webapp/ux-validations.js 
+
+<table>
+<tr><th>Java</th><th>Ext JS/Sencha Touch Code</th></tr>
+<tr><td>javax.validation.constraints.DecimalMax</td><td>range</td></tr>
+<tr><td>javax.validation.constraints.DecimalMin</td><td>range</td></tr>
+<tr><td>javax.validation.constraints.Max</td><td>range</td></tr>
+<tr><td>javax.validation.constraints.Min</td><td>range</td></tr>
+<tr><td>javax.validation.constraints.Digits</td><td>digits</td></tr>
+<tr><td>javax.validation.constraints.Future</td><td>future</td></tr>
+<tr><td>javax.validation.constraints.Past</td><td>past</td></tr>
+<tr><td>org.hibernate.validator.constraints.CreditCardNumber</td><td>creditCardNumber</td></tr>
+<tr><td>org.hibernate.validator.constraints.NotBlank</td><td>notBlank</td></tr>
+<tr><td>org.hibernate.validator.constraints.Range</td><td>range</td></tr>
+</table>
+
+ 
  
 Part of the generator are the annotations [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and [@Model](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html). With these two annotations the default behaviour can
 be overwritten and additional informations can be specified that are written to the model object source code. 
