@@ -96,7 +96,7 @@ Datatypes are mapped according to this list if not overwritten with the [@ModelF
 <tr><td>boolean</td><td>boolean</td></tr>
 </table>
 
-**Validation (since 1.2.2)**
+**Validation (since 1.2.2)**  
 The generator is able to add validation configurations. The generator reads the [javax.validation](http://docs.oracle.com/javaee/6/api/javax/validation/constraints/package-summary.html) and 
 [Hibernate validator](http://www.hibernate.org/subprojects/validator.html) annotations and creates corresponding validation configurations. 
 The above call to ModelGenerator.writeModel does not add any validation configurations. The program has to call the method with an an additional parameter that specifies what 
@@ -117,7 +117,7 @@ This call only adds validations that are built into Ext JS and Sencha Touch.
 </table>
 
 
-   ModelGenerator.writeModel(request, response, User.class, OutputFormat.EXTJS4, IncludeValidation.BUILTIN, false);
+    ModelGenerator.writeModel(request, response, User.class, OutputFormat.EXTJS4, IncludeValidation.BUILTIN, false);
 This call will all the above and the following additional validations.
 These validations are **not** built in Ext JS and Sencha Touch. You have to add the javascript code for this validations if you want to use them. 
 Here is an example: https://github.com/ralscha/extdirectspring-demo/blob/master/src/main/webapp/ux-validations.js 
