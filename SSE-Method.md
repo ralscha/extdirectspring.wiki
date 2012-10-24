@@ -64,8 +64,8 @@ The code for calling the sse1 method then looks like this:
     }
 
 
-More informations about Server-Sent Events:
-http://www.w3.org/TR/eventsource/
-https://developer.mozilla.org/en-US/docs/Server-sent_events/EventSource
-https://developer.mozilla.org/en-US/docs/Server-sent_events/Using_server-sent_events
-http://www.html5rocks.com/en/tutorials/eventsource/basics/
+More informations about Server-Sent Events:  
+http://www.w3.org/TR/eventsource/  
+https://developer.mozilla.org/en-US/docs/Server-sent_events/EventSource  
+https://developer.mozilla.org/en-US/docs/Server-sent_events/Using_server-sent_events  
+http://www.html5rocks.com/en/tutorials/eventsource/basics/  
