@@ -31,6 +31,32 @@ Example output of a call to api-debug.js with the above configuration present in
 If not specified the server does not send these properties to the client. 
 RemotingProvider will then use these default values: timeout=30000, maxRetries=1 and enableBuffer=10   
 
+## providerType (since 1.2.2)
+
+The type can be globally set with the Configuration.providerType property. 
+Ext JS will use this value to find the corresponding Provider "class" (capitalize first letter and append the word 'Provider')
+The default value is 'remoting' and creates a Ext.direct.RemotingProvider in Ext JS.
+
+Here an example if somebody created a hypothetical Ext.direct.SampleProvider and want to use that for Ext Direct calls.
+
+```
+<bean id="extDirectSpringConfiguration" 
+      class="ch.ralscha.extdirectspring.controller.Configuration" 
+      p:providerType="sample"/>
+```
+
+Output of api-debug.js:
+```
+Ext.app.REMOTING_API = {
+  "url" : "/demo/router",
+  "type" : "sample",
+  "actions" : {
+    ...
+    } ]
+  }
+};
+```
+
 ## synchronizeOnSession
 
 Defaults to false. Setting this property to true will wrap every call to a @ExtDirectMethod in a synchronized block. 

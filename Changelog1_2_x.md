@@ -1,5 +1,34 @@
-## 1.2.2-SNAPSHOT (Scheduled: tbd)
-_no changes yet_
+## 1.2.2-SNAPSHOT (Scheduled: October 31, 2012)
+
+- Configurable provider type. The type can be globally set with the Configuration.providerType property.
+The default value is 'remoting' and creates a Ext.direct.RemotingProvider in Ext JS.
+
+Here an example if somebody created a hypothetical Ext.direct.SampleProvider and want to use that for Ext Direct calls.
+
+```
+<bean id="extDirectSpringConfiguration" 
+      class="ch.ralscha.extdirectspring.controller.Configuration" 
+      p:providerType="sample"/>
+```
+
+Output of api-debug.js:
+```
+Ext.app.REMOTING_API = {
+  "url" : "/demo/router",
+  "type" : "sample",
+  "actions" : {
+    ...
+    } ]
+  }
+};
+```
+
+- Server-Sent Event support. Added a new method type ExtDirectMethod.SSE. This is an alternative to POLL methods. SSE methods
+are called by the [EventSource](https://developer.mozilla.org/en-US/docs/Server-sent_events/EventSource) object from the client side.
+See more information here: [[SSE]]
+
+- The model generator is now able to generate validation configuration. It tries to read the [javax.validation](http://docs.oracle.com/javaee/6/api/javax/validation/constraints/package-summary.html) Annotations 
+and adds corresponding validation configurations to the model. See more information here: [[ModelGenerator]]
 
 ## 1.2.1 - September 30, 2012
 

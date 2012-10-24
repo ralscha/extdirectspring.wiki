@@ -3,7 +3,8 @@
 ExtDirectSpring contains a simple [generator](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelGenerator.html) that inspects java classes and creates the corresponding Javascript code for [Model](http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Model) objects. The generator is able to create code for Ext JS 4.x and Sencha Touch 2.x.
 
 
-To add the generator to your application create a @Controller class and use ModelGenerator.writeModel to write the Javascript code into the response. The important part here is the url in the @RequestMapping annotation. If the application uses Ext.Loader to load classes on demand this has to match the path to the directory where the models are normally stored. 
+To add the generator to your application create a @Controller class and use ModelGenerator.writeModel to write the Javascript code into the response.
+The important part here is the url in the @RequestMapping annotation. If the application uses Ext.Loader to load classes on demand this has to match the path to the directory where the models are normally stored. 
 
     @Controller
     public class ModelController {
@@ -200,5 +201,5 @@ Sencha Touch 2.x model object
 
 
 
-In the current version the generator does not support associations and validations. This is on the roadmap for one of the next version.
+In the current version the generator does not support associations.
    
