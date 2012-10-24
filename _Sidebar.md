@@ -15,7 +15,7 @@
   - [Simple Method](https://github.com/ralscha/extdirectspring/wiki/Simple-Method)
   - [Simple Named Parameter Method](https://github.com/ralscha/extdirectspring/wiki/Simple-Named-Parameter-Method)
   - [Polling Method](https://github.com/ralscha/extdirectspring/wiki/Polling-Method)
-  - [SSE](https://github.com/ralscha/extdirectspring/wiki/SSE)
+  - [SSE Method](https://github.com/ralscha/extdirectspring/wiki/SSE-Method)
   - DirectStore
       - [Store Read Method](https://github.com/ralscha/extdirectspring/wiki/Store-Read-Method)
       - [Store Modify Method](https://github.com/ralscha/extdirectspring/wiki/Store-Modify-Method)
@@ -29,3 +29,4 @@
 - [Development](https://github.com/ralscha/extdirectspring/wiki/Development)
 - [Links](https://github.com/ralscha/extdirectspring/wiki/Links)
 - [Donation](https://github.com/ralscha/extdirectspring/wiki/Donate)
+- [Ideas](https://github.com/ralscha/extdirectspring/wiki/Ideas)

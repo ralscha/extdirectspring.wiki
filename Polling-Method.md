@@ -32,7 +32,7 @@ and is optional if the code is compiled with debug informations. If there is no 
 
 The annotation [@RequestParam](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) works the same way as in Spring MVC. The parameter *id* from handleMessage2 is mandatory and an exception will be thrown if it's missing in the request. In handleMessage3 the parameter is optional and will be set to 1 if it's missing. In handleMessage4 the parameter is optional too, but will be set to null if it's missing. 
 
-The signature of a polling method can also contain server object parameters like a [[Simple method]].
+The signature of a polling method can also contain server object parameters (see also [[Simple method]]).
 
     @ExtDirectMethod(value = ExtDirectMethodType.POLL)
     public String message5(HttpServletResponse response, HttpServletRequest request,
