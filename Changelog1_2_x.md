@@ -24,7 +24,7 @@ Ext.app.REMOTING_API = {
 
 - The model generator is now able to generate validation configuration. It tries to read the [javax.validation](http://docs.oracle.com/javaee/6/api/javax/validation/constraints/package-summary.html) Annotations and adds corresponding validation configurations to the model. See more information here: [[ModelGenerator]]
 
-- Change the datatype of total property [ExtDirectStoreReadResult](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html) from Integer to Long. A lot of database libraries use long for count queries.
+- Change the data type of total property in [ExtDirectStoreReadResult](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html) from Integer to Long. A lot of database libraries use long for count queries.
 
 ## 1.2.1 - September 30, 2012
 
