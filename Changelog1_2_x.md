@@ -1,4 +1,7 @@
-## 1.2.2-SNAPSHOT (Scheduled: October 31, 2012)
+## 1.2.3-SNAPSHOT (Scheduled: tbd)
+_no changes yet_
+
+## 1.2.2 - October 31, 2012
 
 - Configurable provider type. The type can be globally set with the Configuration.providerType property.
 The default value is 'remoting' and creates a Ext.direct.RemotingProvider in Ext JS.
