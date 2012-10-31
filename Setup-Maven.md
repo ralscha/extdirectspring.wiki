@@ -6,7 +6,7 @@ The artifact is available from the Central Maven Repository.
       <dependency>
         <groupId>ch.ralscha</groupId>
         <artifactId>extdirectspring</artifactId>
-        <version>1.2.1</version>
+        <version>1.2.2</version>
       </dependency>
  
 
@@ -30,7 +30,7 @@ Snapshots are available from the Sonatype repository.
       <dependency>
         <groupId>ch.ralscha</groupId>
         <artifactId>extdirectspring</artifactId>
-        <version>1.2.2-SNAPSHOT</version>
+        <version>1.2.3-SNAPSHOT</version>
       </dependency>
 
 
