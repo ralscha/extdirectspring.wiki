@@ -1,5 +1,5 @@
-## 1.2.3-SNAPSHOT (Scheduled: tbd)
-_no changes yet_
+## 1.2.3-SNAPSHOT (Scheduled: November 30, 2012)
+- Fix for [issue 45](https://github.com/ralscha/extdirectspring/issues/45). Automatically recognize Calendar as a date type.
 
 ## 1.2.2 - October 31, 2012
 

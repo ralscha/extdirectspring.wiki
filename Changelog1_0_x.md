@@ -83,7 +83,7 @@
     mvn archetype:generate 
         -DarchetypeArtifactId=starter-archetype 
         -DarchetypeGroupId=ch.ralscha -DarchetypeVersion=1.0.0 
-        -DarchetypeRepository=http://rasc.ch/archetypes  
+        -DarchetypeRepository=http://repository.rasc.ch  
         -DgroupId=com.mycompany -DartifactId=mynewapp -Dversion=0.0.1
 ```
 
