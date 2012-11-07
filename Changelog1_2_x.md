@@ -1,6 +1,21 @@
 ## 1.2.3-SNAPSHOT (Scheduled: November 30, 2012)
 - Fix for [issue 45](https://github.com/ralscha/extdirectspring/issues/45). Automatically recognize Calendar as a date type.
 
+- Fix for [issue 46](https://github.com/ralscha/extdirectspring/issues/46). Remove dependency on RouterController in ModelGenerator. 
+This allows the use of ModelGenerator in a simple servlet:
+```
+@WebServlet(urlPatterns = "/app/model/Song.js")
+public class SongModelServlet extends HttpServlet {
+
+	@Override
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException,
+			IOException {
+		ModelGenerator.writeModel(request, response, Song.class, OutputFormat.EXTJS4);
+	}
+
+}
+``` 
+
 ## 1.2.2 - October 31, 2012
 
 - Configurable provider type. The type can be globally set with the Configuration.providerType property.
