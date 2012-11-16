@@ -15,7 +15,7 @@ public class SongModelServlet extends HttpServlet {
 }
 ```
 
-- [idProperty](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html#idProperty()) from the @Model annotation now also
+- [idProperty](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html#idProperty(\)) from the @Model annotation now also
 sets [idParam](http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Server-cfg-idParam) of the proxy object.  
 
 ## 1.2.2 - October 31, 2012
