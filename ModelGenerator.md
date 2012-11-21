@@ -96,6 +96,37 @@ Datatypes are mapped according to this list if not overwritten with the [@ModelF
 <tr><td>boolean</td><td>boolean</td></tr>
 </table>
 
+**Associations (since 1.2.3)**
+The generator is able to generate code for associations. To recognise associations the bean in question needs to have the [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation on the 
+field that forms the association. 
+
+Based on this class definition:
+
+    public class Book {
+        public int id;
+        @ModelAssociation(value = ModelAssociationType.HAS_MANY, model = Author.class)
+        public List<Author> authors;
+    }
+
+The generator creates this Ext JS model:
+
+    Ext.define('Book', {
+      extend : 'Ext.data.Model',
+      fields : [ {
+        name : 'id',
+        type : 'int'
+      }],
+      associations : [ {
+        type : 'hasMany',
+        model : 'Author',
+        foreignKey : 'book_id',
+        name : 'authors'
+      } ]
+    });
+ 
+Description about the [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation see below.
+ 
+
 **Validation (since 1.2.2)**  
 The generator is able to add validation configurations. The generator reads the [javax.validation](http://docs.oracle.com/javaee/6/api/javax/validation/constraints/package-summary.html) and 
 [Hibernate validator](http://www.hibernate.org/subprojects/validator.html) annotations and creates corresponding validation configurations. 
@@ -163,6 +194,91 @@ be overwritten and additional informations can be specified that are written to 
 <tr><td>defaultValue</td><td>Default value. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-defaultValue">defaultValue</a>.</td></tr>
 <tr><td>dateFormat</td><td>Specifies the format of date. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-dateFormat">dateFormat</a>. For a list of all supported formats see Sencha Doc: <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.Date">Ext.Date</a>. Will be ignored if the field is not a date field.</td></tr>
 <tr><td>useNull</td><td>If true null value is used if the value cannot be parsed. If false default values are used (0 for integer and float, "" for string and false for boolean). Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-useNull">useNull</a>.Only used if type of field is int, float, string or boolean.</td></tr>
+</table>
+
+
+**@ModelAssociation**
+<table>
+<tr><th>Attribute</th><th>Valid for</th><th>Description</th></tr>
+<tr>
+  <td>value</td>
+  <td>all</td>
+  <td>
+    Describes the type of the association. ModelAssociationType.HAS_MANY, ModelAssociationType.BELONGS_TO or ModelAssociationType.HAS_ONE.
+    <br/>
+    Corresponds to the <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.association.HasMany-cfg-type">type</a> config property.
+  </td>
+</tr>
+<tr>
+  <td>model</td>
+  <td>all</td>
+  <td>
+    The class of the model that this object is being associated with.
+    If not specified the full qualified class name is used.
+    <br/>
+    Corresponds to the <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.association.Association-cfg-model">model</a> config property. 
+  </td>
+</tr>
+<tr>
+  <td>autoLoad</td>
+  <td>HAS_MANY</td>
+  <td>
+    True to automatically load the related store from a remote source when instantiated. Defaults to false.
+	<br/>
+	Corresponds to the <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.association.HasMany-cfg-autoLoad">autoLoad</a> config property.    
+  </td>
+</tr>
+<tr>
+  <td>foreignKey</td>
+  <td>all</td>
+  <td>
+    The name of the foreign key on the associated model that links it to the 
+    owner model. If missing the lowercased name of the owner class plus "_id" is used.
+    <br/>
+	Corresponds to the <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.association.HasMany-cfg-foreignKey">foreignKey</a> config property.    
+  </td>
+</tr>
+<tr>
+  <td>name</td>
+  <td>HAS_MANY</td>
+  <td>
+	 The name of the function to create on the owner model to retrieve the
+	 child store. If not specified, the name of the field is used.
+	 <br/>  
+	 Corresponds to the <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.association.HasMany-cfg-name">name</a> config property.	 
+  </td>  
+</tr>
+<tr>
+  <td>primaryKey</td>
+  <td>all</td>
+  <td>
+	 The name of the primary key on the associated model. Default is "id".
+	 If the associated model is annotated with @Model(idProperty="..") this value is used.
+	 <br/>
+	 Corresponds to the <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.association.Association-cfg-primaryKey">primaryKey</a> config property.	 
+  </td>
+</tr>
+<tr>
+  <td>setterName</td>
+  <td>BELONGS_TO, HAS_ONE</td>
+  <td>
+	 The name of the setter function that will be added to the local model's
+	 prototype. Defaults to 'set' + name of the field, e.g. setCategory.
+	 <br/>
+	 Corresponds to the <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.association.BelongsTo-cfg-setterName">setterName</a> config property.  
+  </td>
+</tr>
+<tr>
+  <td>getterName</td>
+  <td>BELONGS_TO, HAS_ONE</td>
+  <td>
+	 The name of the getter function that will be added to the local model's
+	 prototype. Defaults to 'get' + name of the field, e.g. getCategory.
+	 <br/>
+	 Corresponds to the <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.association.BelongsTo-cfg-getterName">getterName</a> config property.  
+  </td>
+</tr>
+
 </table>
 
 
@@ -237,10 +353,3 @@ Sencha Touch 2.x model object
             }
         }
     });
-
-
-
-
-
-In the current version the generator does not support associations.
-   
