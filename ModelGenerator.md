@@ -17,6 +17,17 @@ The important part here is the url in the @RequestMapping annotation. If the app
         }
     }
 
+since 1.2.3 the ModelGenerator also works in a simple servlet:
+
+    @WebServlet(urlPatterns = "/app/model/User.js")
+    public class SongModelServlet extends HttpServlet {
+	    @Override
+	    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		  ModelGenerator.writeModel(request, response, User.class, OutputFormat.EXTJS4);
+	    }
+    }
+
+
 This code writes the generated Javascript on one line. To make debugging easier writeModel supports a fifth parameter (debug). If true the generator writes the code in pretty format: 
 `ModelGenerator.writeModel(request, response, User.class, OutputFormat.EXTJS4, true);`
 
@@ -98,7 +109,7 @@ Datatypes are mapped according to this list if not overwritten with the [@ModelF
 <tr><td>boolean</td><td>boolean</td></tr>
 </table>
 
-**Associations (since 1.2.3)**
+**Associations (since 1.2.3)**   
 The generator is able to generate code for associations. To recognize associations the bean in question needs to have the [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation on the 
 field that forms the association. 
 
