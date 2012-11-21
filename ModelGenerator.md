@@ -72,7 +72,7 @@ Datatypes are mapped according to this list if not overwritten with the [@ModelF
 <tr><td>Short</td><td>int</td></tr>
 <tr><td>Integer</td><td>int</td></tr>
 <tr><td>Long</td><td>int</td></tr>
-<tr><td>BigInteger</td><td>int</td></tr>
+<tr><td>java.math.BigInteger</td><td>int</td></tr>
 <tr><td>byte</td><td>int</td></tr>
 <tr><td>short</td><td>int</td></tr>
 <tr><td>int</td><td>int</td></tr>
@@ -80,15 +80,17 @@ Datatypes are mapped according to this list if not overwritten with the [@ModelF
 
 <tr><td>Float</td><td>float</td></tr>
 <tr><td>Double</td><td>float</td></tr>
-<tr><td>BigDecimal</td><td>float</td></tr>
+<tr><td>java.math.BigDecimal</td><td>float</td></tr>
 <tr><td>float</td><td>float</td></tr>
 <tr><td>double</td><td>float</td></tr>
 
 <tr><td>String</td><td>string</td></tr>
 
-<tr><td>Date</td><td>date</td></tr>
+<tr><td>java.util.Date</td><td>date</td></tr>
+<tr><td>java.util.Calendar</td><td>date</td></tr>
+<tr><td>java.util.GregorianCalendar</td><td>date</td></tr>
 <tr><td>java.sql.Date</td><td>date</td></tr>
-<tr><td>Timestamp</td><td>date</td></tr>
+<tr><td>java.sql.Timestamp</td><td>date</td></tr>
 <tr><td>org.joda.time.DateTime</td><td>date</td></tr>
 <tr><td>org.joda.time.LocalDate</td><td>date</td></tr>
 
