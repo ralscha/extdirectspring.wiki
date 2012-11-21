@@ -97,7 +97,7 @@ Datatypes are mapped according to this list if not overwritten with the [@ModelF
 </table>
 
 **Associations (since 1.2.3)**
-The generator is able to generate code for associations. To recognise associations the bean in question needs to have the [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation on the 
+The generator is able to generate code for associations. To recognize associations the bean in question needs to have the [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation on the 
 field that forms the association. 
 
 Based on this class definition:

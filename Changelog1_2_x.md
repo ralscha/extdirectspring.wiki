@@ -18,7 +18,7 @@ public class SongModelServlet extends HttpServlet {
 - [idProperty](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html#idProperty(\)) from the @Model annotation now also
 sets [idParam](http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Server-cfg-idParam) of the proxy object.  
 
-- Support for associations in generator. See more information here: [[ModelGenerator]]
+- Support for associations in model generator. See more information here: [[ModelGenerator]]
 
 - Fix for [issue 49](https://github.com/ralscha/extdirectspring/issues/49). Support for collections and arrays parameters. 
 
