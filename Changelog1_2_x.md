@@ -22,6 +22,11 @@ sets [idParam](http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Server-cf
 
 - Fix for [issue 49](https://github.com/ralscha/extdirectspring/issues/49). Support for collections and arrays parameters. 
 
+- [Issue 44](https://github.com/ralscha/extdirectspring/issues/44). New annotation @ExtDirectMethodDocumentation for documentation of the direct api. 
+Only a call to api-debug-doc.js will generate the documentation
+
+- [Issue 50](https://github.com/ralscha/extdirectspring/issues/50). Properties _mapping_, _persist_ and _convert_ added to the @ModelField annotation.
+
 ## 1.2.2 - October 31, 2012
 
 - Configurable provider type. The type can be globally set with the Configuration.providerType property.
