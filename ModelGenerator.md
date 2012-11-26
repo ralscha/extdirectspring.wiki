@@ -72,7 +72,7 @@ the generator creates this Ext JS code
 
 
 The fields of the class do not have to be annotated with a special annotation if the datatype is one of the supported datatypes according to the table below.
-If a field uses an unsupported datatype (for example: List<Integer> ids) annotate it with a simple @ModelField. This will create a field in the model code with datatype 'auto'.
+If a field uses an unsupported datatype (for example: List&lt;Integer&gt; ids) annotate it with a simple @ModelField. This will create a field in the model code with datatype 'auto'.
 
 The generator tries to read all public accessible properties. If a field should not be part of the model code annotate it with [@JsonIgnore](http://fasterxml.github.com/jackson-annotations/javadoc/2.0.2/com/fasterxml/jackson/annotation/JsonIgnore.html).
 The annotations [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and 
