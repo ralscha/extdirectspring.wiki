@@ -22,10 +22,11 @@ sets [idParam](http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Server-cf
 
 - Fix for [issue 49](https://github.com/ralscha/extdirectspring/issues/49). Support for collections and arrays parameters. 
 
-- [Issue 44](https://github.com/ralscha/extdirectspring/issues/44). New annotation @ExtDirectMethodDocumentation for documentation of the direct api. 
-Only a call to api-debug-doc.js will generate the documentation
+- [Issue 44](https://github.com/ralscha/extdirectspring/issues/44). New annotation [@ExtDirectMethodDocumentation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/annotation/ExtDirectMethodDocumentation.html) for documentation of the direct api. 
+Add new request mapping *api-debug-doc.js* that reads this annotation. Only a call to this new url will generate the documentation. api.js and api-debug.js are
+ignoring the annotation.
 
-- [Issue 50](https://github.com/ralscha/extdirectspring/issues/50). Properties _mapping_, _persist_ and _convert_ added to the @ModelField annotation.
+- [Issue 50](https://github.com/ralscha/extdirectspring/issues/50). Properties [_mapping_](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html#mapping(\)), [_persist_](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html#persist(\)) and [_convert_](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html#convert(\)) added to the @ModelField annotation.
 
 - ModelGenerator now writes the model code with double quotes (") instead of single quotes ('). 
 
@@ -33,8 +34,8 @@ Only a call to api-debug-doc.js will generate the documentation
 [getFirstFilterForField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html#getFirstFilterForField(java.lang.String\))
 and [getAllFiltersForField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html#getAllFiltersForField(java.lang.String\)).
 
-- Annotations @ModelField and @ModelAssociation now have precedence over @JsonIgnore. When a field is annotated with @JsonIgnore it will appear
-in the model code when it's annotated with @ModelField or @ModelAssociation.
+- Annotations [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) now have precedence over @JsonIgnore. When a field is annotated with @JsonIgnore it will appear
+in the model code when it's also annotated with @ModelField or @ModelAssociation.
 
 
 ## 1.2.2 - October 31, 2012
