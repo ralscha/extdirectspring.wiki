@@ -71,7 +71,14 @@ the generator creates this Ext JS code
     });
 
 
-The fields of the class do not have to be annotated with a special annotation. The generator tries to read all public accessible properties. If a field should not be part of the generated code annotate it with [@JsonIgnore](http://fasterxml.github.com/jackson-annotations/javadoc/2.0.2/com/fasterxml/jackson/annotation/JsonIgnore.html).
+The fields of the class do not have to be annotated with a special annotation if the datatype is one of the supported datatypes according to the table below.
+If a field uses an unsupported datatype (for example: List<Integer> ids) annotate it with a simple @ModelField. This will create a field in the model code with datatype 'auto'.
+
+The generator tries to read all public accessible properties. If a field should not be part of the model code annotate it with [@JsonIgnore](http://fasterxml.github.com/jackson-annotations/javadoc/2.0.2/com/fasterxml/jackson/annotation/JsonIgnore.html).
+The annotations [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and 
+[@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) have precedence over @JsonIgnore. A field will appear in the model code
+if one of these two annotations is present despite the @JsonIgnore annotation.
+
 As default the generator takes the fully qualified name of the class as the name of the model object and the 
 name of the property as the name of the field.
 
@@ -132,6 +139,7 @@ The generator creates this Ext JS model:
       associations : [ {
         type : 'hasMany',
         model : 'Author',
+        associationKey : 'authors',
         foreignKey : 'book_id',
         name : 'authors'
       } ]
@@ -207,6 +215,9 @@ be overwritten and additional informations can be specified that are written to 
 <tr><td>defaultValue</td><td>Default value. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-defaultValue">defaultValue</a>.</td></tr>
 <tr><td>dateFormat</td><td>Specifies the format of date. Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-dateFormat">dateFormat</a>. For a list of all supported formats see Sencha Doc: <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.Date">Ext.Date</a>. Will be ignored if the field is not a date field.</td></tr>
 <tr><td>useNull</td><td>If true null value is used if the value cannot be parsed. If false default values are used (0 for integer and float, "" for string and false for boolean). Property <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-useNull">useNull</a>.Only used if type of field is int, float, string or boolean.</td></tr>
+<tr><td>mapping</td><td>Typical use for a virtual field to extract field data from the model object. Property '<a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-mapping">mapping</a>' in JS.</td></tr>
+<tr><td>persist</td>Prevent the value of this field to be serialized or written with Ext.data.writer.Writer. Typical use for a virtual field. Property '<a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-persist">persist</a>' in JS.<td></td></tr>
+<tr><td>convert</td><td>Function which coerces string values in raw data into the field's type. Typical use for a virtual field. Property '<a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Field-cfg-convert">Ext.data.Field.convert</a>' in JS.</td></tr>
 </table>
 
 

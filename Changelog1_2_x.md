@@ -27,6 +27,16 @@ Only a call to api-debug-doc.js will generate the documentation
 
 - [Issue 50](https://github.com/ralscha/extdirectspring/issues/50). Properties _mapping_, _persist_ and _convert_ added to the @ModelField annotation.
 
+- ModelGenerator now writes the model code with double quotes (") instead of single quotes ('). 
+
+- Add helper methods for Filters to the class [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html).
+[getFirstFilterForField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html#getFirstFilterForField(java.lang.String\))
+and [getAllFiltersForField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html#getAllFiltersForField(java.lang.String\)).
+
+- Annotations @ModelField and @ModelAssociation now have precedence over @JsonIgnore. When a field is annotated with @JsonIgnore it will appear
+in the model code when it's annotated with @ModelField or @ModelAssociation.
+
+
 ## 1.2.2 - October 31, 2012
 
 - Configurable provider type. The type can be globally set with the Configuration.providerType property.
