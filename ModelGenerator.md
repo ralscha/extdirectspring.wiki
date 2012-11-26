@@ -308,7 +308,7 @@ be overwritten and additional informations can be specified that are written to 
 
 **Example**
 
-Java class
+Java classes
 
     @Model(value = "MyApp.Bean", idProperty = "myVerySpecialId", 
             paging = true, readMethod = "beanService.read", 
@@ -318,14 +318,26 @@ Java class
 
         @ModelField("myVerySpecialId")
         private int id;
+    
+        private String firstName;
 
-        private String name;
+        @NotEmpty
+        private String lastName;
+    
+        @ModelField
+        private List<Integer> someIds;
 
         @ModelField(dateFormat = "c")
+        @Past
         private Date dateOfBirth;
 
         @JsonIgnore
         private String password;
+    
+        @ModelField
+        @JsonIgnore
+        @Email
+        private String email;
 
         @ModelField(type = ModelType.STRING, useNull = true)
         private Long something;
@@ -333,47 +345,137 @@ Java class
         @ModelField(value = "active", defaultValue = "true")
         private boolean flag;
 
-        //get and set methods
-        //....
-    }
+    	@ModelField(persist = true)
+    	@DecimalMax("500000")
+    	private BigInteger bigValue;
+
+    	@ModelField(mapping = "bigValue", persist = false, convert = "function(v, record) { return (record.raw.bigValue > 1000000);}")
+    	private boolean aBooleanVirtual;
+	
+    	@ModelAssociation(value = ModelAssociationType.HAS_MANY, model = OtherBean.class, autoLoad = true)
+    	public List<OtherBean> otherBeans;
+
+		//get/set methods
+	}
 
 
-Sencha Touch 2.x model object
+	@Model(value = "MyApp.OtherBean")
+	public class OtherBean {
 
-    Ext.define('MyApp.Bean', {
-        extend : 'Ext.data.Model',
-        config : {
-            idProperty : 'myVerySpecialId',
-            fields : [ {
-                name : 'myVerySpecialId',
-                type : 'int'
-            }, {
-                name : 'name',
-                type : 'string'
-            }, {
-                name : 'dateOfBirth',
-                type : 'date',
-                dateFormat : 'c'
-            }, {
-                name : 'something',
-                type : 'string',
-                useNull : true
-            }, {
-                name : 'active',
-                type : 'boolean',
-                defaultValue : true
-            } ],
-            proxy : {
-                type : 'direct',
-                api : {
-                    read : beanService.read,
-                    create : beanService.create,
-                    update : beanService.update,
-                    destroy : beanService.destroy
-                },
-                reader : {
-                    root : 'records'
-                }
-            }
+		private int id;
+
+		private int bean_id;
+
+		@JsonIgnore
+		@ModelAssociation(value = ModelAssociationType.BELONGS_TO)
+		private Bean bean;
+	
+	    //get/set methods
+	}
+	
+Sencha Touch 2.x model objects
+
+    Ext.define("MyApp.Bean",
+    {
+      extend : "Ext.data.Model",
+      config : {
+        idProperty : "myVerySpecialId",
+        fields : [ {
+          name : "myVerySpecialId",
+          type : "int"
+        }, {
+          name : "firstName",
+          type : "string"
+        }, {
+          name : "lastName",
+          type : "string"
+        }, {
+          name : "someIds",
+          type : "auto"
+        }, {
+          name : "dateOfBirth",
+          type : "date",
+          dateFormat : "c"
+        }, {
+          name : "email",
+          type : "string"
+        }, {
+          name : "something",
+          type : "string",
+          useNull : true
+        }, {
+          name : "active",
+          type : "boolean",
+          defaultValue : true
+        }, {
+          name : "bigValue",
+          type : "int"
+        }, {
+          name : "aBooleanVirtual",
+          type : "boolean",
+          mapping : "bigValue",
+          persist : false,
+          convert : function(v, record) { return (record.raw.bigValue > 1000000);}
+        } ],
+        associations : [ {
+          type : "hasMany",
+          model : "MyApp.OtherBean",
+          associationKey : "otherBeans",
+          foreignKey : "bean_id",
+          primaryKey : "myVerySpecialId",
+          autoLoad : true,
+          name : "otherBeans"
+        } ],
+        validations : [ {
+          type : "presence",
+          field : "lastName"
+        }, {
+          type : "past",
+          field : "dateOfBirth"
+        }, {
+          type : "email",
+          field : "email"
+        }, {
+          type : "range",
+          field : "bigValue",
+          max : 500000
+        } ],
+        proxy : {
+          type : "direct",
+          idParam : "myVerySpecialId",
+          api : {
+            read : beanService.read,
+            create : beanService.create,
+            update : beanService.update,
+            destroy : beanService.destroy
+          },
+          reader : {
+            root : "records"
+          }
         }
+      }
     });
+
+    Ext.define("MyApp.OtherBean",
+    {
+      extend : "Ext.data.Model",
+      config : {
+        fields : [ {
+          name : "id",
+          type : "int"
+        }, {
+          name : "bean_id",
+          type : "int"
+        } ],
+        associations : [ {
+          type : "belongsTo",
+          model : "MyApp.Bean",
+          associationKey : "bean",
+          foreignKey : "bean_id",
+          primaryKey : "myVerySpecialId",
+          setterName : "setBean",
+          getterName : "getBean"
+        } ]
+      }
+    });
+
