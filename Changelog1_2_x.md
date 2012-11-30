@@ -37,6 +37,8 @@ and [getAllFiltersForField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/s
 - Annotations [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) now have precedence over @JsonIgnore. When a field is annotated with @JsonIgnore it will appear
 in the model code when it's also annotated with @ModelField or @ModelAssociation.
 
+- Support for the value undefined in the field ModelField.defaultValue
+
 
 ## 1.2.2 - October 31, 2012
 
