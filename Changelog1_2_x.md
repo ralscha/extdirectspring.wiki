@@ -1,4 +1,7 @@
-## 1.2.3-SNAPSHOT (Scheduled: November 30, 2012)
+## 1.2.4-SNAPSHOT (Scheduled: tbd)
+_no changes yet_
+
+## 1.2.3 - November 30, 2012
 - Fix for [issue 45](https://github.com/ralscha/extdirectspring/issues/45). Automatically recognize Calendar as a date type.
 
 - Fix for [issue 46](https://github.com/ralscha/extdirectspring/issues/46). Remove dependency on RouterController in ModelGenerator. This allows the use of ModelGenerator in a simple servlet:
