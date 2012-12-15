@@ -18,6 +18,8 @@ with the write method.
 [Changelog version 1.2.x](Changelog1_2_x)
 ----
 [Changelog version 1.1.x](Changelog1_1_x)
+----
 [Migration 1.0 -> 1.1](https://github.com/ralscha/extdirectspring/wiki/Migraton1_0_to_1_1)
 ----
 [Changelog version 1.0.x](Changelog1_0_x)
+----
