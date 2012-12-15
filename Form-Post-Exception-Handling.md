@@ -2,7 +2,7 @@
 
 FORM_POST methods written with the [1.1.x](Form-Post-Method1_1_x) style are handled by the Springframework. That means ExtDirectSpring cannot catch and manage exceptions that are thrown in such methods. For all the other method types ExtDirectSpring catches the exceptions, converts them into json messages and sends them to the client.
 
-To enable the same behaviour for FORM_POST methods it's necessary to add a [HandlerExceptionResolver](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/servlet/HandlerExceptionResolver.html) to the application. The code for such a resolver has to contain this line: `ExtDirectResponseBuilder.create(request, response).setException(ex).buildAndWrite()`
+To enable the same behaviour for FORM_POST methods it's necessary to add a [HandlerExceptionResolver](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/web/servlet/HandlerExceptionResolver.html) to the application. The code for such a resolver has to contain this line: `ExtDirectResponseBuilder.create(request, response).setException(ex).buildAndWrite()`
 
 
 Here a complete example

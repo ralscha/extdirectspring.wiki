@@ -26,10 +26,10 @@ public class Profile {
 }
 ```
 Such a method supports all the arguments a normal Spring MVC method does:<br/>
-http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/mvc.html#mvc-ann-requestmapping-arguments
+http://static.springsource.org/spring/docs/3.2.x/spring-framework-reference/html/mvc.html#mvc-ann-requestmapping-arguments
 
 Validation is also working the same way:<br/>
-http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/validation.html#validation-mvc
+http://static.springsource.org/spring/docs/3.2.x/spring-framework-reference/html/validation.html#validation-mvc
 
 
 

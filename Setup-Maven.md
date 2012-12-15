@@ -51,5 +51,5 @@ For file uploads these two libraries are necessary if the project is running on 
       </dependency>
 
 On a Servlet 3.0 server the two libraries are not needed if the program uses the 
-[StandardServletMultipartResolver](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/multipart/support/StandardServletMultipartResolver.html) 
+[StandardServletMultipartResolver](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/web/multipart/support/StandardServletMultipartResolver.html) 
 class. 

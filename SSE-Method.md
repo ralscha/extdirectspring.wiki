@@ -3,7 +3,7 @@
 ## Server
 
 Server-Sent Event methods are an alternative to POLL methods. 
-They are called by the EventSource object from Javascript.
+They are called from the EventSource object from Javascript.
 
 A Server-Sent Event method is annotated with `@ExtDirectMethod(value = ExtDirectMethodType.SSE)`.
 If a SSE method needs to support parameters they have to be annotated with `@RequestParam`. The *value* attribute must match the name of the request parameter 
@@ -29,7 +29,7 @@ or any object which will be converted to a String with the object's toString() m
         }	
     }
 
-The annotation [@RequestParam](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) works the same way as in Spring MVC. 
+The annotation [@RequestParam](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) works the same way as in Spring MVC. 
 
 The signature of a SSE method can also contain server object parameters (see also [[Simple method]]).
 
@@ -43,12 +43,30 @@ The signature of a SSE method can also contain server object parameters (see als
 The parameters may appear in any order and the name of the parameter is irrelevant. 
 
 
+####Http Streaming (since 1.3.0)
+Events can be written in a streaming fashion with the help of the class [SSEWriter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html). 
+Add this class to the method as a parameter and write events with the write method. There are two write methods available. The first one takes a SSEvent and
+the second any object as a parameter. The object will be converted to a string with the object's toString() method and then wrapped in a SSEvent (data property) by the library.
+
+```
+ @ExtDirectMethod(ExtDirectMethodType.SSE)
+ public void sse(SSEWriter sseWriter) {
+   SSEvent event = new SSEvent();
+   event.set....	    
+   sseWriter.write(event);
+   //do something else or wait for something or ...
+   sseWriter.write("a string");
+   sseWriter.write(2);
+   //...
+ }
+```
+Such a method can return nothing, a SSEvent or any Object. If the method returns anything the library writes it into the output stream and then closes the response.
+
+
+
 ## Client
 
 The client uses the EventSource object to communicate with a SSE method.
-Not all browsers support Server-Sent Events. See supported browsers on [CanIuse.com](http://caniuse.com/#search=eventsource).
-There are a few polyfills (https://github.com/Yaffle/EventSource and https://github.com/remy/polyfills) that
-provide implementations that should work in most of the browsers.
 
 api.js will create a variable for each SSE method that contains the URL for the EventSource constructor function.
 By default these variables have the form `Ext.app.SSE.name_of_the_bean.name_of_the_method`.
@@ -64,7 +82,24 @@ The code for calling the sse1 method then looks like this:
     }
 
 
-More informations about Server-Sent Events:  
+
+## Polyfill
+
+Not all browsers support Server-Sent Events. See supported browsers on [CanIuse.com](http://caniuse.com/#search=eventsource).
+[Yaffle/EventSource](https://github.com/Yaffle/EventSource) is a pollyfill that provide implementation of the EventSource object.
+This way SSE should work in most of the browsers.
+
+IE6 until IE9 need some additional special handling. First they need this two headers to be sent from the server.
+response.setHeader("Cache-Control", "no-cache");
+response.setHeader("Access-Control-Allow-Origin", "*");
+And the server has to send 2 KB of some data as the first message. One way to do that is sending a comment message
+with 2048 spaces. 
+ 
+For an example see the sse method of the [Poll](https://github.com/ralscha/extdirectspring-demo/blob/master/src/main/java/ch/rasc/extdirectspring/demo/Poll.java) class from the [extdirectspring-demo](https://github.com/ralscha/extdirectspring-demo) project.
+
+
+## More informations about Server-Sent Events
+
 http://www.w3.org/TR/eventsource/  
 https://developer.mozilla.org/en-US/docs/Server-sent_events/EventSource  
 https://developer.mozilla.org/en-US/docs/Server-sent_events/Using_server-sent_events  

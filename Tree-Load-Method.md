@@ -33,7 +33,7 @@ for this node id back. This way a load on demand tree can be implemented.
 A TREE_LOAD method has to return a single object if it contains the root node and without the root node it has to return a collection or an array.
 
 The method is also able to handle additional request parameters. Parameters have to be annotated with @RequestParam if the code is not compiled with debug statements on or the name differs from the request parameter name. The value attribute has to match the name of the request parameter. 
-If there is no value attribute the name of the parameter is used. *defaultValue* and *required* attribute of the [@RequestParam](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) 
+If there is no value attribute the name of the parameter is used. *defaultValue* and *required* attribute of the [@RequestParam](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) 
 annotation are supported and work the same way as in Spring MVC. Server object parameters are also supported (see [[Simple Method]]).
 
 ## Client Ext JS 3.x
