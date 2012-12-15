@@ -90,15 +90,17 @@ Not all browsers support Server-Sent Events. See supported browsers on [CanIuse.
 This way SSE should work in most of the browsers.
 
 IE6 until IE9 need some additional special handling. First they need this two headers to be sent from the server.
+```
 response.setHeader("Cache-Control", "no-cache");
 response.setHeader("Access-Control-Allow-Origin", "*");
+```
 And the server has to send 2 KB of some data as the first message. One way to do that is sending a comment message
 with 2048 spaces. 
  
 For an example see the sse method of the [Poll](https://github.com/ralscha/extdirectspring-demo/blob/master/src/main/java/ch/rasc/extdirectspring/demo/Poll.java) class from the [extdirectspring-demo](https://github.com/ralscha/extdirectspring-demo) project.
 
 
-## More informations about Server-Sent Events
+## More informations
 
 http://www.w3.org/TR/eventsource/  
 https://developer.mozilla.org/en-US/docs/Server-sent_events/EventSource  
