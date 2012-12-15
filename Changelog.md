@@ -15,6 +15,25 @@ with the write method.
 ```
 - Add additional [setData](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/SSEvent.html) method to the class SSEvent that takes an Object as a parameter. The value will be converted to a String by calling the object's toString method.  
 
+- Allowing for @ExtDirectMethod to be part of a meta-annotation.
+For example.
+
+```
+@ExtDirectMethod(value = ExtDirectMethodType.SIMPLE_NAMED, group = "named")
+@Target({ ElementType.METHOD })
+@Retention(RetentionPolicy.RUNTIME)
+public @interface NamedEdsMethod { 
+}
+
+
+@NamedEdsMethod
+public String aMethod(String s) {
+	...
+}
+```
+
+
+
 ----
 ## [Changelog 1.2.x](Changelog1_2_x)
 ## [Changelog 1.1.x](Changelog1_1_x)
