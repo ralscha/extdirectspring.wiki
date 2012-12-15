@@ -1,10 +1,7 @@
 ##Table of Contents
 
 - [Introduction](https://github.com/ralscha/extdirectspring/wiki/)
-- [Changelog 1.2.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_2_x)
-- [Changelog 1.1.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_1_x)
-- [Changelog 1.0.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_0_x)
-- [Migration 1.0 -> 1.1](https://github.com/ralscha/extdirectspring/wiki/Migraton1_0_to_1_1)
+- [Changelog](https://github.com/ralscha/extdirectspring/wiki/Changelog)
 - [Setup Maven](https://github.com/ralscha/extdirectspring/wiki/Setup-Maven)
 - Configuration
     - [Spring XML](https://github.com/ralscha/extdirectspring/wiki/Config-SpringXML)
