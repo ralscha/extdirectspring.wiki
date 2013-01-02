@@ -1,4 +1,4 @@
-## 1.3.0-SNAPSHOT (Scheduled: tbd)
+## 1.3.0-SNAPSHOT (Scheduled: January 31, 2013)
 - New minimal requirements for this release are: Java 1.6, Spring 3.2.0 (from 3.1.x), Jackson 2.1.2 (from 2.0.x) and Servlet 2.4
 - Support for writing server sent events in a streaming fashion. Add [SSEWriter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html) as a parameter to the SSE method and write events
 with the write method.
