@@ -1,4 +1,7 @@
-## 1.3.0-SNAPSHOT (Scheduled: January 31, 2013)
+## 1.3.1-SNAPSHOT (Scheduled: tbd)
+_no changes yet_
+
+## 1.3.0 - January 31, 2013
 - New minimal requirements for this release are: Java 1.6, Spring 3.2.0 (from 3.1.x), Jackson 2.1.2 (from 2.0.x) and Servlet 2.4
 
 - [MethodRegistrar](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/MethodRegistrar.html) now implements the 
