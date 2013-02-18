@@ -2,30 +2,30 @@
 - Add annotation processor (apt) that generates javascript code for model classes
 ```
 <plugin>
-	<groupId>com.mysema.maven</groupId>
-	<artifactId>apt-maven-plugin</artifactId>
-	<version>1.0.8</version>
-	<executions>					
-		<execution>
-			<id>modelgen</id>
-			<goals>
-				<goal>process</goal>
-			</goals>
-			<configuration>
-				<processor>ch.ralscha.extdirectspring.generator.ModelAnnotationProcessor</processor>
-				<outputDirectory>src/main/webapp/app</outputDirectory>
-				<options>
-				  <!-- <debug>true</debug>  --> <!-- DEFAULT -->
-				  <!-- <debug>false</debug> -->
-				  <!-- <outputFormat>touch2</outputFormat> -->
-				  <!-- <outputFormat>extjs4</outputFormat> --> <!-- DEFAULT -->
-				  <!-- <includeValidation>none</includeValidation> --> <!-- DEFAULT -->
-				  <!-- <includeValidation>all</includeValidation>  -->
-				  <!-- <includeValidation>builtin</includeValidation> -->
-				</options>
-			</configuration>
-		</execution>					
-	</executions>			
+  <groupId>com.mysema.maven</groupId>
+  <artifactId>apt-maven-plugin</artifactId>
+  <version>1.0.8</version>
+  <executions>					
+    <execution>
+      <id>modelgen</id>
+      <goals>
+        <goal>process</goal>
+      </goals>
+      <configuration>
+        <processor>ch.ralscha.extdirectspring.generator.ModelAnnotationProcessor</processor>
+        <outputDirectory>src/main/webapp/app</outputDirectory>
+        <options>
+          <!-- <debug>true</debug>  --> <!-- DEFAULT -->
+          <!-- <debug>false</debug> -->
+          <!-- <outputFormat>touch2</outputFormat> -->
+          <!-- <outputFormat>extjs4</outputFormat> --> <!-- DEFAULT -->
+          <!-- <includeValidation>none</includeValidation> --> <!-- DEFAULT -->
+          <!-- <includeValidation>all</includeValidation>  -->
+          <!-- <includeValidation>builtin</includeValidation> -->
+        </options>
+      </configuration>
+    </execution>					
+  </executions>			
 </plugin>
 ```
 
