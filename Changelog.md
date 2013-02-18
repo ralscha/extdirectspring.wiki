@@ -1,5 +1,33 @@
 ## 1.3.1-SNAPSHOT (Scheduled: tbd)
-_no changes yet_
+- Add annotation processor (apt) that generates javascript code for model classes
+```
+<plugin>
+	<groupId>com.mysema.maven</groupId>
+	<artifactId>apt-maven-plugin</artifactId>
+	<version>1.0.8</version>
+	<executions>					
+		<execution>
+			<id>modelgen</id>
+			<goals>
+				<goal>process</goal>
+			</goals>
+			<configuration>
+				<processor>ch.ralscha.extdirectspring.generator.ModelAnnotationProcessor</processor>
+				<outputDirectory>src/main/webapp/app</outputDirectory>
+				<options>
+				  <!-- <debug>true</debug>  --> <!-- DEFAULT -->
+				  <!-- <debug>false</debug> -->
+				  <!-- <outputFormat>touch2</outputFormat> -->
+				  <!-- <outputFormat>extjs4</outputFormat> --> <!-- DEFAULT -->
+				  <!-- <includeValidation>none</includeValidation> --> <!-- DEFAULT -->
+				  <!-- <includeValidation>all</includeValidation>  -->
+				  <!-- <includeValidation>builtin</includeValidation> -->
+				</options>
+			</configuration>
+		</execution>					
+	</executions>			
+</plugin>
+```
 
 ## 1.3.0 - January 31, 2013
 - New minimal requirements for this release are: Java 1.6, Spring 3.2.0 (from 3.1.x), Jackson 2.1.2 (from 2.0.x) and Servlet 2.4
