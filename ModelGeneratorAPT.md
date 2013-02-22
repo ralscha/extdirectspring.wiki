@@ -72,32 +72,31 @@ The ModelAnnotationProcessor supports these options
 <table>
   <tr><th>Option</th><th>Description</th></tr>
   <tr>
-    <td>`<debug>true</debug>`</td>
-    <td>Writes the Javascript in a pretty, readable format. *DEFAULT*</td>
+    <td><code>&lt;debug>true&lt;/debug></code></td>
+    <td>Writes the Javascript in a pretty, readable format. <i>DEFAULT</i></td>
   </tr>  
   <tr>
-    <td>`<debug>false</debug>`</td>
-    <td>Writes the Javascript on one line (minified).</td>
+    <td><code>&lt;debug>false&lt;/debug></code></td>
+    <td>Writes the Javascript on one line.</td>
   </tr>
   <tr>
-    <td>`<outputFormat>extjs4</outputFormat>`</td>
-    <td>Writes the model class in ExtJs4 format. *DEFAULT*</td>
+    <td><code>&lt;outputFormat>extjs4&lt;/outputFormat></code></td>
+    <td>Writes the model class in ExtJs4 format. <i>DEFAULT</i></td>
   </tr>
   <tr>
-    <td>`<outputFormat>touch2</outputFormat>`</td>
+    <td><code>&lt;outputFormat>touch2&lt;/outputFormat><code></td>
     <td>Writes the model class in Touch2 format.</td>
   </tr>
   <tr>
-    <td>`<includeValidation>none</includeValidation>`</td>
-    <td>Does not include any validation code. *DEFAULT*</td>
+    <td><code>&lt;includeValidation>none&lt;/includeValidation></code></td>
+    <td>Does not include any validation code. <i>DEFAULT</i></td>
   </tr>
   <tr>
-    <td>`<includeValidation>builtin</includeValidation>`</td>
-    <td>Include validation code but only validations that are built into Ext JS and Sencha Touch.</td>
+    <td><code>&lt;includeValidation>builtin&lt;/includeValidation></code></td>
+    <td>Includes validation code but only validations that are built into Ext JS and Sencha Touch.</td>
   </tr>
   <tr>
-    <td>`<includeValidation>all</includeValidation>`</td>
-    <td>Include all validation code.</td>
+    <td><code>&lt;includeValidation>all&lt;/includeValidation></code></td>
+    <td>Includes all validation code.</td>
   </tr>    
 </table>
-
