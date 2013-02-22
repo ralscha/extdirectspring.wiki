@@ -29,7 +29,7 @@ Calling maven with `mvn generate-resources` on the command line will trigger thi
 </plugin>
 ```
 
-The ModelAnnotationProcessor writes one Javascript file for every Java class that is annotated with [@Model](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html) 
+The ModelAnnotationProcessor creates one Javascript file for every Java class that is annotated with [@Model](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html) 
 in the *outputDirectory*. 
 
 **Example**
