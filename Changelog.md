@@ -1,8 +1,8 @@
 ## 1.3.1-SNAPSHOT (Scheduled: February 28, 2013)
-- Fix for #57: Support for empty group in api.js. `<script src="api.js?group">` or `<script src="api.js?group=">` will now 
+- Fix for [Issue #57](https://github.com/ralscha/extdirectspring/issues/57): Support for empty group in api.js. `<script src="api.js?group">` or `<script src="api.js?group=">` will now 
 return every remote method that does not have a group attribute or does have a group attribute with an empty value
 
-- Fix for #56: Calling setSorters, setGroups, setParams and setFilters method from the class ExtDirectStoreReadRequest with an null parameter sets the property to an empty list.
+- Fix for [Issue #56](https://github.com/ralscha/extdirectspring/issues/56): Calling setSorters, setGroups, setParams and setFilters method from the class ExtDirectStoreReadRequest with an null parameter sets the property to an empty list.
 This prevents throwing a NullPointerException when calling the corresponding get method.
 
 - Add annotation processor (apt) that generates Javascript code for model classes
