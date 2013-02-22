@@ -47,11 +47,11 @@ api.js supports these query parameters:
   <tr><td>actionNs</td><td>Namespace the action beans will be created in</td><td>Defaults to the browser global scope</td></tr>
   <tr><td>remotingApiVar</td><td>Name of the remoting api variable</td><td>Defaults to REMOTING_API</td></tr>
   <tr><td>pollingUrlsVar</td><td>Name of the variable which contains the polling URLs</td><td>Defaults to POLLING_URLS</td></tr>
-  <tr><td>group</td><td>Name of one or more api groups. Multiple groups separated with comma. <br><strong>Since 1.3.1:</strong> When group is an empty string api.js returns all methods that do not have a group attribute or do have a group attribute with an empty value</td><td>Defaults to null</td></tr>
+  <tr><td>group</td><td>Name of one or more api groups. Multiple groups separated with comma. <br><i>Since 1.3.1:</i> When group is an empty string api.js returns all methods that do not have a group attribute or do have a group attribute with an empty value</td><td>Defaults to null</td></tr>
   <tr><td>fullRouterUrl</td><td>true or false. If true the URL property contains the full router URL</td><td>Defaults to false</td></tr>
 </table>
 
-####Example
+**Example**
 
     <script type="text/javascript" src="action/api.js?apiNs=RemoteNs&actionNs=MyApp&remotingApiVar=REMOTEAPI&pollingUrlsVar=POLLURLS"></script>
 
@@ -87,7 +87,7 @@ Polling URLs are part of the POLLURLS object:
 If an application consists of multiple HTML pages and the JavaScript code does not need to access all 
 server methods on every page, it's possible to group the methods and expose only a subset of the server methods on a certain page.
 
-####Example
+**Example**   
 There are two server methods available and we only want to call the first method on one page and the second method on another page.
 
 The first thing to do is add an attribute *group* to the @ExtDirectMethod annotation. 
@@ -145,7 +145,7 @@ A fingerprinted request looks like this:
 After the word 'api' a hyphen and after that any character follows.  
 More Examples: api-a.js, api-1.1.1.js, api-ac12e5f914.js, api-20120808101545.js
 
-####Example
+**Example**
 
 Request to api.js
 
