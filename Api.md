@@ -47,7 +47,7 @@ api.js supports these query parameters:
   <tr><td>actionNs</td><td>Namespace the action beans will be created in</td><td>Defaults to the browser global scope</td></tr>
   <tr><td>remotingApiVar</td><td>Name of the remoting api variable</td><td>Defaults to REMOTING_API</td></tr>
   <tr><td>pollingUrlsVar</td><td>Name of the variable which contains the polling URLs</td><td>Defaults to POLLING_URLS</td></tr>
-  <tr><td>group</td><td>Name of one or more api groups. Multiple groups separated with comma. <br><strong>Since 1.3.1:</strong> When group is an empty string then it will return all methods that do not have a group attribute or do have a group attribute with an empty value</td><td>Defaults to null</td></tr>
+  <tr><td>group</td><td>Name of one or more api groups. Multiple groups separated with comma. <br><strong>Since 1.3.1:</strong> When group is an empty string api.js returns all methods that do not have a group attribute or do have a group attribute with an empty value</td><td>Defaults to null</td></tr>
   <tr><td>fullRouterUrl</td><td>true or false. If true the URL property contains the full router URL</td><td>Defaults to false</td></tr>
 </table>
 
@@ -119,12 +119,14 @@ The query parameter *group* can request more than one group. The following examp
 
     <script type="text/javascript" src="action/api.js?group=group1,group2"></script>
 
-_Since 1.3.1:_The value of the query parameter can now be an empty string. The following example returns every method that does not
+*Since 1.3.1:*   
+The value of the query parameter can now be an empty string. The following example returns every method that does not
 have a group attribute specified in the @ExtDirectMethod or does have a group attribute with and empty value `group=""`
 
     <script type="text/javascript" src="action/api.js?group="></script>
 or
-    <script type="text/javascript" src="action/api.js?group"></script>    
+    <script type="text/javascript" src="action/api.js?group"></script>
+
 
 ###Caching (since 1.2.1)
 
