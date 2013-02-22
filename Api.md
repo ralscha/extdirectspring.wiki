@@ -126,7 +126,7 @@ have a group attribute specified in the @ExtDirectMethod or does have a group at
     <script type="text/javascript" src="action/api.js?group="></script>
 or   
     <script type="text/javascript" src="action/api.js?group"></script>
-
+    
 
 ###Caching (since 1.2.1)
 
