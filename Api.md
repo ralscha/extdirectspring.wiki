@@ -119,6 +119,12 @@ The query parameter *group* can request more than one group. The following examp
 
     <script type="text/javascript" src="action/api.js?group=group1,group2"></script>
 
+_Since 1.3.1:_The value of the query parameter can now be an empty string. The following example returns every method that does not
+have a group attribute specified in the @ExtDirectMethod or does have a group attribute with and empty value `group=""`
+
+    <script type="text/javascript" src="action/api.js?group="></script>
+or
+    <script type="text/javascript" src="action/api.js?group"></script>    
 
 ###Caching (since 1.2.1)
 
