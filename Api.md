@@ -47,7 +47,7 @@ api.js supports these query parameters:
   <tr><td>actionNs</td><td>Namespace the action beans will be created in</td><td>Defaults to the browser global scope</td></tr>
   <tr><td>remotingApiVar</td><td>Name of the remoting api variable</td><td>Defaults to REMOTING_API</td></tr>
   <tr><td>pollingUrlsVar</td><td>Name of the variable which contains the polling URLs</td><td>Defaults to POLLING_URLS</td></tr>
-  <tr><td>group</td><td>Name of one or more api groups. Multiple groups separated with comma</td><td>Defaults to empty</td></tr>
+  <tr><td>group</td><td>Name of one or more api groups. Multiple groups separated with comma. <br><strong>Since 1.3.1:</strong> When group is an empty string then it will return all methods that do not have a group attribute or do have a group attribute with an empty value</td><td>Defaults to null</td></tr>
   <tr><td>fullRouterUrl</td><td>true or false. If true the URL property contains the full router URL</td><td>Defaults to false</td></tr>
 </table>
 
