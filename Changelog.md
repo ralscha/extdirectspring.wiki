@@ -48,7 +48,7 @@ Fix for the RequestParam.defaultValue behavior change in Spring 3.2.2. https://j
 
 - [Issue #63](https://github.com/ralscha/extdirectspring/issues/63)    
 Add support for the request parameter `baseRouterUrl` to the ApiController.
-This parameter controls the output of the *url* field in the REMOTING_API object.
+This parameter controls the value of the *url* field in the REMOTING_API object.
 ```
 /controller/api.js?baseRouterUrl=myrouterurl
 

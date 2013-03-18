@@ -49,7 +49,18 @@ api.js supports these query parameters:
   <tr><td>pollingUrlsVar</td><td>Name of the variable which contains the polling URLs</td><td>Defaults to POLLING_URLS</td></tr>
   <tr><td>group</td><td>Name of one or more api groups. Multiple groups separated with comma. <br><i>Since 1.3.1:</i> When group is an empty string api.js returns all methods that do not have a group attribute or do have a group attribute with an empty value</td><td>Defaults to null</td></tr>
   <tr><td>fullRouterUrl</td><td>true or false. If true the URL property contains the full router URL</td><td>Defaults to false</td></tr>
+  <tr><td>baseRouterUrl</td><td>Controls the value of the *url* field in the REMOTING_API object.
+```
+/controller/api.js?baseRouterUrl=myrouterurl
+
+//Output
+Ext.app.REMOTING_API = {
+  "url" : "myrouterurl/router",
+  ...
+}
+```</td><td></td></tr>  
 </table>
+
 
 **Example**
 
