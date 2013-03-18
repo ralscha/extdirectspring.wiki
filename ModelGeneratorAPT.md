@@ -98,5 +98,17 @@ The ModelAnnotationProcessor supports these options
   <tr>
     <td><code>&lt;includeValidation>all&lt;/includeValidation></code></td>
     <td>Includes all validation code.</td>
-  </tr>    
+  </tr>
+  <tr>
+    <td><code>&lt;createBaseAndSubclass>true&lt;/createBaseAndSubclass></code> (since 1.3.2)</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>&lt;useSingleQuotes>true&lt;/useSingleQuotes></code> (since 1.3.2)</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>&lt;surroundApiWithQuotes>true&lt;/surroundApiWithQuotes></code> (since 1.3.2)</td>
+    <td></td>
+  </tr>
 </table>
