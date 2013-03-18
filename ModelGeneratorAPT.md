@@ -100,15 +100,39 @@ The ModelAnnotationProcessor supports these options
     <td>Includes all validation code.</td>
   </tr>
   <tr>
-    <td><code>&lt;createBaseAndSubclass>true&lt;/createBaseAndSubclass></code> (since 1.3.2)</td>
-    <td></td>
+    <td><code>&lt;createBaseAndSubclass>true&lt;/createBaseAndSubclass></code> <i>(since 1.3.2)</i></td>
+    <td>Creates two files (base and subclass). It does not overwrite the subclass file if it exists.
+Example
+<pre>
+/* ModelBase.js */
+Ext.define('MyApp.model.ModelBase', {
+extend: 'Ext.data.Model',
+fields: [ ... ]
+});
+
+/* Model.js */
+Ext.define('MyApp.model.Model', {
+extend: 'MyApp.model.ModelBase
+});
+</pre>
+</td>
   </tr>
   <tr>
-    <td><code>&lt;useSingleQuotes>true&lt;/useSingleQuotes></code> (since 1.3.2)</td>
-    <td></td>
+    <td><code>&lt;useSingleQuotes>true&lt;/useSingleQuotes></code> <i>(since 1.3.2)</i></td>
+    <td>Writes single quotes instead of double quotes (default)</td>
   </tr>
   <tr>
-    <td><code>&lt;surroundApiWithQuotes>true&lt;/surroundApiWithQuotes></code> (since 1.3.2)</td>
-    <td></td>
+    <td><code>&lt;surroundApiWithQuotes>true&lt;/surroundApiWithQuotes></code> <i>(since 1.3.2)</i></td>
+    <td>Surrounds the values of the proxy/api object with quotes
+<pre>
+proxy : {
+    type : "direct",
+    api : {
+      read : "userService.read",
+      destroy : "userService.destroy"
+    }
+  }
+</pre>
+</td>
   </tr>
 </table>
