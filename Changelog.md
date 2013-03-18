@@ -1,14 +1,12 @@
 ## 1.3.2 - Scheduled: March 23, 2013
-- [Issue #59](https://github.com/ralscha/extdirectspring/issues/59)
+- [Issue #59](https://github.com/ralscha/extdirectspring/issues/59)    
 Added a new option `createBaseAndSubclass` to the ModelAnnotationProcessor. If true the processor creates the two files (base and subclass). It does not overwrite the subclass file if it exists.
-
 ```
 <options>
    ...
    <createBaseAndSubclass>true</createBaseAndSubclass>
 </options>
 ```
-
 Example of a base and subclass
 ```
 /* ModelBase.js */
@@ -23,26 +21,21 @@ extend: 'MyApp.model.ModelBase
 });
 ```
 
-- [Issue #60](https://github.com/ralscha/extdirectspring/issues/60)
+- [Issue #60](https://github.com/ralscha/extdirectspring/issues/60)    
 Fix for the model generator. The generator wrote javascript code that does not work with Ext JS 4.2. 
 This happens when the model does not specify every crud method. 
 See the issue for a detailed description
 
-- [Issue #61](https://github.com/ralscha/extdirectspring/issues/61)
+- [Issue #61](https://github.com/ralscha/extdirectspring/issues/61)    
 Added two new options `useSingleQuotes` and `surroundApiWithQuotes` to the ModelAnnotationProcessor.
-
-If `useSingleQuotes` is true the values in the javascript code are surrounded with single 
-quotes instead of double quotes (default).
-
+If `useSingleQuotes` is true the values in the javascript code are surrounded with single quotes instead of double quotes (default).
 ```
 <options>
    ...
    <useSingleQuotes>true</useSingleQuotes>
 </options>
 ```
-
-If `surroundApiWithQuotes` is true the values of the api config object are surrounded with quotes.
-Default value for `surroundApiWithQuotes` is false.
+If `surroundApiWithQuotes` is true the values of the api config object are surrounded with quotes. Default value for `surroundApiWithQuotes` is false.
 ```
 <options>
    ...
@@ -50,15 +43,12 @@ Default value for `surroundApiWithQuotes` is false.
 </options>
 ```
 
+- [Issue #62](https://github.com/ralscha/extdirectspring/issues/62)    
+Fix for the RequestParam.defaultValue behavior change in Spring 3.2.2. https://jira.springsource.org/browse/SPR-10180
 
-- [Issue #62](https://github.com/ralscha/extdirectspring/issues/62)
-Fix for the RequestParam.defaultValue behavior change in Spring 3.2.2
-
-
-- [Issue #63](https://github.com/ralscha/extdirectspring/issues/63)
+- [Issue #63](https://github.com/ralscha/extdirectspring/issues/63)    
 Add support for the request parameter `baseRouterUrl` to the ApiController.
 This parameter controls the output of the *url* field in the REMOTING_API object.
-  
 ```
 /controller/api.js?baseRouterUrl=myrouterurl
 
