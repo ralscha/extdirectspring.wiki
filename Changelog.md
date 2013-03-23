@@ -1,4 +1,8 @@
-## 1.3.2 - Scheduled: March 23, 2013
+## 1.3.3-SNAPSHOT
+_no changes yet_
+
+
+## 1.3.2 - March 23, 2013 
 - [Issue #59](https://github.com/ralscha/extdirectspring/issues/59)    
 Added a new option `createBaseAndSubclass` to the ModelAnnotationProcessor. If true the processor creates the two files (base and subclass). It does not overwrite the subclass file if it exists.
 ```
