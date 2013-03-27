@@ -196,3 +196,11 @@ Be aware that enabling this feature can decrease performance in certain cases be
 If this feature is enabled and the client sends only one method call the library executes this method on the request handling thread and not with the help of the thread pool. In this case there is no thread handling performance penalty. 
 
 **Remark**: Form posts can only execute one method at a time and do not support batching. 
+
+**Spring Security**:  
+If you work with Spring Security and CONCURRENT method execution you have to add this line of code somewhere so that it is executed during application startup. 
+```
+SecurityContextHolder.setStrategyName("MODE_INHERITABLETHREADLOCAL");
+```
+
+
