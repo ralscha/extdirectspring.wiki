@@ -195,4 +195,4 @@ Be aware that enabling this feature can decrease performance in certain cases be
 
 If this feature is enabled and the client sends only one method call the library executes this method on the request handling thread and not with the help of the thread pool. In this case there is no thread handling performance penalty. 
 
-Remark: Form Posts can only execute one method and do not support batching. 
+**Remark**: Form posts can only execute one method at a time and do not support batching. 
