@@ -3,7 +3,7 @@ _no changes yet_
 
 
 ## 1.3.3 - May 31, 2013
-- [Issue #76](https://github.com/ralscha/extdirectspring/issues/76)
+- [Issue #76](https://github.com/ralscha/extdirectspring/issues/76)  
 New field and getter/setter in the Configuration class to set the ConversionService. 
 If it's not set the library tries to find one. If no ConversionService exists in the applicationcontext it creates one (DefaultFormattingConversionService).
 If there is exactly one ConversionService it selects that.
@@ -11,11 +11,11 @@ If there is more than one ConversionService in the application context the libra
 next it looks for one with the type FormattingConversionService and last it simply selects the first ConversionService that the method getBeansOfType(..) returns.
 
 
-- [Issue #77](https://github.com/ralscha/extdirectspring/issues/77)
+- [Issue #77](https://github.com/ralscha/extdirectspring/issues/77)  
 Add support for the characters <,<=,=,>=,>,!= in the Comparison class.
 
 
-- [Issue #78](https://github.com/ralscha/extdirectspring/issues/78)
+- [Issue #78](https://github.com/ralscha/extdirectspring/issues/78)  
 Fix a bug when creating a filter with null value
 
 
