@@ -8,8 +8,6 @@
   - Websocket. Calling Ext Direct methods over Websocket.  
     http://www.sencha.com/forum/showthread.php?230613  
     https://github.com/moyarada/WebSocket-provider-for-ExtJS   
-    
-  - As soon as we switched to Spring 3.2 we should rewrite the unit tests with the new spring-mvc-test framework
-    http://rstoyanchev.github.com/spring-31-and-mvc-test/
+
   
   

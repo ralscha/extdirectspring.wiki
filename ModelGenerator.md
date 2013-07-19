@@ -1,6 +1,6 @@
 **Since 1.2.1**
 
-ExtDirectSpring contains a simple [generator](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelGenerator.html) that inspects java classes and creates the corresponding Javascript code for [Model](http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Model) objects. The generator is able to create code for Ext JS 4.x and Sencha Touch 2.x.
+ExtDirectSpring contains a simple [generator](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelGenerator.html) that inspects java classes and creates the corresponding Javascript code for [Model](http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.Model) objects. The generator is able to create code for Ext JS 4.x and Sencha Touch 2.x.
 
 
 To add the generator to your application create a @Controller class and use ModelGenerator.writeModel to write the Javascript code into the response.
@@ -75,14 +75,14 @@ The fields of the class do not have to be annotated with a special annotation if
 If a field uses an unsupported datatype (for example: List&lt;Integer&gt; ids) annotate it with a simple @ModelField. This will create a field in the model code with datatype 'auto'.
 
 The generator tries to read all public accessible properties. If a field should not be part of the model code annotate it with [@JsonIgnore](http://fasterxml.github.com/jackson-annotations/javadoc/2.0.2/com/fasterxml/jackson/annotation/JsonIgnore.html).
-The annotations [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and 
-[@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) have precedence over @JsonIgnore. A field will appear in the model code
+The annotations [@ModelField](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and 
+[@ModelAssociation](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) have precedence over @JsonIgnore. A field will appear in the model code
 if one of these two annotations is present despite the @JsonIgnore annotation.
 
 As default the generator takes the fully qualified name of the class as the name of the model object and the 
 name of the property as the name of the field.
 
-Datatypes are mapped according to this list if not overwritten with the [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) annotation (see below)
+Datatypes are mapped according to this list if not overwritten with the [@ModelField](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) annotation (see below)
 
 <table>
 <tr><th>Java</th><th>Ext JS/Sencha Touch</th></tr>
@@ -117,7 +117,7 @@ Datatypes are mapped according to this list if not overwritten with the [@ModelF
 </table>
 
 **Associations (since 1.2.3)**   
-The generator is able to generate code for associations. To recognize associations the bean in question needs to have the [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation on the 
+The generator is able to generate code for associations. To recognize associations the bean in question needs to have the [@ModelAssociation](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation on the 
 field that forms the association. 
 
 Based on this class definition:
@@ -145,7 +145,7 @@ The generator creates this Ext JS model:
       } ]
     });
  
-Description about the [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation see below.
+Description about the [@ModelAssociation](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation see below.
  
 
 **Validation (since 1.2.2)**  
@@ -190,7 +190,7 @@ Here is an example: https://github.com/ralscha/extdirectspring-demo/blob/master/
 
  
  
-Part of the generator are the annotations [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and [@Model](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html). With these two annotations the default behaviour can
+Part of the generator are the annotations [@ModelField](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and [@Model](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html). With these two annotations the default behaviour can
 be overwritten and additional informations can be specified that are written to the model object source code. 
 
 **@Model**

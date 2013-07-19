@@ -85,6 +85,6 @@ has to match the name of the parameter on the server side.
 
 ## Examples
 
-- http://eds.rasc.ch/demo/extjs3/tree.html
-- http://eds.rasc.ch/demo/extjs4/tree.html
-- http://eds.rasc.ch/demo/extjs41/tree.html
+- http://demo.rasc.ch/eds/extjs3/tree.html
+- http://demo.rasc.ch/eds/extjs4/tree.html
+- http://demo.rasc.ch/eds/extjs41/tree.html

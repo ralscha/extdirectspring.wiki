@@ -15,26 +15,26 @@ public class SongModelServlet extends HttpServlet {
 }
 ```
 
-- [idProperty](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html#idProperty(\)) from the @Model annotation now also
+- [idProperty](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html#idProperty(\)) from the @Model annotation now also
 sets [idParam](http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Server-cfg-idParam) of the proxy object.  
 
 - Support for associations in model generator. See more information here: [[ModelGenerator]]
 
 - Fix for [issue 49](https://github.com/ralscha/extdirectspring/issues/49). Support for collections and arrays parameters. 
 
-- [Issue 44](https://github.com/ralscha/extdirectspring/issues/44). New annotation [@ExtDirectMethodDocumentation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/annotation/ExtDirectMethodDocumentation.html) for documentation of the direct api. 
+- [Issue 44](https://github.com/ralscha/extdirectspring/issues/44). New annotation [@ExtDirectMethodDocumentation](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/annotation/ExtDirectMethodDocumentation.html) for documentation of the direct api. 
 Add new request mapping *api-debug-doc.js* that reads this annotation. Only a call to this new url will generate the documentation. api.js and api-debug.js are
 ignoring the annotation.
 
-- [Issue 50](https://github.com/ralscha/extdirectspring/issues/50). Properties [_mapping_](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html#mapping(\)), [_persist_](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html#persist(\)) and [_convert_](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html#convert(\)) added to the @ModelField annotation.
+- [Issue 50](https://github.com/ralscha/extdirectspring/issues/50). Properties [_mapping_](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html#mapping(\)), [_persist_](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html#persist(\)) and [_convert_](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html#convert(\)) added to the @ModelField annotation.
 
 - ModelGenerator now writes the model code with double quotes (") instead of single quotes ('). 
 
-- Add helper methods for Filters to the class [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html).
-[getFirstFilterForField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html#getFirstFilterForField(java.lang.String\))
-and [getAllFiltersForField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html#getAllFiltersForField(java.lang.String\)).
+- Add helper methods for Filters to the class [ExtDirectStoreReadRequest](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html).
+[getFirstFilterForField](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html#getFirstFilterForField(java.lang.String\))
+and [getAllFiltersForField](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html#getAllFiltersForField(java.lang.String\)).
 
-- Annotations [@ModelField](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and [@ModelAssociation](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) now have precedence over @JsonIgnore. When a field is annotated with @JsonIgnore it will appear
+- Annotations [@ModelField](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelField.html) and [@ModelAssociation](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) now have precedence over @JsonIgnore. When a field is annotated with @JsonIgnore it will appear
 in the model code when it's also annotated with @ModelField or @ModelAssociation.
 
 - Support for the value undefined in the field ModelField.defaultValue
@@ -66,7 +66,7 @@ Ext.app.REMOTING_API = {
 
 - The model generator is now able to generate validation configuration. It tries to read the [javax.validation](http://docs.oracle.com/javaee/6/api/javax/validation/constraints/package-summary.html) Annotations and adds corresponding validation configurations to the model. See more information here: [[ModelGenerator]]
 
-- Change the data type of total property in [ExtDirectStoreReadResult](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html) from Integer to Long. A lot of database libraries use long for count queries.
+- Change the data type of total property in [ExtDirectStoreReadResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html) from Integer to Long. A lot of database libraries use long for count queries.
 
 ## 1.2.1 - September 30, 2012
 

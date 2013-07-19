@@ -9,7 +9,7 @@ A Server-Sent Event method is annotated with `@ExtDirectMethod(value = ExtDirect
 If a SSE method needs to support parameters they have to be annotated with `@RequestParam`. The *value* attribute must match the name of the request parameter 
 and is optional if the code is compiled with debug informations. If there is no value attribute Spring tries to read the name of the parameter from the debug informations.
 
-A SSE method can either return an instance of [SSEvent](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/SSEvent.html) 
+A SSE method can either return an instance of [SSEvent](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/SSEvent.html) 
 or any object which will be converted to a String with the object's toString() method.
 
     @Service
@@ -44,7 +44,7 @@ The parameters may appear in any order and the name of the parameter is irreleva
 
 
 ####Http Streaming (since 1.3.0)
-Events can be written in a streaming fashion with the help of the class [SSEWriter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html). 
+Events can be written in a streaming fashion with the help of the class [SSEWriter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html). 
 Add this class to the method as a parameter and write events with the write method. There are two write methods available. The first one takes a SSEvent and
 the second any object as a parameter. The object will be converted to a string with the object's toString() method and then wrapped in a SSEvent (data property) by the library.
 

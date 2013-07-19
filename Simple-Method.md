@@ -114,7 +114,7 @@ A program can simply listen to those events by adding listeners to the Ext.direc
 
 ## Examples
 
-- http://eds.rasc.ch/demo/extjs3/simple.html
-- http://eds.rasc.ch/demo/extjs3/direct.html
-- http://eds.rasc.ch/demo/extjs4/direct.html
-- http://eds.rasc.ch/demo/extjs41/direct.html
+- http://demo.rasc.ch/eds/extjs3/simple.html
+- http://demo.rasc.ch/eds/extjs3/direct.html
+- http://demo.rasc.ch/eds/extjs4/direct.html
+- http://demo.rasc.ch/eds/extjs41/direct.html

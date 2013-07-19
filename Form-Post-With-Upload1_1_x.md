@@ -84,6 +84,6 @@ and the form needs a field with xtype 'filefield' so the user can select a file 
 
 
 ## Examples
-- http://eds.rasc.ch/demo/extjs3/upload.html
-- http://eds.rasc.ch/demo/extjs4/upload.html
-- http://eds.rasc.ch/demo/extjs41/upload.html
+- http://demo.rasc.ch/eds/extjs3/upload.html
+- http://demo.rasc.ch/eds/extjs4/upload.html
+- http://demo.rasc.ch/eds/extjs41/upload.html

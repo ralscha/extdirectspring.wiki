@@ -13,7 +13,7 @@ A simple read method is annotated with `@ExtDirectMethod(ExtDirectMethodType.STO
 collection of any object (may also return null).
 
 To support filtering, sorting and/or paging the method needs an additional parameter 
-of type [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) that contains all the necessary informations. For this parameter the name does not matter.
+of type [ExtDirectStoreReadRequest](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) that contains all the necessary informations. For this parameter the name does not matter.
 
       @ExtDirectMethod(ExtDirectMethodType.STORE_READ)
       public List<Person> loadAllPersons(ExtDirectStoreReadRequest request) {
@@ -22,7 +22,7 @@ of type [ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirect
 
 
 If the client needs to support paging the method has to return an instance of the 
-class [ExtDirectStoreReadResult](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html). This class wraps the collection and the total number of available rows.
+class [ExtDirectStoreReadResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html). This class wraps the collection and the total number of available rows.
 
       @ExtDirectMethod(ExtDirectMethodType.STORE_READ)
       public ExtDirectStoreReadResult<Person> loadAllPersons(ExtDirectStoreReadRequest request) {
@@ -31,7 +31,7 @@ class [ExtDirectStoreReadResult](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpr
       }
 
 
-[ExtDirectStoreReadRequest](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) contains these properties
+[ExtDirectStoreReadRequest](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) contains these properties
 
 <table>
 <tr>
@@ -74,7 +74,7 @@ class [ExtDirectStoreReadResult](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpr
 
 The properties are null if there is no data, except the collection properties (sorters, groups, filters) which are set to an empty list.
 
-To create an instance of [ExtDirectStoreReadResult](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html) call one of the available constructors.
+To create an instance of [ExtDirectStoreReadResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html) call one of the available constructors.
 
       //Use this constructor if there is no paging involved
       return new ExtDirectStoreReadResult(aCollection);
@@ -89,12 +89,12 @@ To create an instance of [ExtDirectStoreReadResult](http://jenkins.rasc.ch/jenki
       return new ExtDirectStoreReadResult(totalNoOfRows, aCollection, false);
 
 ####Grid Filters
-The filters property of ExtDirectStoreReadRequest is a list of Filters. There are 5 implementation of the [Filter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/Filter.html) interface.
-- [BooleanFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/BooleanFilter.html)
-- [DateFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/DateFilter.html)
-- [ListFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/ListFilter.html)
-- [NumericFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/NumericFilter.html)
-- [StringFilter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/StringFilter.html)
+The filters property of ExtDirectStoreReadRequest is a list of Filters. There are 5 implementation of the [Filter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/Filter.html) interface.
+- [BooleanFilter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/BooleanFilter.html)
+- [DateFilter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/DateFilter.html)
+- [ListFilter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/ListFilter.html)
+- [NumericFilter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/NumericFilter.html)
+- [StringFilter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/StringFilter.html)
 
 The *field* property specifies the name of the field to filter on. The filter value is stored in the *value* property. 
 DateFilter and NumericFilter contain an additional property (*comparison*) that specifies if the value is less than, greater than or equal.
@@ -134,7 +134,7 @@ A store with paging support
 
 There is an additional property *totalProperty* which specifies the name of a field in the response that provides 
 the total number of available rows. The name of this property corresponds with the names of the 
-property in the class [ExtDirectStoreReadResult](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html). 
+property in the class [ExtDirectStoreReadResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html). 
 If the sort should happen on the server set the *remoteSort* property to true (defaults to false).
 
 If you want initially load data into a paging GridPanel don't set the *autoLoad* property of the DirectStore 
@@ -261,26 +261,26 @@ returns ExtDirectStoreReadResult. Also the root property of the proxy reader has
 
 ## Examples
 
-- http://eds.rasc.ch/demo/extjs3/grid.html
-- http://eds.rasc.ch/demo/extjs3/combobox.html
-- http://eds.rasc.ch/demo/extjs3/rowexpander.html
-- http://eds.rasc.ch/demo/extjs3/pie.html
-- http://eds.rasc.ch/demo/extjs3/gridfilter.html
-- http://eds.rasc.ch/demo/extjs4/gridfilter.html
-- http://eds.rasc.ch/demo/extjs4/infinite.html
-- http://eds.rasc.ch/demo/extjs4/combobox.html
-- http://eds.rasc.ch/demo/extjs4/rowedit.html
-- http://eds.rasc.ch/demo/extjs4/roweditpaging.html
-- http://eds.rasc.ch/demo/extjs4/grouping.html
-- http://eds.rasc.ch/demo/extjs4/area.html
-- http://eds.rasc.ch/demo/extjs4/grid.html
-- http://eds.rasc.ch/demo/extjs41/gridfilter.html
-- http://eds.rasc.ch/demo/extjs41/infinite.html
-- http://eds.rasc.ch/demo/extjs41/combobox.html
-- http://eds.rasc.ch/demo/extjs41/rowedit.html
-- http://eds.rasc.ch/demo/extjs41/roweditpaging.html
-- http://eds.rasc.ch/demo/extjs41/grouping.html
-- http://eds.rasc.ch/demo/extjs41/area.html
-- http://eds.rasc.ch/demo/extjs41/grid.html
+- http://demo.rasc.ch/eds/extjs3/grid.html
+- http://demo.rasc.ch/eds/extjs3/combobox.html
+- http://demo.rasc.ch/eds/extjs3/rowexpander.html
+- http://demo.rasc.ch/eds/extjs3/pie.html
+- http://demo.rasc.ch/eds/extjs3/gridfilter.html
+- http://demo.rasc.ch/eds/extjs4/gridfilter.html
+- http://demo.rasc.ch/eds/extjs4/infinite.html
+- http://demo.rasc.ch/eds/extjs4/combobox.html
+- http://demo.rasc.ch/eds/extjs4/rowedit.html
+- http://demo.rasc.ch/eds/extjs4/roweditpaging.html
+- http://demo.rasc.ch/eds/extjs4/grouping.html
+- http://demo.rasc.ch/eds/extjs4/area.html
+- http://demo.rasc.ch/eds/extjs4/grid.html
+- http://demo.rasc.ch/eds/extjs41/gridfilter.html
+- http://demo.rasc.ch/eds/extjs41/infinite.html
+- http://demo.rasc.ch/eds/extjs41/combobox.html
+- http://demo.rasc.ch/eds/extjs41/rowedit.html
+- http://demo.rasc.ch/eds/extjs41/roweditpaging.html
+- http://demo.rasc.ch/eds/extjs41/grouping.html
+- http://demo.rasc.ch/eds/extjs41/area.html
+- http://demo.rasc.ch/eds/extjs41/grid.html
 
   

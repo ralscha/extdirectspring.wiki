@@ -8,7 +8,7 @@ If you write 1.2.1 style FORM_POST methods exception handling described here [[F
 ## Server
 
 A FORM_POST method handles submits of a Ext.form.Panel. The method has to be annotated with `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)` and it has to
-return an instance of [ExtDirectFormPostResult] (http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectFormPostResult.html).
+return an instance of [ExtDirectFormPostResult] (http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectFormPostResult.html).
 
 ```
 @Service
@@ -61,6 +61,6 @@ It's possible to send additional parameters with the **submit** method.
 
 ## Examples
 
-- http://eds.rasc.ch/demo/extjs3/form.html
-- http://eds.rasc.ch/demo/extjs4/form.html
-- http://eds.rasc.ch/demo/extjs41/form.html
+- http://demo.rasc.ch/eds/extjs3/form.html
+- http://demo.rasc.ch/eds/extjs4/form.html
+- http://demo.rasc.ch/eds/extjs41/form.html

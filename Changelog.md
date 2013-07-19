@@ -1,5 +1,10 @@
-## 1.3.4-SNAPSHOT (Scheduled: tbd)
-_no changes yet_
+## 1.3.4-SNAPSHOT (Scheduled: July 31, 2013)
+- [Issue #82](https://github.com/ralscha/extdirectspring/issues/82)
+- [Issue #84](https://github.com/ralscha/extdirectspring/issues/84)
+- [Issue #85](https://github.com/ralscha/extdirectspring/issues/85)
+- [Issue #86](https://github.com/ralscha/extdirectspring/issues/86)
+- [Issue #87](https://github.com/ralscha/extdirectspring/issues/87)
+- [Issue #89](https://github.com/ralscha/extdirectspring/issues/89)
 
 
 ## 1.3.3 - May 31, 2013
@@ -120,10 +125,10 @@ This prevents throwing a NullPointerException when calling the corresponding get
 ## 1.3.0 - January 31, 2013
 - New minimal requirements for this release are: Java 1.6, Spring 3.2.0 (from 3.1.x), Jackson 2.1.2 (from 2.0.x) and Servlet 2.4
 
-- [MethodRegistrar](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/MethodRegistrar.html) now implements the 
+- [MethodRegistrar](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/MethodRegistrar.html) now implements the 
 [Ordered](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/core/Ordered.html) interface and returns Ordered.LOWEST_PRECEDENCE-1000. 
 
-- Support for writing server sent events in a streaming fashion. Add [SSEWriter](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html) as a parameter to the SSE method and write events
+- Support for writing server sent events in a streaming fashion. Add [SSEWriter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html) as a parameter to the SSE method and write events
 with the write method.
 ```
  @ExtDirectMethod(ExtDirectMethodType.SSE)
@@ -136,7 +141,7 @@ with the write method.
    //...
  }
 ```
-- Add additional [setData](http://jenkins.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/SSEvent.html) method to the class SSEvent that takes an Object as a parameter. The value will be converted to a String by calling the object's toString method.  
+- Add additional [setData](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/SSEvent.html) method to the class SSEvent that takes an Object as a parameter. The value will be converted to a String by calling the object's toString method.  
 
 - Allowing for @ExtDirectMethod to be part of a meta-annotation. For example:
 ```
