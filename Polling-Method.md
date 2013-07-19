@@ -157,7 +157,7 @@ The event e contains these properties
 
 - http://demo.rasc.ch/eds/extjs3/direct.html
 - http://demo.rasc.ch/eds/extjs3/dynamic.html
-- http://demo.rasc.ch/eds/extjs4/direct.html
-- http://demo.rasc.ch/eds/extjs4/live.html
+- http://demo.rasc.ch/eds/extjs42/direct.html
+- http://demo.rasc.ch/eds/extjs42/live.html
 - http://demo.rasc.ch/eds/extjs41/direct.html
 - http://demo.rasc.ch/eds/extjs41/live.html

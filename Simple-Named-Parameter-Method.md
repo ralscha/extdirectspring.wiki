@@ -61,5 +61,5 @@ Calling the server method is similar to calling simple methods. Instead of addin
 
 ## Examples
 
-- http://demo.rasc.ch/eds/extjs4/named-arguments.html
+- http://demo.rasc.ch/eds/extjs42/named-arguments.html
 - http://demo.rasc.ch/eds/extjs41/named-arguments.html

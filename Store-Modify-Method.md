@@ -140,7 +140,7 @@ but I prefer to create the model and the store class separately.
 ## Examples
 
 - http://demo.rasc.ch/eds/extjs3/grid.html
-- http://demo.rasc.ch/eds/extjs4/rowedit.html
-- http://demo.rasc.ch/eds/extjs4/roweditpaging.html
+- http://demo.rasc.ch/eds/extjs42/rowedit.html
+- http://demo.rasc.ch/eds/extjs42/roweditpaging.html
 - http://demo.rasc.ch/eds/extjs41/rowedit.html
 - http://demo.rasc.ch/eds/extjs41/roweditpaging.html

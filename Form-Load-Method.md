@@ -59,5 +59,5 @@ It's also possible to call the load method manually and submit additional parame
 ## Examples
 
 - http://demo.rasc.ch/eds/extjs3/form.html
-- http://demo.rasc.ch/eds/extjs4/form.html
+- http://demo.rasc.ch/eds/extjs42/form.html
 - http://demo.rasc.ch/eds/extjs41/form.html
