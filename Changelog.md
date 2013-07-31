@@ -1,5 +1,5 @@
-## 1.3.5-SNAPSHOT (Scheduled: ?)
-
+## 1.3.5-SNAPSHOT (Scheduled: July 31, 2013)
+- [Issue #90](https://github.com/ralscha/extdirectspring/issues/90)
 
 ## 1.3.4 - July 31, 2013
 - [Issue #82](https://github.com/ralscha/extdirectspring/issues/82)
@@ -8,7 +8,7 @@
 - [Issue #86](https://github.com/ralscha/extdirectspring/issues/86)
 - [Issue #87](https://github.com/ralscha/extdirectspring/issues/87)
 - [Issue #89](https://github.com/ralscha/extdirectspring/issues/89)
-
+- [Issue #90](https://github.com/ralscha/extdirectspring/issues/90)
 
 ## 1.3.3 - May 31, 2013
 - [Issue #76](https://github.com/ralscha/extdirectspring/issues/76)  
