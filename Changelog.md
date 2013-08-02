@@ -1,16 +1,58 @@
 ## 1.3.6-SNAPSHOT (Scheduled: ?)
 
 ## 1.3.5 - July 31, 2013
-- [Issue #90](https://github.com/ralscha/extdirectspring/issues/90)
+- [Issue #90](https://github.com/ralscha/extdirectspring/issues/90)  
+Change in model generator. Adds now `uses` config option instead of `requires` for associations classes.
+
 
 ## 1.3.4 - July 31, 2013
-- [Issue #82](https://github.com/ralscha/extdirectspring/issues/82)
-- [Issue #84](https://github.com/ralscha/extdirectspring/issues/84)
-- [Issue #85](https://github.com/ralscha/extdirectspring/issues/85)
-- [Issue #86](https://github.com/ralscha/extdirectspring/issues/86)
-- [Issue #87](https://github.com/ralscha/extdirectspring/issues/87)
-- [Issue #89](https://github.com/ralscha/extdirectspring/issues/89)
-- [Issue #90](https://github.com/ralscha/extdirectspring/issues/90)
+- [Issue #82](https://github.com/ralscha/extdirectspring/issues/82)  
+Fix a problem when both createBaseAndSubclass and useSingleQuotes are set to true in the Model Generator APT configuration. The old versions don't generate the base class correctly.
+
+- [Issue #84](https://github.com/ralscha/extdirectspring/issues/84)  
+Add two new convenient methods for adding errors to ExtDirectFormPostResult. 
+`public void addError(String field, String error) {}` and
+`public void addErrors(String field, List errors) {}`
+
+- [Issue #85](https://github.com/ralscha/extdirectspring/issues/85)  
+Add 'requires' config option to every model that has associations.
+```
+Ext.define('My.Model', {
+  requires: ['My.AssociatedModel']
+  ...
+  associations: [{
+    type: 'hasOne',
+    model: 'My.AssociatedModel',
+    ...
+  }] 
+}
+```
+
+- [Issue #86](https://github.com/ralscha/extdirectspring/issues/86)  
+The default value used by the generator for the `foreignKey` attribute is now a camel cased version of the property name no longer of the class name. E.g. `foreignKey: 'associatedClass_id'`
+
+- [Issue #87](https://github.com/ralscha/extdirectspring/issues/87)  
+Add `instanceName` String property to the `@ModelAssociation` annotation.
+
+- [Issue #89](https://github.com/ralscha/extdirectspring/issues/89)  
+Fix for model generator. Wrote wrong root property when framework is Touch and paging is true.
+The property is called `rootProperty` and not `root` in Sencha Touch. `root` is still the correct property name for Ext JS.
+```
+//Wrong for Sencha Touch. Correct for Ext JS
+reader : {
+  root : "records"
+}
+```
+```
+//Correct for Sencha Touch
+reader: {
+  rootProperty: 'records'
+}
+```
+
+- [Issue #90](https://github.com/ralscha/extdirectspring/issues/90)  
+Fix for #85. Do not add `requires` when the association is a reference to the same class.
+
 
 ## 1.3.3 - May 31, 2013
 - [Issue #76](https://github.com/ralscha/extdirectspring/issues/76)  
