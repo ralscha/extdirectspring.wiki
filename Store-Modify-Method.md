@@ -2,10 +2,11 @@
 
 ####Create/Update
 
-A method that handles create and update requests from a DirectStore is annotated 
+A method that handles create, update and destroy requests from a DirectStore is annotated 
 with **@ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)**. 
 The method has either a parameter of type Collection or a single object. The return type is the same 
-as the parameter.
+as the parameter or it has to be an instance of ExtDirectStoreResult when the reader is configured with a root property and the method returns only one instance of an object. 
+ 
 
       @ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)
       public List<Person> createOrUpdate(List<Person> newOrUpdatedPersons) {
@@ -27,19 +28,43 @@ as the parameter.
         return person;
       }
       
-      
 
 The data in the DirectStore will be updated after the server round-trip. Therefore the server method 
-has the opportunity to change or reject data by simply return changed data or return 
+has the opportunity to change or reject data by simply returning changed data or  
 nothing. A common use case would be adding the primary key to the object after a database insert. 
 
-The decision to use the collection or single object parameter depends on the use case on the client side.
+The decision to return a collection or a single object parameter depends on the use case on the client side.
 For example if autoSync on the Store is disabled the user can change multiple records without sending any data to the server. 
-When he then starts a manual sync the Store sends multiple records to the server. In this case the methods needs the Collection
+When he starts a manual sync the Store sends multiple records to the server. In this case the methods needs the Collection
 parameter to receive all the changed/inserted rows.
-On the other hand if autoSync is set to true the Store sends, every time the user changes or inserts a record, a request to the server.
+On the other hand if autoSync is set to true the Store sends a request to the server every time the user updates or inserts a record
 In this case the server only get's one record at a time.
-The single object method is also appropriate if there is no store and the methods save() and destroy() from the Model class are used.
+The single object method is also appropriate if there is no store involved and the methods save() and destroy() from the Model class are used.
+
+If the client specifies a root on the reader, and the method returns one instance of an object, this object has to be wrapped in an instance of ExtDirectStoreResult. 
+ 
+    Ext.define('Person', {
+      extend : 'Ext.data.Model',
+      fields : ...,
+      proxy : {
+        type: 'direct',
+        api: {
+          ...
+        },
+        reader : {
+          root : 'records'
+        }
+      }
+    });
+
+
+	@ExtDirectMethod(STORE_MODIFY)
+	public ExtDirectStoreResult<User> create(User newUser) {
+	    //do something with newUser
+		return new ExtDirectStoreResult<>(newUser);
+	}
+
+The wrapping is not necessary when the method returns a collection. Ext JS handles this correctly with or without the root property in the reader.
 
 
 ####Destroy Ext JS 3.x
@@ -111,7 +136,7 @@ The create/read/update/delete methods are specified in the api configuration.
 ## Client Ext JS 4.x and Sencha Touch 2
 
 Configuring a DirectStore changed in Ext JS 4.x. It's still possible to specify everything in the store configuration 
-but I prefer to create the model and the store class separately. 
+but the prefered solution is to create a model class with a proxy configuration. 
 
     Ext.define('Person', {
       extend : 'Ext.data.Model',

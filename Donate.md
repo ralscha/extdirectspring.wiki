@@ -1,7 +1,6 @@
 # Donate via Paypal
 
-Because some people asked me about a donation. 
-Here is a way to donate via PayPal.
+Because some people asked me about this here is a way to donate with PayPal.
 Every donation is **very much appreciated**.
 
 <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=ralphschaer%40gmail%2ecom&lc=CH&item_name=ExtDirectSpring&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted"><img src="http://www.paypal.com/en_US/i/btn/x-click-but04.gif" /></a>

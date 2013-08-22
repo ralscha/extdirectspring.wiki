@@ -22,12 +22,12 @@ of type [ExtDirectStoreReadRequest](http://app.rasc.ch/jenkins/job/ExtDirectSpri
 
 
 If the client needs to support paging the method has to return an instance of the 
-class [ExtDirectStoreReadResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html). This class wraps the collection and the total number of available rows.
+class [ExtDirectStoreResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResult.html). This class wraps the collection and the total number of available rows.
 
       @ExtDirectMethod(ExtDirectMethodType.STORE_READ)
-      public ExtDirectStoreReadResult<Person> loadAllPersons(ExtDirectStoreReadRequest request) {
+      public ExtDirectStoreResult<Person> loadAllPersons(ExtDirectStoreReadRequest request) {
         ...
-        return new ExtDirectStoreReadResult<Person>(totalSize, persons);
+        return new ExtDirectStoreResult<Person>(totalSize, persons);
       }
 
 
@@ -74,19 +74,19 @@ class [ExtDirectStoreReadResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/
 
 The properties are null if there is no data, except the collection properties (sorters, groups, filters) which are set to an empty list.
 
-To create an instance of [ExtDirectStoreReadResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html) call one of the available constructors.
+To create an instance of [ExtDirectStoreResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResult.html) call one of the available constructors.
 
       //Use this constructor if there is no paging involved
-      return new ExtDirectStoreReadResult(aCollection);
+      return new ExtDirectStoreResult(aCollection);
     
       //If the client splits the data into different pages, he has to know 
       //the total number of available records. The first constructor argument 
       //provides this information
-      return new ExtDirectStoreReadResult(totalNoOfRows, aCollection);
+      return new ExtDirectStoreResult(totalNoOfRows, aCollection);
     
       //If you have to set the success flag to false use this constructor. 
       //The first two constructors set the success flag to true.
-      return new ExtDirectStoreReadResult(totalNoOfRows, aCollection, false);
+      return new ExtDirectStoreResult(totalNoOfRows, aCollection, false);
 
 ####Grid Filters
 The filters property of ExtDirectStoreReadRequest is a list of Filters. There are 5 implementation of the [Filter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/Filter.html) interface.
@@ -134,7 +134,7 @@ A store with paging support
 
 There is an additional property *totalProperty* which specifies the name of a field in the response that provides 
 the total number of available rows. The name of this property corresponds with the names of the 
-property in the class [ExtDirectStoreReadResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadResult.html). 
+property in the class [ExtDirectStoreResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResult.html). 
 If the sort should happen on the server set the *remoteSort* property to true (defaults to false).
 
 If you want initially load data into a paging GridPanel don't set the *autoLoad* property of the DirectStore 
@@ -228,7 +228,7 @@ The default paging size of 25 can be overridden with pageSize. The following con
 
 To support paging it's mandatory to specify the root property of the proxy reader.
 With ExtDirectSpring this is always `reader: { root: 'records'}` and the server method
-has to return a ExtDirectStoreReadResult instance.
+has to return a ExtDirectStoreResult instance.
 
     Ext.define('MyModel', {
       extend: 'Ext.data.Model',
@@ -243,11 +243,11 @@ has to return a ExtDirectStoreReadResult instance.
     });
 
 It's possibly to always specify `reader: { root: 'records'}` even when the server method returns
-a simple collection and not a ExtDirectStoreReadResult. Ext JS is able to handle both responses.
+a simple collection and not a ExtDirectStoreResult. Ext JS is able to handle both responses.
 This way the same model can be used in a paging and a non-paging grid.
 
 Infinite scrolling is a new feature in Ext JS 4.x and is also supported. It only needs an additional
-property ?buffered: true` in the store configuration.
+property `buffered: true` in the store configuration.
 
     var store = Ext.create('Ext.data.Store', {
       pageSize: 200,
@@ -257,7 +257,7 @@ property ?buffered: true` in the store configuration.
       buffered: true
 
 Because infinite scrolling loads the data in pages the server method needs to support paging and
-returns ExtDirectStoreReadResult. Also the root property of the proxy reader has to set to 'records'.
+returns ExtDirectStoreResult. Also the root property of the proxy reader has to be 'records'.
 
 ## Examples
 

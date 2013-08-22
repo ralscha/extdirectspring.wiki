@@ -3,14 +3,14 @@ it is possible to tweak different aspects of ExtDirectSpring.
 
 ## RemotingProvider Configuration
 
-The three properties **timeout**, **maxRetries** and **enableBuffer** configure a RemotingProvider.
-[Description about these properties](http://docs.sencha.com/ext-js/4-0/#!/api/Ext.direct.RemotingProvider).
+The three properties **timeout**, **maxRetries** and **enableBuffer** configure the RemotingProvider.
+[Description about these properties](http://docs.sencha.com/ext-js/4-2/#!/api/Ext.direct.RemotingProvider).
 
     <bean id="extDirectSpringConfiguration" 
           class="ch.ralscha.extdirectspring.controller.Configuration" 
           p:timeout="12000" p:maxRetries="10" p:enableBuffer="false"/>
 
-A call to api.js is sending these parameters, if specified, to the client as part of the remoting configuration. 
+If specified api.js sends these parameters to the client as part of the remoting configuration. 
 
 Example output of a call to api-debug.js with the above configuration present in the Spring context.
     
@@ -28,7 +28,7 @@ Example output of a call to api-debug.js with the above configuration present in
       "enableBuffer" : false
     };
 
-If not specified the server does not send these properties to the client. 
+If not specified api.js does not include these properties in the response. 
 RemotingProvider will then use these default values: timeout=30000, maxRetries=1 and enableBuffer=10   
 
 ## providerType (since 1.2.2)
@@ -37,7 +37,7 @@ The type can be globally set with the Configuration.providerType property.
 Ext JS will use this value to find the corresponding Provider "class" (capitalize first letter and append the word 'Provider')
 The default value is 'remoting' and creates a Ext.direct.RemotingProvider in Ext JS.
 
-Here an example if somebody created a hypothetical Ext.direct.SampleProvider and want to use that for Ext Direct calls.
+Here an example when somebody creates a hypothetical Ext.direct.SampleProvider and want to use that for Ext Direct calls.
 
 ```
 <bean id="extDirectSpringConfiguration" 
@@ -82,7 +82,7 @@ This property specifies that the Jackson ObjectMapper should work like in versio
 Instead of globally turn on this feature every method can individually configure the streamResponse property with the @ExtDirectMethod annotation.
 
 ## Content-Type for api.js (since 1.2.1)
-By default responses to **api.js** and **api-debug.js** requests are sent with Content-Type "application/javascript". This value can be changed with the config option _jsContentType_
+By default responses from **api.js** and **api-debug.js** requests are sent with the Content-Type "application/javascript". This value can be changed with the config option _jsContentType_
 
 ```
 <bean id="extDirectSpringConfiguration" 
@@ -195,7 +195,7 @@ Be aware that enabling this feature can decrease performance in certain cases be
 
 If this feature is enabled and the client sends only one method call the library executes this method on the request handling thread and not with the help of the thread pool. In this case there is no thread handling performance penalty. 
 
-**Remark**: Form posts can only execute one method at a time and do not support batching. 
+**Remark**: Ext JS does not batch calls to form post methods. So there is no batching support for this kind of method. 
 
 **Spring Security**:  
 If you work with Spring Security and CONCURRENT method execution you have to add this line of code somewhere so that it is executed during application startup. 

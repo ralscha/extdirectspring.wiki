@@ -29,7 +29,7 @@
 
 ## 1.0.14 - January 31, 2012
 
-- Added timeout, maxRetries and enableBuffer to the configuration object. [Description about these properties](http://docs.sencha.com/ext-js/4-0/#!/api/Ext.direct.RemotingProvider)
+- Added timeout, maxRetries and enableBuffer to the configuration object. [Description about these properties](http://docs.sencha.com/ext-js/4-2/#!/api/Ext.direct.RemotingProvider)
 ```
          <bean id="extDirectSpringConfiguration" 
           class="ch.ralscha.extdirectspring.controller.Configuration" 
