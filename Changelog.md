@@ -1,8 +1,8 @@
 ## 1.3.6-SNAPSHOT (Scheduled: August 31, 2013)
-- [Issue #95](https://github.com/ralscha/extdirectspring/issues/95)
+- [Issue #95](https://github.com/ralscha/extdirectspring/issues/95)  
 Fix for a problem with generics. See a detailed description in the issue.
 
-- [Issue #97](https://github.com/ralscha/extdirectspring/issues/97)
+- [Issue #97](https://github.com/ralscha/extdirectspring/issues/97)  
 In version 1.2.1 we renamed the class ExtDirectStoreResponse to ExtDirectStoreReadResult. But that was wrong because this class can also be a return type for 
 a STORE_MODIFY method. We therefore changed the name to ExtDirectStoreResult and made it more subclass friendly by allowing access to the success property.
 Additionally the setter methods are now chainable.
@@ -10,14 +10,14 @@ Additionally the setter methods are now chainable.
 return new ExtDirectStoreResult<Row>().setTotal(totalSize).setRecords(rows);
 ```
 
-- [Issue #98](https://github.com/ralscha/extdirectspring/issues/98)
+- [Issue #98](https://github.com/ralscha/extdirectspring/issues/98)  
 Support for @JsonView. See the [wiki](https://github.com/ralscha/extdirectspring/wiki/JsonView) for more information.
 
-- [Issue #99](https://github.com/ralscha/extdirectspring/issues/99)
+- [Issue #99](https://github.com/ralscha/extdirectspring/issues/99)  
 As a last resort the [ParametersResolver](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/util/ParametersResolver.html) now tries to
 resolve parameters with the help of WebArgumentResolver. 
 
-- [Issue #101](https://github.com/ralscha/extdirectspring/issues/101)
+- [Issue #101](https://github.com/ralscha/extdirectspring/issues/101)  
 Change to make the exception handling customizable. Introduced a new interface 
 [RouterExceptionHandler](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/RouterExceptionHandler.html)
 If a program needs to handle exceptions in a special way it can implement this interface and configure the class as a spring bean.
@@ -35,7 +35,7 @@ public class AppExceptionHandler implements RouterExceptionHandler {
 ```
 If the application does not implement their own RouterExceptionHandler the library uses a default exception handler ([DefaultRouterExceptionHandler](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/DefaultRouterExceptionHandler.html)).  
 
-- [Issue #102](https://github.com/ralscha/extdirectspring/issues/102)
+- [Issue #102](https://github.com/ralscha/extdirectspring/issues/102)  
 Added a new attribute `messageProperty` to the annotation @Model. If this attribute is set the model generator creates a reader config with the messageProperty property set.
 ```
 proxy : {
@@ -49,7 +49,7 @@ proxy : {
 See also the description about the the messageProperty config option on the Ext JS documentation page:
 http://docs.sencha.com/extjs/4.2.1/#!/api/Ext.data.reader.Reader-cfg-messageProperty
 
-- [Issue #103](https://github.com/ralscha/extdirectspring/issues/103)
+- [Issue #103](https://github.com/ralscha/extdirectspring/issues/103)  
 Added new field `message` to the class ExtDirectStoreResult.
 
 
