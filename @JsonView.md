@@ -1,3 +1,7 @@
+(since 1.3.6)
+
+Support for Jackson's [@JsonView](http://wiki.fasterxml.com/JacksonJsonViews) feature.
+
 The ExtDirectMethod annotation contains an attribute jsonView to specify the json view class in a static way.
 
 To specify the view in a dynamic way a extdirect method may return an instance of the new class ModelAndJsonView or set the new jsonView property in one of the result classes (ExtDirectFormLoadResult and ExtDirectStoreResult)

@@ -10,7 +10,7 @@ return new ExtDirectStoreResult<Row>().setTotal(totalSize).setRecords(rows).setS
 ```
 
 - [Issue #98](https://github.com/ralscha/extdirectspring/issues/98)  
-Support for Jackson's [@JsonView](http://wiki.fasterxml.com/JacksonJsonViews) feature. See the [wiki page](https://github.com/ralscha/extdirectspring/wiki/JsonView) for more information.
+Support for Jackson's [@JsonView](http://wiki.fasterxml.com/JacksonJsonViews) feature. See the [wiki page](https://github.com/ralscha/extdirectspring/wiki/@JsonView) for more information.
 
 - [Issue #99](https://github.com/ralscha/extdirectspring/issues/99)  
 As a last resort the [ParametersResolver](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/util/ParametersResolver.html) now tries to resolve parameters with the help of WebArgumentResolver. 
