@@ -1,4 +1,6 @@
-## 1.3.6-SNAPSHOT (Scheduled: August 31, 2013)
+## 1.3.7-SNAPSHOT (Scheduled: tbd)
+
+## 1.3.6 - August 31, 2013
 - [Issue #95](https://github.com/ralscha/extdirectspring/issues/95)  
 Fix for a problem with generics. See a detailed description in the issue.
 
