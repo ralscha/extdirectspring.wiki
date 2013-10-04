@@ -4,9 +4,11 @@
 
 A method that handles create, update and destroy requests from a DirectStore is annotated 
 with **@ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)**. 
-The method has either a parameter of type Collection or a single object. The return type is the same 
-as the parameter or it has to be an instance of ExtDirectStoreResult when the reader is configured with a root property and the method returns only one instance of an object. 
+The method has either a parameter of type Collection OR a single object. Do not add two @ExtDirectMethod methods with the same name. 
+
+The return type is the same as the parameter or it has to be an instance of ExtDirectStoreResult when the reader is configured with a root property and the method returns only one instance of an object. 
  
+Example of a method with a collection as a parameter
 
       @ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)
       public List<Person> createOrUpdate(List<Person> newOrUpdatedPersons) {
@@ -21,6 +23,9 @@ as the parameter or it has to be an instance of ExtDirectStoreResult when the re
         return result;
       }
       
+
+Example of a method with one object as a parameter 
+
       @ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)
       public Person createOrUpdate(Person person) {
         //insert or update person
