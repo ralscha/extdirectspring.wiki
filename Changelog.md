@@ -25,10 +25,11 @@ Introduced a new ExtDirectMethodType FORM_POST_JSON. This method supports form p
 
 
 ## 1.3.7 - September 30, 2013
-- [Issue #108](https://github.com/ralscha/extdirectspring/issues/108)
+- [Issue #108](https://github.com/ralscha/extdirectspring/issues/108)  
+Added fullRouterUrl query parameter to the cache key for api.js. 
 
-- [Issue #109](https://github.com/ralscha/extdirectspring/issues/109)
-
+- [Issue #109](https://github.com/ralscha/extdirectspring/issues/109)  
+Support Frame Access for Cross-Domain File Uploads
 
 ## 1.3.6 - August 31, 2013
 - [Issue #95](https://github.com/ralscha/extdirectspring/issues/95)  
