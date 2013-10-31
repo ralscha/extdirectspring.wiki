@@ -2,7 +2,24 @@
 _no changes yet_
 
 ## 1.3.8 - October 31, 2013
-- [Issue #113](https://github.com/ralscha/extdirectspring/issues/113)
+- [Issue #113](https://github.com/ralscha/extdirectspring/issues/113)  
+Add a new attribute `disablePagingParameters` to the @Model annotation. When set to true the generator adds code to the proxy config that disables all the paging parameters.
+```
+Ext.define("ExampleModel",
+{
+  extend : "Ext.data.Model",
+  fields : [ { ... } ],
+  proxy : {
+    type : "direct",
+    pageParam : undefined,
+    startParam : undefined,
+    limitParam : undefined
+  }
+});
+```
+By default this attribute is set to false.
+
+
 
 - [Issue #96](https://github.com/ralscha/extdirectspring/issues/96)
 
