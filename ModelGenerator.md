@@ -204,6 +204,12 @@ be overwritten and additional informations can be specified that are written to 
 <tr><td>createMethod</td><td>Specifies the create method. This is a ExtDirect reference in the form action.methodName. See <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Direct-cfg-api">Ext.data.proxy.Direct#api</a>.</td></tr>
 <tr><td>updateMethod</td><td>Specifies the update method. This is a ExtDirect reference in the form action.methodName. See <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Direct-cfg-api">Ext.data.proxy.Direct#api</a>.</td></tr>
 <tr><td>destroyMethod</td><td>Specifies the destroy method. This is a ExtDirect reference in the form action.methodName. See <a href="http://docs.sencha.com/ext-js/4-1/#!/api/Ext.data.proxy.Direct-cfg-api">Ext.data.proxy.Direct#api</a>.</td></tr>
+
+<tr><td>messageProperty</td><td>(since 1.3.6) Specifies the messageProperty property in the reader config. See <a href="http://docs.sencha.com/extjs/4.2.2/#!/api/Ext.data.reader.Reader-cfg-messageProperty">Ext.data.reader.Reader#messageProperty</a>.</td></tr>
+
+<tr><td>disablePagingParameters</td><td>(since 1.3.8) When set to true the generator sets the paging parameters (pageParam, startParam, limitParam) in the proxy config to undefinded (Ext JS) or false (Touch). Defaults to false</td></tr>
+
+
 </table>
 
 
@@ -478,4 +484,3 @@ Sencha Touch 2.x model objects
         } ]
       }
     });
-
