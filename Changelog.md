@@ -1,4 +1,4 @@
-## 1.3.9-SNAPSHOT (Scheduled: October 31, 2013)
+## 1.3.9-SNAPSHOT (Scheduled: tbd)
 _no changes yet_
 
 ## 1.3.8 - October 31, 2013
