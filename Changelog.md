@@ -1,5 +1,6 @@
-## 1.3.9-SNAPSHOT (Scheduled: tbd)
-_no changes yet_
+## 1.3.9-SNAPSHOT (Scheduled: November 30, 2013)
+- [Issue #116](https://github.com/ralscha/extdirectspring/issues/116)  
+
 
 ## 1.3.8 - October 31, 2013
 - [Issue #113](https://github.com/ralscha/extdirectspring/issues/113)  
