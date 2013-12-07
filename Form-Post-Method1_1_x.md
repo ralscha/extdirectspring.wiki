@@ -9,7 +9,7 @@ Form post methods need to fulfill some requirements:
     - `@RequestMapping`
 - The value of the @RequestMapping *method* attribute is RequestMethod.POST
 - The method is a member of a Spring MVC @Controller bean
-- The method returns nothing (void) and has to write the response with the help of [ExtDirectResponseBuilder](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
+- The method returns nothing (void) and has to write the response with the help of [ExtDirectResponseBuilder](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
 
 
 ```
@@ -37,7 +37,7 @@ http://static.springsource.org/spring/docs/3.2.x/spring-framework-reference/html
 Validation is also working the same way:<br/>
 http://static.springsource.org/spring/docs/3.2.x/spring-framework-reference/html/validation.html#validation-mvc
 
-The class [ExtDirectResponseBuilder](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) helps building the response and writes it into the http servlet response. 
+The class [ExtDirectResponseBuilder](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) helps building the response and writes it into the http servlet response. 
 
 See also [[Form Post Exception Handling]]
 

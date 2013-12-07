@@ -40,7 +40,7 @@ Support Frame Access for Cross-Domain File Uploads
 Fix for a problem with generics. See a detailed description in the issue.
 
 - [Issue #97](https://github.com/ralscha/extdirectspring/issues/97)  
-In version 1.2.1 we renamed the class ExtDirectStoreResponse to ExtDirectStoreReadResult. But that was wrong because this class can also be a return type for a STORE_MODIFY method. We therefore changed the name to [ExtDirectStoreResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResult.html) and made it more subclass friendly by allowing access to the success property.
+In version 1.2.1 we renamed the class ExtDirectStoreResponse to ExtDirectStoreReadResult. But that was wrong because this class can also be a return type for a STORE_MODIFY method. We therefore changed the name to [ExtDirectStoreResult](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResult.html) and made it more subclass friendly by allowing access to the success property.
 Additionally the setter methods are now chainable.
 ```
 return new ExtDirectStoreResult<Row>().setTotal(totalSize).setRecords(rows).setSuccess(true);
@@ -50,11 +50,11 @@ return new ExtDirectStoreResult<Row>().setTotal(totalSize).setRecords(rows).setS
 Support for Jackson's [@JsonView](http://wiki.fasterxml.com/JacksonJsonViews) feature. See the [wiki page](https://github.com/ralscha/extdirectspring/wiki/@JsonView) for more information.
 
 - [Issue #99](https://github.com/ralscha/extdirectspring/issues/99)  
-As a last resort the [ParametersResolver](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/util/ParametersResolver.html) now tries to resolve parameters with the help of WebArgumentResolver. 
+As a last resort the [ParametersResolver](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/util/ParametersResolver.html) now tries to resolve parameters with the help of WebArgumentResolver. 
 
 - [Issue #101](https://github.com/ralscha/extdirectspring/issues/101)  
 Change to make the exception handling customizable. Introduced a new interface 
-[RouterExceptionHandler](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/RouterExceptionHandler.html)
+[RouterExceptionHandler](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/RouterExceptionHandler.html)
 If a program needs to handle exceptions in a special way it can implement this interface and configure the class as a spring bean.
 ```
 @Component
@@ -68,10 +68,10 @@ public class AppExceptionHandler implements RouterExceptionHandler {
 	}
 }
 ```
-If the application does not implement their own RouterExceptionHandler the library uses a default exception handler ([DefaultRouterExceptionHandler](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/DefaultRouterExceptionHandler.html)).  
+If the application does not implement their own RouterExceptionHandler the library uses a default exception handler ([DefaultRouterExceptionHandler](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/DefaultRouterExceptionHandler.html)).  
 
 - [Issue #102](https://github.com/ralscha/extdirectspring/issues/102)  
-Added a new attribute `messageProperty` to the annotation [@Model](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html). If this attribute is set the model generator creates a reader config with the messageProperty property set.
+Added a new attribute `messageProperty` to the annotation [@Model](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/generator/Model.html). If this attribute is set the model generator creates a reader config with the messageProperty property set.
 ```
 proxy : {
     type : "direct",
@@ -85,7 +85,7 @@ See also the description about the the messageProperty config option on the [Ext
 
 
 - [Issue #103](https://github.com/ralscha/extdirectspring/issues/103)  
-Added new field `message` to the class [ExtDirectStoreResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResult.html).
+Added new field `message` to the class [ExtDirectStoreResult](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResult.html).
 
 
 ## 1.3.5 - July 31, 2013
@@ -260,10 +260,10 @@ This prevents throwing a NullPointerException when calling the corresponding get
 ## 1.3.0 - January 31, 2013
 - New minimal requirements for this release are: Java 1.6, Spring 3.2.0 (from 3.1.x), Jackson 2.1.2 (from 2.0.x) and Servlet 2.4
 
-- [MethodRegistrar](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/MethodRegistrar.html) now implements the 
+- [MethodRegistrar](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/MethodRegistrar.html) now implements the 
 [Ordered](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/core/Ordered.html) interface and returns Ordered.LOWEST_PRECEDENCE-1000. 
 
-- Support for writing server sent events in a streaming fashion. Add [SSEWriter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html) as a parameter to the SSE method and write events
+- Support for writing server sent events in a streaming fashion. Add [SSEWriter](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html) as a parameter to the SSE method and write events
 with the write method.
 ```
  @ExtDirectMethod(ExtDirectMethodType.SSE)
@@ -276,7 +276,7 @@ with the write method.
    //...
  }
 ```
-- Add additional [setData](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/SSEvent.html) method to the class SSEvent that takes an Object as a parameter. The value will be converted to a String by calling the object's toString method.  
+- Add additional [setData](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/SSEvent.html) method to the class SSEvent that takes an Object as a parameter. The value will be converted to a String by calling the object's toString method.  
 
 - Allowing for @ExtDirectMethod to be part of a meta-annotation. For example:
 ```

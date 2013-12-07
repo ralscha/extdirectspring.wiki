@@ -1,4 +1,4 @@
-With the class [ch.ralscha.extdirectspring.controller.Configuration](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/Configuration.html) 
+With the class [ch.ralscha.extdirectspring.controller.Configuration](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/Configuration.html) 
 it is possible to tweak different aspects of ExtDirectSpring.
 
 ## RemotingProvider Configuration
@@ -116,7 +116,7 @@ back to the client. *message* contains the text "Server Error" and *type* the te
     ]
 
 To tweak this behavior add a bean with id **extDirectSpringConfiguration** and type 
-[ch.ralscha.extdirectspring.controller.Configuration](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/Configuration.html) to the Spring context.
+[ch.ralscha.extdirectspring.controller.Configuration](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/Configuration.html) to the Spring context.
 
     <context:component-scan base-package="ch.ralscha.extdirectspring" />
     <mvc:annotation-driven />

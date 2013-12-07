@@ -4,9 +4,9 @@
 
 ## 1.1.2 - June 30, 2012
 
-- Fix for writing output in the classes [ExtDirectResponseBuilder](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) and [ApiController](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/controller/ApiController.html). The library used getBytes() but that does not work if the application is running on a platform where the default character set is not UTF-8. Now both classes use getBytes("UTF-8").
+- Fix for writing output in the classes [ExtDirectResponseBuilder](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html) and [ApiController](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/ApiController.html). The library used getBytes() but that does not work if the application is running on a platform where the default character set is not UTF-8. Now both classes use getBytes("UTF-8").
 
-- Fix for [Issue 33](../issues/33). Added method **setSuccess(boolean flag)** to the class [ExtDirectResponseBuilder](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
+- Fix for [Issue 33](../issues/33). Added method **setSuccess(boolean flag)** to the class [ExtDirectResponseBuilder](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectResponseBuilder.html).
 
 - Added code that wraps the result of a **TREE_LOAD** method in a collection if it's not already a collection or an array.
 

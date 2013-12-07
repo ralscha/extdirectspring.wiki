@@ -70,13 +70,13 @@
 
 - Fix: Changed scope in pom.xml of org.easytesting.fest-assert library to test. Was runtime in release 1.0.11
 - Fix [Issue 17](../issues/17) : Overriding a generic method generates a overloaded method. The library now handles this case instead of throwing an exception.
-- Fix [Issue 18](../issues/18) : Added a params property in the class [ExtDirectStoreReadRequest](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest). This property contains the parameters of extraParams.
+- Fix [Issue 18](../issues/18) : Added a params property in the class [ExtDirectStoreReadRequest](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest). This property contains the parameters of extraParams.
 
 ## 1.0.11 - July 30, 2011
 
 - Fix [Issue 13](../issues/13) : Allow @ExtDirectMethod to be on a interface method. In previous versions the library couldn't find the names of the parameters. @RequestParam on the other hand has to be on the implementing method. Same behaviour as Spring MVC.
 
-- Fix: When calling store.filter('property', value) (with remoteFilter: true) the library threw an exception. Now it creates a [NumericFilter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/NumericFilter.html), [BooleanFilter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/BooleanFilter.html) or a [StringFilter](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/filter/StringFilter.html) depending on the type of the value. [ExtDirectStoreReadRequest](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) contains the list of all the filters.
+- Fix: When calling store.filter('property', value) (with remoteFilter: true) the library threw an exception. Now it creates a [NumericFilter](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/filter/NumericFilter.html), [BooleanFilter](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/filter/BooleanFilter.html) or a [StringFilter](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/filter/StringFilter.html) depending on the type of the value. [ExtDirectStoreReadRequest](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) contains the list of all the filters.
 
 - New archetype with Ext JS 4, Spring 3.1, Jpa, Hibernate and Spring Security.
 ```
@@ -144,13 +144,13 @@
     ...
     }
 ```
-- Added *groups* collections to the [ExtDirectStoreReadRequest](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) class. Ext JS 4 is able to send multiple group informations in a direct request. The groups collections contains an instance of [GroupInfo](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/GroupInfo.html) for every sent group data. A Ext JS 3.x client only sends one group column and information is stored in the *groupBy* and *groupDir* fields. The library adds a GroupInfo instance to the groups collection in this case. It's recommended to use the groups collection, this way the Spring service works with both versions.
+- Added *groups* collections to the [ExtDirectStoreReadRequest](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) class. Ext JS 4 is able to send multiple group informations in a direct request. The groups collections contains an instance of [GroupInfo](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/GroupInfo.html) for every sent group data. A Ext JS 3.x client only sends one group column and information is stored in the *groupBy* and *groupDir* fields. The library adds a GroupInfo instance to the groups collection in this case. It's recommended to use the groups collection, this way the Spring service works with both versions.
 
 ## 1.0.8 - April  30, 2011
 
-- Added page field to the [ExtDirectStoreReadRequest](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) class. In paging requests Ext JS 4 sends *page* and *limit*, Ext JS 3.x sends *start* and *limit*. The library sets the *start* property when the client is Ext JS 4 and sets the *page* property when requests comes from Ext JS 3.
+- Added page field to the [ExtDirectStoreReadRequest](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) class. In paging requests Ext JS 4 sends *page* and *limit*, Ext JS 3.x sends *start* and *limit*. The library sets the *start* property when the client is Ext JS 4 and sets the *page* property when requests comes from Ext JS 3.
 
-- Added sorters collections to the [ExtDirectStoreReadRequest](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) class. Ext JS 4 is able to send multiple sort informations in a direct request. The sorters collections contains an instance of [SortInfo](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/SortInfo.html) for every sent sort data. A Ext JS 3.x client only sends one sort column and information is stored in the *sort* and *dir* fields. The library adds a SortInfo instance to the sorters collection in this case. It's recommended to use the sorters collection, this way the Spring service works with both versions.
+- Added sorters collections to the [ExtDirectStoreReadRequest](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) class. Ext JS 4 is able to send multiple sort informations in a direct request. The sorters collections contains an instance of [SortInfo](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/SortInfo.html) for every sent sort data. A Ext JS 3.x client only sends one sort column and information is stored in the *sort* and *dir* fields. The library adds a SortInfo instance to the sorters collection in this case. It's recommended to use the sorters collection, this way the Spring service works with both versions.
 
 - Fix [Issue 10](../issues/10): Changed the signature of the RouterController.router method. This way StringHttpMessageConverter is no longer processing the request. Requests and (as before) responses go through MappingJacksonHttpMessageConverter. StringHttpMessageConverter has problems with character encoding because he defaults to ISO-8859-1 if the http request header does not contain a charset parameter, but the request data is encoded with UTF-8.
 
@@ -210,7 +210,7 @@
 - Jackson 1.6.2
 - Backward incompatible change: Response of a STORE_READ method is now always wrapped in an ExtDirectStoreResponse object. Change root: '' in DirectStore config to root: 'records'
 - Fix [Issue 6](../issues/6): ApiController does support abstract beans in the ApplicationContext
-- Add new [ExtDirectRawJsonStoreResponse](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectRawJsonStoreResponse.html) class. You can use this class as a reponse to a DirectStore request if the data is already in json format (e.g. result of a MongoDB query).
+- Add new [ExtDirectRawJsonStoreResponse](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectRawJsonStoreResponse.html) class. You can use this class as a reponse to a DirectStore request if the data is already in json format (e.g. result of a MongoDB query).
 
 ## 1.0.3 - October 17, 2010
 

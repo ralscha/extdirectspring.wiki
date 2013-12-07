@@ -1,6 +1,6 @@
 **Since 1.3.1**
 
-ExtDirectSpring contains an [APT Processor](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/ModelAnnotationProcessor.html) 
+ExtDirectSpring contains an [APT Processor](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/generator/ModelAnnotationProcessor.html) 
 that is build upon the [ModelGenerator](ModelGenerator). This processor creates Javascript model files during compile time.
 
 In a Maven project add the following configuration into the pom.xml. The [apt-maven-plugin](https://github.com/mysema/maven-apt-plugin) runs by default during the generate-resources phase. 
@@ -29,7 +29,7 @@ Calling maven with `mvn generate-resources` on the command line will trigger thi
 </plugin>
 ```
 
-The ModelAnnotationProcessor creates one Javascript file for every Java class that is annotated with [@Model](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/generator/Model.html) 
+The ModelAnnotationProcessor creates one Javascript file for every Java class that is annotated with [@Model](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/generator/Model.html) 
 in the *outputDirectory*. 
 
 **Example**

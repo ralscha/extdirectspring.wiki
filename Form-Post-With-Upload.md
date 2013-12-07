@@ -8,7 +8,7 @@ If you write 1.2.1 style FORM_POST methods exception handling described here [[F
 ## Server
 
 A FORM_POST method handles submits of a Ext.form.Panel. The method has to be annotated with `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)` and it has to
-return an instance of [ExtDirectFormPostResult](http://app.rasc.ch/jenkins/job/ExtDirectSpring/site/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectFormPostResult.html).
+return an instance of [ExtDirectFormPostResult](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectFormPostResult.html).
 If such a method should handle file uploads make sure there is a multipartResolver configured in the Spring context and the libraries commons-fileupload and commons-io are in the classpath if necessary ([[Setup Maven]]). 
  
 A FORM_POST method that handles file uploads normally has one or more parameters of type type [MultipartFile](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html)
