@@ -14,8 +14,8 @@ Minimum requirement for version 1.4.x are Spring 4, Servlet 3 (JEE 6) and Java 6
 When the client sends a filter request that only contains a property but no value (`{filter:[{property:"name"}]}`) the library now creates 
 a StringFilter instance with a null value. In older versions a null element was added to the filters collection.  
 
-- [Issue #121](https://github.com/ralscha/extdirectspring/issues/121)
+- [Issue #121](https://github.com/ralscha/extdirectspring/issues/121)  
 Removed Vary header in the ExtDirectSpringUtils.addCacheHeaders method
 
-- [Issue #122](https://github.com/ralscha/extdirectspring/issues/122)
+- [Issue #122](https://github.com/ralscha/extdirectspring/issues/122)  
 Added apiNS, actionNs, remotingApiVar, pollingUrlsVar, sseVar, fullRouterUrl and baseRouterUrl to the [Configuration](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/Configuration.html) class.
