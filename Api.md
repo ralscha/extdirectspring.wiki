@@ -49,8 +49,8 @@ api.js supports these query parameters:
   <tr><td>remotingApiVar</td><td>Name of the remoting api variable</td><td>REMOTING_API</td></tr>
   <tr><td>pollingUrlsVar</td><td>Name of the variable which contains the polling URLs</td><td>POLLING_URLS</td></tr>
   <tr><td>group</td><td>Name of one or more api groups. Multiple groups separated with comma. <br><i>Since 1.3.1:</i> When group is an empty string api.js returns all methods that do not have a group attribute or do have a group attribute with an empty value</td><td></td></tr>
-  <tr><td>fullRouterUrl</td><td>true or false. If true the URL property contains the full router URL</td><td>false</td></tr>
-  <tr><td>baseRouterUrl <i>(since 1.3.2)</i></td><td>Overrides the default behavior and sets the value of the url field in the REMOTING_API object.
+  <tr><td>fullRouterUrl</td><td>true or false. If true the URL property contains the full router URL including protocol, server name, port number, and server path</td><td>false</td></tr>
+  <tr><td>baseRouterUrl <i>(since 1.3.2)</i></td><td>If not null the ApiController does not use the url of the request to determine the router url instead he uses the value of this parameter and adds /router, /poll and /sse
 <pre>
 /controller/api.js?baseRouterUrl=myrouterurl
 
