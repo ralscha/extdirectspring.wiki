@@ -7,6 +7,7 @@ _no changes_
 - [Issue #119](https://github.com/ralscha/extdirectspring/issues/119)   
 Extracted the Ext Model Generator and moved the code into it's own project https://github.com/ralscha/extclassgenerator.    
   See also the corresponding issue [Issue #65](https://github.com/ralscha/extdirectspring/issues/65)
+  and the [migration guide](https://github.com/ralscha/extclassgenerator/wiki/Migration)
 
 - [Issue #117](https://github.com/ralscha/extdirectspring/issues/117)   
 Removed deprecated classes
