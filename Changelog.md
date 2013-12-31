@@ -1,4 +1,8 @@
-## 1.4.0-SNAPSHOT (Scheduled: December 31, 2013)
+## 1.4.1-SNAPSHOT (Scheduled: tbd)
+_no changes_
+
+
+## 1.4.0 - December 31, 2013
 
 - [Issue #119](https://github.com/ralscha/extdirectspring/issues/119)   
 Extracted the Ext Model Generator and moved the code into it's own project https://github.com/ralscha/extclassgenerator.    
