@@ -1,5 +1,5 @@
 ## 1.4.1-SNAPSHOT (Scheduled: tbd)
-_no changes_
+- [Issue #123](https://github.com/ralscha/extdirectspring/issues/123)
 
 
 ## 1.4.0 - December 31, 2013
