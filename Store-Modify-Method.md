@@ -71,6 +71,36 @@ If the client specifies a root on the reader, and the method returns one instanc
 
 The wrapping is not necessary when the method returns a collection. Ext JS handles this case correctly with or without the root property in the reader.
 
+If a STORE_MODIFY method returns a wrapper object (like ExtDirectStoreResult or a [custom object](https://groups.google.com/forum/#!searchin/extdirectspring/ExtDirectStoreResult/extdirectspring/EzTJi-uag0U/KP4ps3hf7l0J)) the root property in the reader configuration must be specified and must match the name of the property in the wrapper class that holds the model object.
+
+    public class MyResponse {
+       private List<User> rows;
+       public MyResponse(User user) {
+          rows = new ArrayList<User>();
+          rows.add(user);
+       }
+    }
+
+    @ExtDirectMethod(ExtDirectMethodType.STORE_MODIFY)
+    public MyResponse getUser() {
+       User u = new User;		
+       return new MyResponse(u);
+    }
+
+    Ext.define('User', {
+      extend : 'Ext.data.Model',
+      ....
+      proxy : {
+       type: 'direct',
+        api: {
+          ....
+        },
+        reader : {
+         root : 'rows'
+        }
+      }
+    });
+
 
 ####Destroy Ext JS 3.x
 
