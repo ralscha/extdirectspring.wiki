@@ -46,7 +46,7 @@ On the other hand if autoSync is set to true the Store sends a request to the se
 In this case the server only get's one record at a time.
 The single object method is also appropriate if there is no store involved and the methods save() and destroy() from the Model class are used.
 
-If the client specifies a root on the reader, and the method returns one instance of an object, this object has to be wrapped in an instance of ExtDirectStoreResult. 
+If the client specifies a root on the reader, and the method returns one instance of an object, this object has to be wrapped in an instance of ExtDirectStoreResult, and also the reciprocal is valid
  
     Ext.define('Person', {
       extend : 'Ext.data.Model',
