@@ -69,7 +69,7 @@ If the client specifies a root on the reader, and the method returns one instanc
 		return new ExtDirectStoreResult<>(newUser);
 	}
 
-The wrapping is not necessary when the method returns a collection. Ext JS handles this correctly with or without the root property in the reader.
+The wrapping is not necessary when the method returns a collection. Ext JS handles this case correctly with or without the root property in the reader.
 
 
 ####Destroy Ext JS 3.x
