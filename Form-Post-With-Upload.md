@@ -29,6 +29,20 @@ to access the uploaded file(s).
     }
 
 
+As mentioned above the upload functionality needs a MultipartResolver bean present in the Spring context. The following example shows a MultipartResolver definition for an application that uses commons-fileupload and Spring Java config.
+
+	@Bean
+	public MultipartResolver multipartResolver() {
+		CommonsMultipartResolver commonsMultipartResolver = new CommonsMultipartResolver();
+		commonsMultipartResolver.setMaxUploadSize(52428800);
+		commonsMultipartResolver.setMaxInMemorySize(20480);
+		return commonsMultipartResolver;
+	}
+
+See the official Spring reference documentation for more information:
+http://docs.spring.io/spring/docs/4.0.0.RELEASE/spring-framework-reference/htmlsingle/#mvc-multipart
+
+
 ## Client Ext JS 3.x
 
 It's important that the property *fileUpload* of the class BasicInfo is set to true so that uploads are working. 
