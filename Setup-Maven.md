@@ -14,12 +14,12 @@ The artifact is available from the Central Maven Repository.
 
 Simple project with Spring and ExtDirectSpring: [Online](http://demo.rasc.ch/eds-starter-simple-app/) / [Sourcecode](https://github.com/ralscha/archetypes/tree/master/eds-starter-simple-app):
 ```
-mvn archetype:generate -DarchetypeArtifactId=eds-starter-simple-archetype -DarchetypeGroupId=ch.rasc -DarchetypeVersion=1.1.4 -DarchetypeRepository=http://repository.rasc.ch  -DgroupId=com.mycompany -DartifactId=mynewapp -Dversion=0.0.1
+mvn archetype:generate -DarchetypeArtifactId=eds-starter-simple-archetype -DarchetypeGroupId=ch.rasc -DarchetypeVersion=1.1.5 -DarchetypeRepository=http://repository.rasc.ch  -DgroupId=com.mycompany -DartifactId=mynewapp -Dversion=0.0.1
 ```
 
 A more complex project with Spring, ExtDirectSpring, Spring Security, JPA (Hibernate), Spring Data JPA and I18n: [Online](http://demo.rasc.ch/e4ds/) / [Sourcecode](https://github.com/ralscha/e4ds-template): 
 ```
-mvn archetype:generate -DarchetypeArtifactId=eds-starter-archetype -DarchetypeGroupId=ch.rasc -DarchetypeVersion=1.1.4 -DarchetypeRepository=http://repository.rasc.ch  -DgroupId=com.mycompany -DartifactId=mynewapp -Dversion=0.0.1 -DjsAppNamespace=App
+mvn archetype:generate -DarchetypeArtifactId=eds-starter-archetype -DarchetypeGroupId=ch.rasc -DarchetypeVersion=1.1.5 -DarchetypeRepository=http://repository.rasc.ch  -DgroupId=com.mycompany -DartifactId=mynewapp -Dversion=0.0.1 -DjsAppNamespace=App
 ```
 
 After the generate command is finished, change into the project directory, type `mvn tomcat7:run`, open a browser and enter the URL: `http://localhost:8080`
