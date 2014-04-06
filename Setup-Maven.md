@@ -6,7 +6,7 @@ The artifact is available from the Central Maven Repository.
       <dependency>
         <groupId>ch.ralscha</groupId>
         <artifactId>extdirectspring</artifactId>
-        <version>1.4.0</version>
+        <version>1.4.1</version>
       </dependency>
  
  
