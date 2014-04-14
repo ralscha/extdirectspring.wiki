@@ -5,6 +5,15 @@ Every donation is **very much appreciated**.
 
 <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=ralphschaer%40gmail%2ecom&lc=CH&item_name=ExtDirectSpring&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted"><img src="http://www.paypal.com/en_US/i/btn/x-click-but04.gif" /></a>
 
+
+# Donate with Bitcoin
+
+<a href="bitcoin:1CftDK9X6iyAqkKycicufkKPiLriskfLMZ">Donate with Bitcoin</a>
+
+If clicking on the line above does not work, use this payment info:
+Donate to:  1CftDK9X6iyAqkKycicufkKPiLriskfLMZ
+
+
 ## Other ways
 
 If you have some spare time then there is no better way to help an open source project than to get involved at one level or another. Contributions are very much appreciated and needed in any of the following ways:
