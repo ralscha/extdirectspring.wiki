@@ -11,7 +11,8 @@ Every donation is **very much appreciated**.
 <a href="bitcoin:1CftDK9X6iyAqkKycicufkKPiLriskfLMZ">Donate with Bitcoin</a>
 
 If clicking on the line above does not work, use this payment info:
-1CftDK9X6iyAqkKycicufkKPiLriskfLMZ
+    
+      1CftDK9X6iyAqkKycicufkKPiLriskfLMZ
 
 
 ## Other ways
