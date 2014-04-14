@@ -8,11 +8,11 @@ Every donation is **very much appreciated**.
 
 # Donate with Bitcoin
 
-<a href="bitcoin:1CftDK9X6iyAqkKycicufkKPiLriskfLMZ">Donate with Bitcoin</a>
+<a href="bitcoin:1BH84ti97Wm35FKNXyUGhSX5y4WN9NJUjj">Donate with Bitcoin</a>
 
 If clicking on the line above does not work, use this payment info:
     
-      1CftDK9X6iyAqkKycicufkKPiLriskfLMZ
+      1BH84ti97Wm35FKNXyUGhSX5y4WN9NJUjj
 
 
 ## Other ways
