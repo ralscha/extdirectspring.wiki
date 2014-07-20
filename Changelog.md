@@ -1,5 +1,20 @@
-## 1.4.2-SNAPSHOT (Scheduled: tbd)
+## 1.4.3-SNAPSHOT (Scheduled: tbd)
 _no changes yet_
+
+
+## 1.4.2 - July 20, 2014
+- [Issue #128](https://github.com/ralscha/extdirectspring/issues/128)
+Convert MethodInfoCache and ApiCache singleton classes to Spring beans.
+ 
+- [Issue #129](https://github.com/ralscha/extdirectspring/issues/129)
+Add support for 'number' in Filter.createFilter
+
+- [Issue #130](https://github.com/ralscha/extdirectspring/issues/130)
+Move getComparison() method to the base Filter class
+
+- [Issue #131](https://github.com/ralscha/extdirectspring/issues/131)
+Support null values in BooleanFilter
+
 
 ## 1.4.1 - March 31, 2014
 - [Issue #123](https://github.com/ralscha/extdirectspring/issues/123)
