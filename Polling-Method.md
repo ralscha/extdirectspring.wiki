@@ -155,9 +155,9 @@ The event e contains these properties
 
 ## Examples
 
-- http://demo.rasc.ch/eds/extjs3/direct.html
-- http://demo.rasc.ch/eds/extjs3/dynamic.html
-- http://demo.rasc.ch/eds/extjs42/direct.html
-- http://demo.rasc.ch/eds/extjs42/live.html
-- http://demo.rasc.ch/eds/extjs41/direct.html
-- http://demo.rasc.ch/eds/extjs41/live.html
+- https://demo.rasc.ch/eds/extjs3/direct.html
+- https://demo.rasc.ch/eds/extjs3/dynamic.html
+- https://demo.rasc.ch/eds/extjs42/direct.html
+- https://demo.rasc.ch/eds/extjs42/live.html
+- https://demo.rasc.ch/eds/extjs5/direct.html
+- https://demo.rasc.ch/eds/extjs5/live.html

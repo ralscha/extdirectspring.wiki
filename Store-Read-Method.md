@@ -261,26 +261,26 @@ returns ExtDirectStoreResult. Also the root property of the proxy reader has to 
 
 ## Examples
 
-- http://demo.rasc.ch/eds/extjs3/grid.html
-- http://demo.rasc.ch/eds/extjs3/combobox.html
-- http://demo.rasc.ch/eds/extjs3/rowexpander.html
-- http://demo.rasc.ch/eds/extjs3/pie.html
-- http://demo.rasc.ch/eds/extjs3/gridfilter.html
-- http://demo.rasc.ch/eds/extjs42/gridfilter.html
-- http://demo.rasc.ch/eds/extjs42/infinite.html
-- http://demo.rasc.ch/eds/extjs42/combobox.html
-- http://demo.rasc.ch/eds/extjs42/rowedit.html
-- http://demo.rasc.ch/eds/extjs42/roweditpaging.html
-- http://demo.rasc.ch/eds/extjs42/grouping.html
-- http://demo.rasc.ch/eds/extjs42/area.html
-- http://demo.rasc.ch/eds/extjs42/grid.html
-- http://demo.rasc.ch/eds/extjs41/gridfilter.html
-- http://demo.rasc.ch/eds/extjs41/infinite.html
-- http://demo.rasc.ch/eds/extjs41/combobox.html
-- http://demo.rasc.ch/eds/extjs41/rowedit.html
-- http://demo.rasc.ch/eds/extjs41/roweditpaging.html
-- http://demo.rasc.ch/eds/extjs41/grouping.html
-- http://demo.rasc.ch/eds/extjs41/area.html
-- http://demo.rasc.ch/eds/extjs41/grid.html
+- https://demo.rasc.ch/eds/extjs3/grid.html
+- https://demo.rasc.ch/eds/extjs3/combobox.html
+- https://demo.rasc.ch/eds/extjs3/rowexpander.html
+- https://demo.rasc.ch/eds/extjs3/pie.html
+- https://demo.rasc.ch/eds/extjs3/gridfilter.html
+- https://demo.rasc.ch/eds/extjs42/gridfilter.html
+- https://demo.rasc.ch/eds/extjs42/infinite.html
+- https://demo.rasc.ch/eds/extjs42/combobox.html
+- https://demo.rasc.ch/eds/extjs42/rowedit.html
+- https://demo.rasc.ch/eds/extjs42/roweditpaging.html
+- https://demo.rasc.ch/eds/extjs42/grouping.html
+- https://demo.rasc.ch/eds/extjs42/area.html
+- https://demo.rasc.ch/eds/extjs42/grid.html
+- https://demo.rasc.ch/eds/extjs5/gridfilter.html
+- https://demo.rasc.ch/eds/extjs5/infinite.html
+- https://demo.rasc.ch/eds/extjs5/combobox.html
+- https://demo.rasc.ch/eds/extjs5/rowedit.html
+- https://demo.rasc.ch/eds/extjs5/roweditpaging.html
+- https://demo.rasc.ch/eds/extjs5/grouping.html
+- https://demo.rasc.ch/eds/extjs5/area.html
+- https://demo.rasc.ch/eds/extjs5/grid.html
 
   

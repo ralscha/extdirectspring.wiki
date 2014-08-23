@@ -199,8 +199,8 @@ but the prefered solution is to create a model class with a proxy configuration.
 
 ## Examples
 
-- http://demo.rasc.ch/eds/extjs3/grid.html
-- http://demo.rasc.ch/eds/extjs42/rowedit.html
-- http://demo.rasc.ch/eds/extjs42/roweditpaging.html
-- http://demo.rasc.ch/eds/extjs41/rowedit.html
-- http://demo.rasc.ch/eds/extjs41/roweditpaging.html
+- https://demo.rasc.ch/eds/extjs3/grid.html
+- https://demo.rasc.ch/eds/extjs42/rowedit.html
+- https://demo.rasc.ch/eds/extjs42/roweditpaging.html
+- https://demo.rasc.ch/eds/extjs5/rowedit.html
+- https://demo.rasc.ch/eds/extjs5/roweditpaging.html
