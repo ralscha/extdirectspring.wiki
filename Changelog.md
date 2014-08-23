@@ -1,8 +1,8 @@
 ## 1.4.3-SNAPSHOT (Scheduled: August 31, 2014)
-- @77fb7c2cf9762d90e556b7ef59abafed43448528 
+- 77fb7c2cf9762d90e556b7ef59abafed43448528 
 - 6c2cc915db2390e55e44581c337fe2c01ebbe9e4
 - 8dc16a479e91d2fa5f167282423595ca90ff23d7
-- 5702d87ac0fa591ff4b2feed46d2afaca1540af4
+- 5702d87
 
 
 ## 1.4.2 - July 20, 2014
