@@ -1,8 +1,29 @@
-## 1.4.3-SNAPSHOT (Scheduled: August 31, 2014)
-- 77fb7c2cf9762d90e556b7ef59abafed43448528 
-- 6c2cc915db2390e55e44581c337fe2c01ebbe9e4
-- 8dc16a479e91d2fa5f167282423595ca90ff23d7
-- 5702d87ac0fa591ff4b2feed46d2afaca1540af4
+## 1.4.4-SNAPSHOT (Scheduled: tbd)
+_nothing new_
+
+## 1.4.3 - August 30, 2014
+- Add a no-op marker interface (ch.ralscha.extdirectspring.ExtDirectSpring) to introduce a type-safe way to configure
+an extdirectspring application with ComponentScan#basePackageClasses
+Here an example with Spring Boot
+```
+@Configuration
+@ComponentScan(basePackageClasses = { ExtDirectSpring.class, Main.class })
+@EnableAutoConfiguration
+public class Main {
+```
+ 
+- Support for @CookieValue method parameter annotation. The library extracts the cookie value and sets the parameter value. Behaves the same as in spring-mvc
+
+- Add a getOperator() method to the Filter class. In Ext JS 5 _comparison_ is now called _operator_.
+
+- Add a new field _rawConversion_ to the filter classes. 
+This field contains the raw value of the comparison (extjs4) / operator (extjs5) property of the request. The _conversion_ field still contains 
+the mapped Conversion enum value. But the library no longer throws an exception when the client sends an unknown operation/conversion parameter. 
+In this case _rawConversion_ contains the value the client sent and _conversion_ is null.
+
+- Filter changes for Ext JS 5. This version no longer sends a type information. So we have to rely on type autodetection to figure out which Filter 
+instance to create. This was already implemented for String-, Boolean- and NumericFilter. This change adds support for the missing ListFilter. When the value is of type List a ListFilter is created. The ListFilter is now generic and is no longer limited to String elements. For instance it's now possible to send a list of numbers
+
 
 
 ## 1.4.2 - July 20, 2014
