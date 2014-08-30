@@ -25,7 +25,6 @@ In this case _rawConversion_ contains the value the client sent and _conversion_
 instance to create. This was already implemented for String-, Boolean- and NumericFilter. This change adds support for the missing ListFilter. When the value is of type List a ListFilter is created. The ListFilter is now generic and is no longer limited to String elements. For instance it's now possible to send a list of numbers
 
 
-
 ## 1.4.2 - July 20, 2014
 - [Issue #128](https://github.com/ralscha/extdirectspring/issues/128)  
 Convert MethodInfoCache and ApiCache singleton classes to Spring beans
