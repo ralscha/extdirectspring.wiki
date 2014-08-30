@@ -2,22 +2,21 @@
 _nothing new_
 
 ## 1.4.3 - August 30, 2014
-- Add a no-op marker interface (ch.ralscha.extdirectspring.ExtDirectSpring) to introduce a type-safe way to configure
-an extdirectspring application with ComponentScan#basePackageClasses
-Here an example with Spring Boot
-```
+- Add a no-op marker interface (ch.ralscha.extdirectspring.ExtDirectSpring) to introduce a type-safe way to configure an extdirectspring application with ComponentScan#basePackageClasses   
+Example with Spring Boot
+   ```
 @Configuration
 @ComponentScan(basePackageClasses = { ExtDirectSpring.class, Main.class })
 @EnableAutoConfiguration
 public class Main {
 ```
  
-- Support for @CookieValue method parameter annotation. The library extracts the cookie value and sets the parameter value. Behaves the same as in spring-mvc
+- Support for @CookieValue method parameter annotation. The library extracts the cookie value and sets the parameter value. Behaves the same way as in spring-mvc
 
 - Add a getOperator() method to the Filter class. In Ext JS 5 _comparison_ is now called _operator_.
 
 - Add a new field _rawConversion_ to the filter classes. 
-This field contains the raw value of the comparison (extjs4) / operator (extjs5) property of the request. The _conversion_ field still contains 
+This field contains the raw value of the comparison (extjs4) / operator (extjs5) property from the request. The _conversion_ field still contains 
 the mapped Conversion enum value. But the library no longer throws an exception when the client sends an unknown operation/conversion parameter. 
 In this case _rawConversion_ contains the value the client sent and _conversion_ is null.
 
