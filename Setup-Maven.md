@@ -46,7 +46,7 @@ Snapshots are available from the Sonatype repository.
       <dependency>
         <groupId>ch.ralscha</groupId>
         <artifactId>extdirectspring</artifactId>
-        <version>1.4.3-SNAPSHOT</version>
+        <version>1.5.0-SNAPSHOT</version>
       </dependency>
 
 

@@ -1,5 +1,7 @@
-## 1.4.4-SNAPSHOT (Scheduled: tbd)
-_nothing new_
+## 1.5.0-SNAPSHOT (Scheduled: End of October 2014)
+- New minimal requirement Spring 4.1.2
+- Optional support
+
 
 ## 1.4.3 - August 30, 2014
 - Add a no-op marker interface (ch.ralscha.extdirectspring.ExtDirectSpring) to introduce a type-safe way to configure an extdirectspring application with ComponentScan#basePackageClasses   
