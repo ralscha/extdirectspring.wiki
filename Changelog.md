@@ -1,3 +1,9 @@
+## 1.5.1 - January 31, 2015
+  - [Issue #134](https://github.com/ralscha/extdirectspring/pull/134): Add ExtRequestListener that allows to hook before and after the handleMethodCall
+
+  - [Issue #133](https://github.com/ralscha/extdirectspring/issues/133): AuthenticationPrincipal moves to a new package in Spring Security 4
+
+
 ## 1.5.0 - November 11, 2014
 - New minimal requirement Spring 4.1.2
 
