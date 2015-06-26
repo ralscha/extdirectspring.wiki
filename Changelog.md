@@ -1,3 +1,7 @@
+## 1.5.2 - Scheduled: June 28, 2015
+  - [Issue #137](https://github.com/ralscha/extdirectspring/issues/137): Use a dedicated ObjectMapper for the ApiController
+
+
 ## 1.5.1 - January 31, 2015
   - [Issue #134](https://github.com/ralscha/extdirectspring/pull/134): Add ExtRequestListener that allows to hook before and after the handleMethodCall
 
