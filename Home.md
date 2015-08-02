@@ -1,4 +1,4 @@
-**ExtDirectSpring** is a library that connects [Ext JS (3.x,4.x)](http://www.sencha.com/products/extjs/) 
+**ExtDirectSpring** is a library that connects [Ext JS (3.x,4.x,5.x,6.x)](http://www.sencha.com/products/extjs/) 
 and [Sencha Touch 2](http://www.sencha.com/products/touch/) JavaScript applications with 
 [Spring 3 MVC](http://www.springsource.org/) back ends. The library implements 
 the [Ext.Direct](http://www.sencha.com/products/extjs/extdirect/) specification. It supports all 
