@@ -1,3 +1,5 @@
+**Removed in 1.6.0. Spring 4.2 has built-in support for Server-sent events**
+
 **Since 1.2.2**
 
 ## Server
