@@ -3,12 +3,12 @@ it is possible to tweak different aspects of ExtDirectSpring.
 
 ## RemotingProvider Configuration
 
-The three properties **timeout**, **maxRetries** and **enableBuffer** configure the RemotingProvider.
-[Description about these properties](http://docs.sencha.com/ext-js/4-2/#!/api/Ext.direct.RemotingProvider).
+The three properties **timeout**, **maxRetries**, **bufferLimit** and **enableBuffer** configure the RemotingProvider.
+[Description about these properties](http://docs.sencha.com/extjs/6.0/6.0.0-classic/#!/api/Ext.direct.RemotingProvider).
 
     <bean id="extDirectSpringConfiguration" 
           class="ch.ralscha.extdirectspring.controller.Configuration" 
-          p:timeout="12000" p:maxRetries="10" p:enableBuffer="false"/>
+          p:timeout="12000" p:maxRetries="10" p:enableBuffer="false" p:bufferLimit="3"/>
 
 If specified api.js sends these parameters to the client as part of the remoting configuration. 
 
