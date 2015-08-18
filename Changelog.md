@@ -1,4 +1,11 @@
-## 1.6.0 - tbd
+## 1.6.1-SNAPSHOT - tbd
+_no changes yet_
+
+
+## 1.6.0 - August 18, 2015
+
+- [Issue #139](https://github.com/ralscha/extdirectspring/issues/139): Batched requests uses the last jsonView and ignores all the others. With this change every method result is serialized with their configured jsonView.
+
 - New minimal requirement Spring 4.2.0 and Jackson 2.6
 
 - Support for batched option (introduced in Ext JS 6.0.1)   
