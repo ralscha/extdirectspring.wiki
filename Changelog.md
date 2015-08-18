@@ -4,7 +4,7 @@ _no changes yet_
 
 ## 1.6.0 - August 18, 2015
 
-- [Issue #139](https://github.com/ralscha/extdirectspring/issues/139): Batched requests uses the last jsonView and ignores all the others. With this change every method result is serialized with their configured jsonView.
+- [Issue #139](https://github.com/ralscha/extdirectspring/issues/139): Batched requests used the last jsonView and ignored all the others. With this change every method result is serialized with their configured jsonView.
 
 - New minimal requirement Spring 4.2.0 and Jackson 2.6
 
