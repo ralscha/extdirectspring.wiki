@@ -1,5 +1,7 @@
-## 1.6.1-SNAPSHOT - tbd
-_no changes yet_
+## 1.6.1-SNAPSHOT - (Scheduled: September 30, 2015)
+We will wait for Spring 4.2.2 that should be released end of september
+
+- Add a sort method to RemotingApi
 
 
 ## 1.6.0 - August 18, 2015
