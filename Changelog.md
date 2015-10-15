@@ -1,7 +1,7 @@
-## 1.6.1-SNAPSHOT - (Scheduled: September 30, 2015)
-We will wait for Spring 4.2.2 that should be released end of september
-
+## 1.6.1-SNAPSHOT - (Scheduled: October 16, 2015)
 - Add a sort method to RemotingApi
+
+- Add an utility method (generateApiString) to ExtDirectSpringUtil that returns the api configuration as a String
 
 
 ## 1.6.0 - August 18, 2015
