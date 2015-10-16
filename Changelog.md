@@ -1,4 +1,8 @@
-## 1.6.1-SNAPSHOT - (Scheduled: October 16, 2015)
+## 1.6.2-SNAPSHOT - (Scheduled: tbd)
+_no changes_
+
+
+## 1.6.1 - October 16, 2015
 - Add a sort method to RemotingApi
 
 - Add an utility method (generateApiString) to ExtDirectSpringUtil that returns the api configuration as a String
