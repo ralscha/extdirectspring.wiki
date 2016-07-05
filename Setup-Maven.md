@@ -6,7 +6,7 @@ The artifact is available from the Central Maven Repository.
       <dependency>
         <groupId>ch.ralscha</groupId>
         <artifactId>extdirectspring</artifactId>
-        <version>1.6.1</version>
+        <version>1.7.0</version>
       </dependency>
  
  
@@ -30,7 +30,7 @@ Snapshots are available from the Sonatype repository.
       <dependency>
         <groupId>ch.ralscha</groupId>
         <artifactId>extdirectspring</artifactId>
-        <version>1.6.2-SNAPSHOT</version>
+        <version>1.7.1-SNAPSHOT</version>
       </dependency>
 
 
@@ -41,15 +41,15 @@ For file uploads these two libraries are necessary if the project is running on 
       <dependency>
         <groupId>commons-fileupload</groupId>
         <artifactId>commons-fileupload</artifactId>
-        <version>1.3</version>
+        <version>1.3.2</version>
       </dependency>  
     
       <dependency>
         <groupId>commons-io</groupId>
         <artifactId>commons-io</artifactId>
-        <version>2.4</version>
+        <version>2.5</version>
       </dependency>
 
 On a Servlet 3.0 server the two libraries are not needed if the program uses the 
-[StandardServletMultipartResolver](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/web/multipart/support/StandardServletMultipartResolver.html) 
+[StandardServletMultipartResolver](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/multipart/support/StandardServletMultipartResolver.html) 
 class. 

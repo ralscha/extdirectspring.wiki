@@ -1,7 +1,8 @@
 ##Table of Contents
 
 - [Introduction](https://github.com/ralscha/extdirectspring/wiki/)
-- [Changelog 1.6.x](https://github.com/ralscha/extdirectspring/wiki/Changelog)
+- [Changelog 1.7.x](https://github.com/ralscha/extdirectspring/wiki/Changelog)
+    - [1.6.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_6_x)
     - [1.5.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_5_x)
     - [1.4.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_4_x)
     - [1.3.x](https://github.com/ralscha/extdirectspring/wiki/Changelog1_3_x)
