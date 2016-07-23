@@ -63,17 +63,15 @@ annotation.
 The name of the Spring bean is the action name on the client side. 
 This statement `testAction.doEcho('ping', callback)` will call the method **doEcho** in the 
 Spring bean **testAction** on the server. 
-Calls from the client are always asynchronous therefore they need a callback function, 
-that gets called when the server returns a result. The callback function is the 
-parameter after the values in the method call. If the server method does not have any parameters the 
-callback is the only parameter `testAction.anotherAction(callback)`. As the last parameter it's
-possible to specify the scope in which the callback should run in: `testAction.doSomething(1, 2, 3, callback, this)`.
+Calls from the client are asynchronous therefore the applications needs to provide a callback function if it expects a response. The callback function is the parameter after the values in the method call. If the server method does not expect any parameters the callback can be the first parameter `testAction.anotherAction(callback)`. There is no need to provide a callback function if the client does not expect any response from the server (fire and forget call). The next parameter after the callback function is the scope in which the callback should run in: `testAction.doSomething(1, 2, 3, callback, this)`.
+As the last parameter it is possible to provide an option object. Right now the only supported config parameter is 'timeout'. If this option is set it will disable buffering for this call only. 
+`testAction.doSomething(1, 2, 3, callback, this, {timeout: 10})` ([docs](http://docs.sencha.com/extjs/5.1.3/Ext.direct.RemotingProvider.html#cfg-enableBuffer))
 
 The order and number of the parameters is important and has to match the method signature on the 
 server side (without the server objects). 
 
-The callback function is not mandatory. If the program implements some sort of fire-and-forget messages 
-omit the callback function. 
+Callback function, scope and option object parameters are optional.
+`testAction.doEcho('ping')` is a perfect valid method call if the server method expects one String argument. 
 
 ### Callback function
 
