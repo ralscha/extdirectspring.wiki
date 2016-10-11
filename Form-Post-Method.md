@@ -61,7 +61,7 @@ It's possible to send additional parameters with the **submit** method.
 ## FORM-DATA vs JSON posts
 Please note that by default ExtJS forms submit using form-data. This means that de-serialization will not be handled by Jackson, but by a separate Spring MVC form handler. If you prefer to submit your forms using JSON you'll have to manually handle that: 
 
- buttons: [
+    buttons: [
         {
             text: 'Submit',
             handler: function() {
