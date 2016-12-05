@@ -1,5 +1,9 @@
-## 1.7.1-SNAPSHOT - (Scheduled: tbd)
+## 1.7.2-SNAPSHOT - (Scheduled: tbd)
 _no changes_
+
+
+## 1.7.1 - December 5, 2016
+ - Fixes a bug when DEFAULT_VIEW_INCLUSION is disabled in the ObjectMapper
 
 
 ## 1.7.0 - July 5, 2016
