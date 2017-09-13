@@ -1,5 +1,10 @@
-## 1.7.2-SNAPSHOT - (Scheduled: tbd)
+## 1.7.3-SNAPSHOT - (Scheduled: tbd)
 _no changes_
+
+
+
+## 1.7.2 - September 13, 2016
+- Fixes [Issue #143](https://github.com/ralscha/extdirectspring/issues/143)
 
 
 ## 1.7.1 - December 5, 2016
