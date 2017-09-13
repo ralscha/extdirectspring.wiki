@@ -1,6 +1,6 @@
 ## Server
 
-####Create/Update
+#### Create/Update
 
 A method that handles create, update and destroy requests from a DirectStore is annotated 
 with **@ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)**. 
@@ -102,7 +102,7 @@ If a STORE_MODIFY method returns a wrapper object (like ExtDirectStoreResult or 
     });
 
 
-####Destroy Ext JS 3.x
+#### Destroy Ext JS 3.x
 
 Compared to create and update methods a destroy method only receives a collection with the ids and returns a collection with ids.
 
@@ -120,7 +120,7 @@ Compared to create and update methods a destroy method only receives a collectio
 
 The method can veto the destroy request by returning an empty collection.
 
-####Destroy Ext JS 4.x and Sencha Touch 2
+#### Destroy Ext JS 4.x and Sencha Touch 2
 
 The way destroy methods work changed with Ext JS 4.x. The client now sends the whole object to the server 
 like in the Create and Update methods. It also looks like there is no way to veto the destroy method any more. 

@@ -47,7 +47,7 @@ has to be written with ExtDirectResponseBuilder. There is no longer a difference
 
 Here to two examples that show the code changes that have to be made.
 
-####Example 1
+#### Example 1
 **Version 1.0.x**
 
     @ExtDirectMethod(ExtDirectMethodType.FORM_POST)
@@ -87,7 +87,7 @@ Here to two examples that show the code changes that have to be made.
       ExtDirectResponseBuilder.create(request, response).addErrors(result).buildAndWrite();
     }
 
-####Example 2
+#### Example 2
 
 **Version 1.0.x**
 

@@ -1,4 +1,4 @@
-##Table of Contents
+## Table of Contents
 
 - [Introduction](https://github.com/ralscha/extdirectspring/wiki/)
 - [Changelog 1.7.x](https://github.com/ralscha/extdirectspring/wiki/Changelog)

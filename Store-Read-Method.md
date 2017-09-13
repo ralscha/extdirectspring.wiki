@@ -88,7 +88,7 @@ To create an instance of [ExtDirectStoreResult](http://rasc.ch/eds/apidocs/ch/ra
       //The first two constructors set the success flag to true.
       return new ExtDirectStoreResult(totalNoOfRows, aCollection, false);
 
-####Grid Filters
+#### Grid Filters
 The filters property of ExtDirectStoreReadRequest is a list of Filters. There are 5 implementation of the [Filter](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/filter/Filter.html) interface.
 - [BooleanFilter](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/filter/BooleanFilter.html)
 - [DateFilter](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/filter/DateFilter.html)

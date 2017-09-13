@@ -38,7 +38,7 @@ in one call.
         url: Ext.app.POLLING_URLS.message
       });
 
-###Parameters
+### Parameters
 
 api.js supports these query parameters:
 
@@ -95,7 +95,7 @@ Polling URLs are part of the POLLURLS object:
     });
 
 
-###Group
+### Group
 
 If an application consists of multiple HTML pages and the JavaScript code does not need to access all 
 server methods on every page, it's possible to group the methods and expose only a subset of the server methods on a certain page.
@@ -142,7 +142,7 @@ or without the equals sign (=)
     <script type="text/javascript" src="action/api.js?group"></script>
     
 
-###Caching (since 1.2.1)
+### Caching (since 1.2.1)
 
 When the request to api.js is fingerprinted the library adds the following http headers to the response:
   * _Vary_ 

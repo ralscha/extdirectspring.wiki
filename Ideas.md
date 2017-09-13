@@ -1,4 +1,4 @@
-##Collection of ideas for future releases
+## Collection of ideas for future releases
 
   - Async support based on the code in Spring 3.2.  
     http://www.javaworld.com/javaworld/jw-02-2009/jw-02-servlet3.html  

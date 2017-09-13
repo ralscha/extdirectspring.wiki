@@ -45,7 +45,7 @@ The signature of a SSE method can also contain server object parameters (see als
 The parameters may appear in any order and the name of the parameter is irrelevant. 
 
 
-####Http Streaming (since 1.3.0)
+#### Http Streaming (since 1.3.0)
 Events can be written in a streaming fashion with the help of the class [SSEWriter](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html). 
 Add this class to the method as a parameter and write events with the write method. There are two write methods available. The first one takes a SSEvent and
 the second any object as a parameter. The object will be converted to a string with the object's toString() method and then wrapped in a SSEvent (data property) by the library.
