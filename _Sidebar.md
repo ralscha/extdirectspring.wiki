@@ -34,5 +34,4 @@
 - [Model Generator APT](https://github.com/ralscha/extdirectspring/wiki/ModelGeneratorAPT)
 - [Development](https://github.com/ralscha/extdirectspring/wiki/Development)
 - [Links](https://github.com/ralscha/extdirectspring/wiki/Links)
-- [Donation](https://github.com/ralscha/extdirectspring/wiki/Donate)
 - [Ideas](https://github.com/ralscha/extdirectspring/wiki/Ideas)

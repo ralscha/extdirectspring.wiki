@@ -1,9 +1,9 @@
-## 1.7.3-SNAPSHOT - (Scheduled: tbd)
-_no changes_
+## 1.8.0-SNAPSHOT - (Scheduled: tbd)
+- Spring 5 and Java 8 upgrade
 
 
 
-## 1.7.2 - September 13, 2016
+## 1.7.2 - September 13, 2017
 - Fixes [Issue #143](https://github.com/ralscha/extdirectspring/issues/143)
 
 
