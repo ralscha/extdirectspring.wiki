@@ -1,5 +1,9 @@
 ## 1.8.0-SNAPSHOT - (Scheduled: tbd)
-- Spring 5 and Java 8 upgrade
+- Spring 5.1 and Java 11 upgrade
+
+
+## 1.7.5 - September 26, 2018
+- No changes, just updated the dependencies
 
 
 ## 1.7.4 - December 30, 2017
