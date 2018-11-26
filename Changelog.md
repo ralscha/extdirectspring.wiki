@@ -2,9 +2,16 @@
 - Spring 5.1 and Java 1.8 upgrade. Requires Java 1.8. No new functionality. Only internal code migration to Java 1.8 code.  
   
   Library contains a generated `/META-INF/spring.components` file.       
-  This allows the usage of extdirectspring with spring-context-indexer:         
-  https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#beans-scanning-index
-   
+  This allows the usage of extdirectspring with the spring-context-indexer:         
+  https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#beans-scanning-index    
+  If your Spring application does not use the indexer you have to disable it.     
+  In a Spring Boot application you can do this with the following code
+   ```
+	public static void main(String[] args) throws Exception {
+		System.setProperty("spring.index.ignore", "true");
+		SpringApplication.run(Main.class, args);
+	}
+   ```
 
 ## 1.7.5 - September 26, 2018
 - No changes, just updated the dependencies
