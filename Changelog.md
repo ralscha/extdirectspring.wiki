@@ -1,5 +1,5 @@
-## 1.8.0-SNAPSHOT - (Scheduled: tbd)
-- Spring 5.1 and Java 11 upgrade
+## 1.8.0 - November 26, 2018
+- Spring 5.1 and Java 1.8 upgrade. Requires Java 1.8. No new functionality. Only internal code migration to Java 1.8 code.  
 
 
 ## 1.7.5 - September 26, 2018
