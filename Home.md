@@ -7,6 +7,7 @@ the features of Ext.Direct, from simple remote calls to form posts with file upl
 To make a server method accessible it needs to be annotated with **@ExtDirectMethod** and it has to be a
 member of a Spring managed bean.
 
+```java
     @Service
     public class TestAction {
     
@@ -15,9 +16,12 @@ member of a Spring managed bean.
         return num * 8;
       }
     }
+```
 
 and then call the method from JavaScript
 
+```javascript
     testAction.multiply(2, function(result) {
       Ext.MessageBox.alert("Result", result);
     });
+```
