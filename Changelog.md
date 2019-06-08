@@ -18,7 +18,7 @@
 		</dependency>		
   ```  
   
-  Because the index is no longer part of the core library you no longer need to disable it with `spring.index.ignore=true`
+  Because the index is part of the core library anymore you no longer need to disable it with `spring.index.ignore=true`
   if you're project does not use Spring index.
   
     
