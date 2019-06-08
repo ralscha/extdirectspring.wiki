@@ -1,3 +1,28 @@
+## 1.8.1 - June 8, 2019
+- `/router` endpoint only accepts requests with header `content-type: application/json`. 
+  ExtJs always sends this header so there is no change needed in your application. 
+  This is a protection against cross origin requests.
+  
+- Spring index is no longer part of the core library. If you migrate from 1.8.0 and you use Spring index add 
+  the `extdirectspring-index` artifcat to your project.   
+  ```
+		<dependency>
+			<groupId>ch.ralscha</groupId>
+			<artifactId>extdirectspring</artifactId>
+			<version>1.8.1</version>
+		</dependency>
+		<dependency>
+			<groupId>ch.ralscha</groupId>
+			<artifactId>extdirectspring-index</artifactId>
+			<version>1.8.1</version>
+		</dependency>		
+  ```  
+  
+  Because the index is no longer part of the core library you no longer need to disable it with `spring.index.ignore=true`
+  if you're project does not use Spring index.
+  
+    
+
 ## 1.8.0 - November 26, 2018
 - Spring 5.1 and Java 1.8 upgrade. Requires Java 1.8. No new functionality. Only internal code migration to Java 1.8 code.  
   
