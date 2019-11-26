@@ -14,6 +14,7 @@ If such a method should handle file uploads make sure there is a multipartResolv
 A FORM_POST method that handles file uploads normally has one or more parameters of type type [MultipartFile](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html)
 to access the uploaded file(s).
 
+```java
     @Service
     public class UploadService {
 
@@ -27,10 +28,12 @@ to access the uploaded file(s).
             }
             return resp;
     }
+```
 
 
 As mentioned above the upload functionality needs a MultipartResolver bean present in the Spring context. The following example shows a MultipartResolver definition for an application that uses commons-fileupload and Spring Java config.
 
+```java
 	@Bean
 	public MultipartResolver multipartResolver() {
 		CommonsMultipartResolver commonsMultipartResolver = new CommonsMultipartResolver();
@@ -38,6 +41,7 @@ As mentioned above the upload functionality needs a MultipartResolver bean prese
 		commonsMultipartResolver.setMaxInMemorySize(20480);
 		return commonsMultipartResolver;
 	}
+```
 
 See the official Spring reference documentation for more information:
 http://docs.spring.io/spring/docs/4.0.0.RELEASE/spring-framework-reference/htmlsingle/#mvc-multipart
@@ -51,6 +55,7 @@ Ext JS distribution and are located in the examples/fileuploadfield folder.
 
 The method is configured the same way like a normal FormPostMethod with a *submit* property in the api configuration.
 
+```javascript
     var form = new Ext.FormPanel({
       //...
       fileUpload: true,
@@ -70,6 +75,7 @@ The method is configured the same way like a normal FormPostMethod with a *submi
         submit: uploadController.uploadTest
       }
     });
+```
 
 
 ## Client Ext JS 4.x
@@ -77,6 +83,7 @@ The method is configured the same way like a normal FormPostMethod with a *submi
 File upload support is now part of Ext JS, no extension needed. The fileUpload property must have the value true
 and the form needs a field with xtype 'filefield' so the user can select a file to upload. 
 
+```javascript
     var form = Ext.create('Ext.form.Panel', {
       //...
       fileUpload: true,
@@ -90,7 +97,8 @@ and the form needs a field with xtype 'filefield' so the user can select a file 
       api: {
         submit: uploadController.uploadTest
       }
-    }); 
+    });
+```
 
 
 ## Examples
