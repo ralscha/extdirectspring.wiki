@@ -7,6 +7,7 @@ To enable the same behaviour for FORM_POST methods it's necessary to add a [Hand
 
 Here a complete example
 
+```java
     import javax.servlet.http.HttpServletRequest;
     import javax.servlet.http.HttpServletResponse;
     
@@ -28,3 +29,4 @@ Here a complete example
         return null;
       }
     }
+```
