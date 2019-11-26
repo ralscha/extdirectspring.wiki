@@ -5,7 +5,7 @@
   
 - Spring index is no longer part of the core library. If you migrate from 1.8.0 and you use Spring index add 
   the `extdirectspring-index` artifcat to your project.   
-  ```
+  ```xml
 		<dependency>
 			<groupId>ch.ralscha</groupId>
 			<artifactId>extdirectspring</artifactId>
