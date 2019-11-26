@@ -6,7 +6,7 @@ that is build upon the [ModelGenerator](ModelGenerator). This processor creates 
 In a Maven project add the following configuration into the pom.xml. The [apt-maven-plugin](https://github.com/mysema/maven-apt-plugin) runs by default during the generate-resources phase. 
 Calling maven with `mvn generate-resources` on the command line will trigger this phase and creates the source code files if not already created.
 
-```
+```xml
 <plugin>
   <groupId>com.mysema.maven</groupId>
   <artifactId>apt-maven-plugin</artifactId>
@@ -36,7 +36,7 @@ in the *outputDirectory*.
 
 When the @Model annotation does not contain a value attribute the processor creates the Javascript file directly in the *outputDirectory* and
 uses the class name as file name. *src/main/webapp/app/Club.js*
-```
+```java
 @Entity
 @Model
 public class Club extends AbstractPersistable {
@@ -48,7 +48,7 @@ When a value attribute exists the processor creates the file and subdirectories 
 The processor ignores the first part of the string (MyApp), names the file with the last part (Team)
 and creates subdirectories with all the parts between (model). *src/main/webapp/app/model/Team.js*
 
-```
+```java
 @Entity
 @Model(value = "MyApp.model.Team")
 public class Club extends AbstractPersistable {
@@ -57,7 +57,7 @@ public class Club extends AbstractPersistable {
 ```
 
 *src/main/webapp/app/model/part/Team.js*
-```
+```java
 @Entity
 @Model(value = "MyApp.model.part.Team")
 public class Club extends AbstractPersistable {
