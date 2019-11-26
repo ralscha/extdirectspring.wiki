@@ -4,6 +4,7 @@ Form load methods are responsible for filling values into a form. A form load me
 `@ExtDirectMethod(ExtDirectMethodType.FORM_LOAD)` and returns an object whose property names 
 correspond with the field names in the form.
 
+```java
       @ExtDirectMethod(ExtDirectMethodType.FORM_LOAD)
       public BasicInfo getBasicInfo(@RequestParam(value = "uid") long userId) {
     
@@ -11,6 +12,7 @@ correspond with the field names in the form.
         ...
         return basicInfo;
       }
+```
 
 Parameters have to be annotated with @RequestParam if the code is not compiled with debug statements on or the name differs from the request parameter name. The value attribute has to match the name of the request parameter. 
 If there is no value attribute the name of the parameter is used. *defaultValue* and *required* attribute of the [@RequestParam](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) 
@@ -21,6 +23,7 @@ Server object parameters are also supported (see [[Simple Method]]).
 
 It's important that in the BasicForm configuration the *paramsAsHash* property is set to true. The names of the fields have to match the property names from the Java bean. The load method can be specified in the api configuration with the *load* property. The parameters specified in *baseParams* will always be sent together with the request.
 
+```javascript
     //Ext JS 3.x
     var basicInfo = new Ext.form.FormPanel( {
     //Ext JS 4.x
@@ -46,14 +49,17 @@ It's important that in the BasicForm configuration the *paramsAsHash* property i
           submit: profile.updateBasicInfo
         }
       });
+```
 
 It's also possible to call the load method manually and submit additional parameters. Parameters with the same name in *baseParams* will be overwritten.
 
+```javascript
       basicInfo.getForm().load({
         params: {
           uid: 3
         }
       });
+```
 
 
 ## Examples
