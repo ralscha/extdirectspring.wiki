@@ -10,7 +10,7 @@ If you write 1.2.1 style FORM_POST methods exception handling described here [[F
 A FORM_POST method handles submits of a Ext.form.Panel. The method has to be annotated with `@ExtDirectMethod(ExtDirectMethodType.FORM_POST)` and it has to
 return an instance of [ExtDirectFormPostResult] (http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectFormPostResult.html).
 
-```
+```java
 @Service
 public class Profile {
 
@@ -37,6 +37,7 @@ http://static.springsource.org/spring/docs/3.2.x/spring-framework-reference/html
 
 To configure a form post handler add the *submit* property in the api configuration of BasicForm.
 
+```javascript
       //Ext JS 3.x
       var basicInfo = new Ext.form.FormPanel( {
       //Ext JS 4.x
@@ -48,19 +49,23 @@ To configure a form post handler add the *submit* property in the api configurat
         }
     
       });
+```
 
 It's possible to send additional parameters with the **submit** method.
 
+```javascript
       basicInfo.getForm().submit( {
         params: {
           foo: 'bar',
           uid: 34
         }
       });
+```
 
 ## FORM-DATA vs JSON posts
 Please note that by default ExtJS forms submit using form-data. This means that de-serialization will not be handled by Jackson, but by a separate Spring MVC form handler. If you prefer to submit your forms using JSON you'll have to manually handle that: 
 
+```javascript
     buttons: [
         {
             text: 'Submit',
@@ -77,6 +82,7 @@ Please note that by default ExtJS forms submit using form-data. This means that 
             }
         }
     ]
+```
 
 ## Examples
 
