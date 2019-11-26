@@ -12,7 +12,7 @@
 
 - Support for batched option (introduced in Ext JS 6.0.1)   
 If batched is disabled, always send requests immediately for this method. Requests to this method will never be part of a batch request.   
-   ```
+   ```java
 	@ExtDirectMethod(batched = false)
 	public String doSomething(String input) {
 		....
