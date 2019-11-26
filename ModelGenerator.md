@@ -6,6 +6,7 @@ ExtDirectSpring contains a simple [generator](https://github.com/ralscha/extclas
 To add the generator to your application create a @Controller class and use ModelGenerator.writeModel to write the Javascript code into the response.
 The important part here is the url in the @RequestMapping annotation. If the application uses Ext.Loader to load classes on demand this has to match the path to the directory where the models are normally stored. 
 
+```java
     @Controller
     public class ModelController {
 
@@ -16,9 +17,11 @@ The important part here is the url in the @RequestMapping annotation. If the app
             //ModelGenerator.writeModel(request, response, User.class, OutputFormat.TOUCH2);
         }
     }
+```
 
 since 1.2.3 the ModelGenerator also works in a simple servlet:
 
+```java
     @WebServlet(urlPatterns = "/app/model/User.js")
     public class SongModelServlet extends HttpServlet {
 	    @Override
@@ -26,6 +29,7 @@ since 1.2.3 the ModelGenerator also works in a simple servlet:
 		  ModelGenerator.writeModel(request, response, User.class, OutputFormat.EXTJS4);
 	    }
     }
+```
 
 
 This code writes the generated Javascript on one line. To make debugging easier writeModel supports a fifth parameter (debug). If true the generator writes the code in pretty format: 
@@ -35,6 +39,7 @@ This code writes the generated Javascript on one line. To make debugging easier 
 
 Provided with this class
 
+```java
     package test;
 
     public class User {
@@ -47,9 +52,11 @@ Provided with this class
         //get and set methods
         //....
 }
+```
 
 the generator creates this Ext JS code
 
+```javascript
     Ext.define('test.User', {
         extend: 'Ext.data.Model',
         fields: [ {
@@ -69,6 +76,7 @@ the generator creates this Ext JS code
             type: 'string'
         } ]
     });
+```
 
 
 The fields of the class do not have to be annotated with a special annotation if the datatype is one of the supported datatypes according to the table below.
@@ -122,14 +130,17 @@ field that forms the association.
 
 Based on this class definition:
 
+```java
     public class Book {
         public int id;
         @ModelAssociation(value = ModelAssociationType.HAS_MANY, model = Author.class)
         public List<Author> authors;
     }
+```
 
 The generator creates this Ext JS model:
 
+```javascript
     Ext.define('Book', {
       extend : 'Ext.data.Model',
       fields : [ {
@@ -144,6 +155,7 @@ The generator creates this Ext JS model:
         name : 'authors'
       } ]
     });
+```
  
 Description about the [@ModelAssociation](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/generator/ModelAssociation.html) annotation see below.
  
@@ -316,6 +328,7 @@ be overwritten and additional informations can be specified that are written to 
 
 Java classes
 
+```java
     @Model(value = "MyApp.Bean", idProperty = "myVerySpecialId", 
             paging = true, readMethod = "beanService.read", 
             createMethod = "beanService.create", updateMethod = "beanService.update", 
@@ -363,8 +376,10 @@ Java classes
 
 		//get/set methods
 	}
+```
 
 
+```java
 	@Model(value = "MyApp.OtherBean")
 	public class OtherBean {
 
@@ -378,9 +393,11 @@ Java classes
 	
 	    //get/set methods
 	}
+```
 	
 Sencha Touch 2.x model objects
 
+```javascript
     Ext.define("MyApp.Bean",
     {
       extend : "Ext.data.Model",
@@ -461,7 +478,9 @@ Sencha Touch 2.x model objects
         }
       }
     });
+```
 
+```javascript
     Ext.define("MyApp.OtherBean",
     {
       extend : "Ext.data.Model",
@@ -484,3 +503,4 @@ Sencha Touch 2.x model objects
         } ]
       }
     });
+```
