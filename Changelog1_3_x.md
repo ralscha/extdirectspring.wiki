@@ -5,7 +5,7 @@
 ## 1.3.8 - October 31, 2013
 - [Issue #113](https://github.com/ralscha/extdirectspring/issues/113)  
 Added a new attribute `disablePagingParameters` to the @Model annotation. When set to true the generator adds code to the proxy config that disables all the paging parameters.
-```
+```javascript
 Ext.define("ExampleModel",
 {
   extend : "Ext.data.Model",
@@ -39,7 +39,7 @@ Fix for a problem with generics. See a detailed description in the issue.
 - [Issue #97](https://github.com/ralscha/extdirectspring/issues/97)  
 In version 1.2.1 we renamed the class ExtDirectStoreResponse to ExtDirectStoreReadResult. But that was wrong because this class can also be a return type for a STORE_MODIFY method. We therefore changed the name to [ExtDirectStoreResult](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResult.html) and made it more subclass friendly by allowing access to the success property.
 Additionally the setter methods are now chainable.
-```
+```java
 return new ExtDirectStoreResult<Row>().setTotal(totalSize).setRecords(rows).setSuccess(true);
 ```
 
@@ -53,7 +53,7 @@ As a last resort the [ParametersResolver](http://rasc.ch/eds/apidocs/ch/ralscha/
 Change to make the exception handling customizable. Introduced a new interface 
 [RouterExceptionHandler](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/RouterExceptionHandler.html)
 If a program needs to handle exceptions in a special way it can implement this interface and configure the class as a spring bean.
-```
+```java
 @Component
 public class AppExceptionHandler implements RouterExceptionHandler {
 	@Override
@@ -69,7 +69,7 @@ If the application does not implement their own RouterExceptionHandler the libra
 
 - [Issue #102](https://github.com/ralscha/extdirectspring/issues/102)  
 Added a new attribute `messageProperty` to the annotation [@Model](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/generator/Model.html). If this attribute is set the model generator creates a reader config with the messageProperty property set.
-```
+```javascript
 proxy : {
     type : "direct",
     directFn : read,
@@ -101,7 +101,7 @@ Add two new convenient methods for adding errors to ExtDirectFormPostResult.
 
 - [Issue #85](https://github.com/ralscha/extdirectspring/issues/85)  
 Add 'requires' config option to every model that has associations.
-```
+```javascript
 Ext.define('My.Model', {
   requires: ['My.AssociatedModel']
   ...
@@ -122,13 +122,13 @@ Add `instanceName` String property to the `@ModelAssociation` annotation.
 - [Issue #89](https://github.com/ralscha/extdirectspring/issues/89)  
 Fix for model generator. Wrote wrong root property when framework is Touch and paging is true.
 The property is called `rootProperty` and not `root` in Sencha Touch. `root` is still the correct property name for Ext JS.
-```
+```javascript
 //Wrong for Sencha Touch. Correct for Ext JS
 reader : {
   root : "records"
 }
 ```
-```
+```javascript
 //Correct for Sencha Touch
 reader: {
   rootProperty: 'records'
@@ -159,14 +159,14 @@ Fix a bug when creating a filter with null value
 ## 1.3.2 - March 23, 2013 
 - [Issue #59](https://github.com/ralscha/extdirectspring/issues/59)    
 Added a new option `createBaseAndSubclass` to the ModelAnnotationProcessor. If true the processor creates the two files (base and subclass). It does not overwrite the subclass file if it exists.
-```
+```xml
 <options>
    ...
    <createBaseAndSubclass>true</createBaseAndSubclass>
 </options>
 ```
 Example of a base and subclass
-```
+```javascript
 /* ModelBase.js */
 Ext.define('MyApp.model.ModelBase', {
 extend: 'Ext.data.Model',
@@ -187,14 +187,14 @@ See the issue for a detailed description
 - [Issue #61](https://github.com/ralscha/extdirectspring/issues/61)    
 Added two new options `useSingleQuotes` and `surroundApiWithQuotes` to the ModelAnnotationProcessor.
 If `useSingleQuotes` is true the values in the javascript code are surrounded with single quotes instead of double quotes (default).
-```
+```xml
 <options>
    ...
    <useSingleQuotes>true</useSingleQuotes>
 </options>
 ```
 If `surroundApiWithQuotes` is true the values of the api config object are surrounded with quotes. Default value for `surroundApiWithQuotes` is false.
-```
+```xml
 <options>
    ...
    <surroundApiWithQuotes>true</surroundApiWithQuotes>
@@ -207,7 +207,7 @@ Fix for the RequestParam.defaultValue behavior change in Spring 3.2.2. https://j
 - [Issue #63](https://github.com/ralscha/extdirectspring/issues/63)    
 Add support for the request parameter `baseRouterUrl` to the ApiController.
 This parameter controls the value of the *url* field in the REMOTING_API object.
-```
+```javascript
 /controller/api.js?baseRouterUrl=myrouterurl
 
 //Output
@@ -225,7 +225,7 @@ return every remote method that does not have a group attribute or does have a g
 This prevents throwing a NullPointerException when calling the corresponding get method.
 
 - Add annotation processor (apt) that generates Javascript code for model classes
-```
+```xml
 <plugin>
   <groupId>com.mysema.maven</groupId>
   <artifactId>apt-maven-plugin</artifactId>
@@ -262,7 +262,7 @@ This prevents throwing a NullPointerException when calling the corresponding get
 
 - Support for writing server sent events in a streaming fashion. Add [SSEWriter](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/controller/SSEWriter.html) as a parameter to the SSE method and write events
 with the write method.
-```
+```java
  @ExtDirectMethod(ExtDirectMethodType.SSE)
  public void sse(SSEWriter sseWriter) {
    SSEvent event = new SSEvent();
@@ -276,7 +276,7 @@ with the write method.
 - Add additional [setData](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/SSEvent.html) method to the class SSEvent that takes an Object as a parameter. The value will be converted to a String by calling the object's toString method.  
 
 - Allowing for @ExtDirectMethod to be part of a meta-annotation. For example:
-```
+```java
 @ExtDirectMethod(value = ExtDirectMethodType.SIMPLE_NAMED, group = "named")
 @Target({ ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)
