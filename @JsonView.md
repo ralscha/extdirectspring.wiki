@@ -7,7 +7,7 @@ The ExtDirectMethod annotation contains an attribute jsonView to specify the jso
 To specify the view in a dynamic way a extdirect method may return an instance of the new class ModelAndJsonView or set the new jsonView property in one of the result classes (ExtDirectFormLoadResult and ExtDirectStoreResult)
 
 
-```
+```java
 	@ExtDirectMethod(jsonView = Views.Summary.class)
 	public Employee getEmployee() {
 		Employee e = new Employee();
@@ -15,7 +15,7 @@ To specify the view in a dynamic way a extdirect method may return an instance o
 	}
 ```
 
-```
+```java
 	@ExtDirectMethod
 	public ModelAndJsonView getEmployee() {
 		Employee e = new Employee();
@@ -23,7 +23,7 @@ To specify the view in a dynamic way a extdirect method may return an instance o
 	}
 ```
 
-```
+```java
 	@ExtDirectMethod(value = ExtDirectMethodType.STORE_READ)
 	public ExtDirectStoreResult<Employee> employees() {
 		List<Employee> listOfEmployess = ....
