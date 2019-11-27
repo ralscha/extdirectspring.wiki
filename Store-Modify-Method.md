@@ -10,6 +10,7 @@ The return type is the same as the parameter or it has to be an instance of ExtD
  
 Example of a method with a collection as a parameter
 
+```java
       @ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)
       public List<Person> createOrUpdate(List<Person> newOrUpdatedPersons) {
         List<Person> result = Lists.newArrayList();
@@ -22,16 +23,18 @@ Example of a method with a collection as a parameter
     
         return result;
       }
-      
+```
 
 Example of a method with one object as a parameter 
 
+```java
       @ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY)
       public Person createOrUpdate(Person person) {
         //insert or update person
         //set id if it's an insert
         return person;
       }
+```
       
 
 The data in the DirectStore will be updated after the server round-trip. Therefore the server method 
@@ -47,7 +50,8 @@ In this case the server only get's one record at a time.
 The single object method is also appropriate if there is no store involved and the methods save() and destroy() from the Model class are used.
 
 If the client specifies a root on the reader, and the method returns one instance of an object, this object has to be wrapped in an instance of ExtDirectStoreResult, and also the reciprocal is valid
- 
+
+```javascript
     Ext.define('Person', {
       extend : 'Ext.data.Model',
       fields : ...,
@@ -61,18 +65,20 @@ If the client specifies a root on the reader, and the method returns one instanc
         }
       }
     });
-
-
+```
+```java
 	@ExtDirectMethod(STORE_MODIFY)
 	public ExtDirectStoreResult<User> create(User newUser) {
 	    //do something with newUser
 		return new ExtDirectStoreResult<>(newUser);
 	}
+```
 
 The wrapping is not necessary when the method returns a collection. Ext JS handles this case correctly with or without the root property in the reader.
 
 If a STORE_MODIFY method returns a wrapper object (like ExtDirectStoreResult or a [custom object](https://groups.google.com/forum/#!searchin/extdirectspring/ExtDirectStoreResult/extdirectspring/EzTJi-uag0U/KP4ps3hf7l0J)) the root property in the reader configuration must be specified and must match the name of the property in the wrapper class that holds the model object.
 
+```java
     public class MyResponse {
        private List<User> rows;
        public MyResponse(User user) {
@@ -86,7 +92,9 @@ If a STORE_MODIFY method returns a wrapper object (like ExtDirectStoreResult or 
        User u = new User;		
        return new MyResponse(u);
     }
+```
 
+```javascript
     Ext.define('User', {
       extend : 'Ext.data.Model',
       ....
@@ -100,12 +108,14 @@ If a STORE_MODIFY method returns a wrapper object (like ExtDirectStoreResult or 
         }
       }
     });
+```
 
 
 #### Destroy Ext JS 3.x
 
 Compared to create and update methods a destroy method only receives a collection with the ids and returns a collection with ids.
 
+```java
       @ExtDirectMethod(value = ExtDirectMethodType.STORE_MODIFY, entryClass = Integer.class)
       public List<Integer> destroy(List<Integer> destroyIds) {
         List<Integer> deletedPersonsId = Lists.newArrayList();
@@ -117,6 +127,7 @@ Compared to create and update methods a destroy method only receives a collectio
     
         return deletedPersonsId;
       }
+```
 
 The method can veto the destroy request by returning an empty collection.
 
@@ -127,6 +138,7 @@ like in the Create and Update methods. It also looks like there is no way to vet
 Although the server can simply ignore the delete request, but the user does not see the record anymore 
 on the client side, as long he's not reloading the data.
 
+```java
     @ExtDirectMethod(STORE_MODIFY)	
     public void destroy(List<User> destroyUsers) {
       for (User user : destroyUsers) {
@@ -134,20 +146,24 @@ on the client side, as long he's not reloading the data.
         //or ignore the request
       }
     }
+```
 
 
 ## Client Ext JS 3.x
 
 On the client we need an instance of a JsonWriter. The *listful* property of the JsonWriter must be set to true. This way the writer always sends a list to the server even if there is only one insert, update or destroy record. Also the *encode* property  must have the value false. If the *writeAllFields* is true all fields of a record will be sent to the server, if false only the changed fields are transmitted. 
 
+```javascript
       var writer = new Ext.data.JsonWriter( {
         writeAllFields: true,
         listful: true,
         encode: false
       });
+```
     
 The create/read/update/delete methods are specified in the api configuration. 
 
+```javascript
       var directStore = new Ext.data.DirectStore( {
         id: 'directStore',
         paramsAsHash: true,
@@ -167,12 +183,14 @@ The create/read/update/delete methods are specified in the api configuration.
           destroy: personAction.destroy
         }
       });
+```
 
 ## Client Ext JS 4.x and Sencha Touch 2
 
 Configuring a DirectStore changed in Ext JS 4.x. It's still possible to specify everything in the store configuration 
 but the prefered solution is to create a model class with a proxy configuration. 
 
+```javascript
     Ext.define('Person', {
       extend : 'Ext.data.Model',
       fields : [ 'id', 'firstName', 'lastName' ],
@@ -195,6 +213,7 @@ but the prefered solution is to create a model class with a proxy configuration.
       autoSave: true,
       model : 'Person'
     });
+```
 
 
 ## Examples
