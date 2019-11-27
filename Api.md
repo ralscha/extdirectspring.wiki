@@ -2,22 +2,29 @@
 
 To configure the remoting providers on the client side the program needs a configuration object with all the accessible methods from the server. A call to **api.js** will return such a configuration:
 
+```html
     <script type="text/javascript" src="action/api.js"></script>
+```
 
 *action* must match the *url-pattern* value of the DispatcherSerlvet in web.xml. 
 
 The output of this call will be created on the fly. api.js returns the output on one line. If you need a more readable output for debugging change the call to **api-debug.js**:
 
+```html
     <script type="text/javascript" src="action/api-debug.js"></script>
+```
 
 
 After the api configuration import add the object to Ext.Direct with the addProvider method.
 
+```javascript
       //Ext JS 3
       Ext.Direct.addProvider(Ext.app.REMOTING_API);
-      
+```
+```javascript
       //Ext JS 4.x and Sencha Touch 2
       Ext.direct.Manager.addProvider(Ext.app.REMOTING_API); 
+```
 
      
 After this statement the remote methods are accessible from JavaScript.
@@ -25,18 +32,21 @@ After this statement the remote methods are accessible from JavaScript.
 If there are remoting and polling methods in the configuration it's possible to add the providers
 in one call.
 
+```javascript
       //Ext JS 3
       Ext.Direct.addProvider(Ext.app.REMOTING_API, {
         id : 'messageProvider',
         type : 'polling',
         url : Ext.app.POLLING_URLS.message
       });
-      
+```
+```javascript
       //Ext JS 4.x and Sencha Touch 2
       Ext.direct.Manager.addProvider(Ext.app.REMOTING_API, {
         type: 'polling',
         url: Ext.app.POLLING_URLS.message
       });
+```
 
 ### Parameters
 
@@ -66,34 +76,43 @@ Ext.app.REMOTING_API = {
 
 **Example**
 
+```html
     <script type="text/javascript" src="action/api.js?apiNs=RemoteNs&actionNs=MyApp&remotingApiVar=REMOTEAPI&pollingUrlsVar=POLLURLS"></script>
+```
 
 The example above will create a RemoteNs.REMOTEAPI variable:
 
+```javascript
     //Ext JS 3
     Ext.Direct.addProvider(RemoteNs.REMOTEAPI);
-    
+```
+```javascript
     //Ext JS 4.x and Sencha Touch 2 
-    Ext.direct.Manager.addProvider(RemoteNs.REMOTEAPI); 
+    Ext.direct.Manager.addProvider(RemoteNs.REMOTEAPI);
+```
 
 Actions are part of the MyApp namespace: 
 
-      MyApp.testAction.doEcho('test', function(result, e){...});  
+```javascript
+      MyApp.testAction.doEcho('test', function(result, e){...}); 
+``` 
 
 Polling URLs are part of the POLLURLS object:  
 
+```javascript
     //Ext JS 3
     Ext.Direct.addProvider({
       type: 'polling',
       url: RemoteNs.POLLURLS.message
     });
-    
+```
+```javascript
     //Ext JS 4.x and Sencha Touch 2 
     Ext.direct.Manager.addProvider({
       type: 'polling',
       url: RemoteNs.POLLURLS.message
     });
-
+```
 
 ### Group
 
@@ -105,6 +124,7 @@ There are two server methods available and we only want to call the first method
 
 The first thing to do is add an attribute *group* to the @ExtDirectMethod annotation. 
 
+```java
     @Component
     public class TestAction {
       @ExtDirectMethod(group = "group1")
@@ -117,29 +137,39 @@ The first thing to do is add an attribute *group* to the @ExtDirectMethod annota
         ...
       }
     }
+```
 
 A method can be part of more than one group. The group names have to be separated with a comma `@ExtDirectMethod(group = "group3,group4,group5")`
 
 On the first HTML page we add this script tag. The api.js will only import the configuration for the multiply method.
-    
+
+```html
     <script type="text/javascript" src="action/api.js?group=group1"></script>
+```
 
 And on the second page we use this script tag. That call will only import the doEcho method.
 
+```html
     <script type="text/javascript" src="action/api.js?group=group2"></script>
+```
 
 The query parameter *group* can request more than one group. The following example imports both methods into the code.
 
+```html
     <script type="text/javascript" src="action/api.js?group=group1,group2"></script>
+```
 
 *Since 1.3.1:*   
 The value of the query parameter can be an empty string. The following example returns every method that does not
 have a group attribute specified on the @ExtDirectMethod annotation or does have a group attribute with an empty value `group=""`
 
+```html
     <script type="text/javascript" src="action/api.js?group="></script>
+```
 or without the equals sign (=)
-
+```html
     <script type="text/javascript" src="action/api.js?group"></script>
+```
     
 
 ### Caching (since 1.2.1)
@@ -152,8 +182,10 @@ When the request to api.js is fingerprinted the library adds the following http 
 
 These headers should force the client to cache the response. 
 A fingerprinted request looks like this:
-     
+
+```html
       <script type="text/javascript" src="action/api-1.0.js"></script>
+```
 
 After the word 'api' a hyphen and after that any character follows.  
 More Examples: api-a.js, api-1.1.1.js, api-ac12e5f914.js, api-20120808101545.js
