@@ -7,6 +7,7 @@ If omitted the name of the method will be used as the event name. If a polling m
 they have to be annotated with `@RequestParam`. The *value* attribute must match the name of the request parameter 
 and is optional if the code is compiled with debug informations. If there is no value attribute Spring tries to read the name of the parameter from the debug informations.
 
+```java
     @Service
     public class Poll {
     
@@ -29,17 +30,20 @@ and is optional if the code is compiled with debug informations. If there is no 
       public int handleMessage4(@RequestParam(required = false) Integer id) {
         ...
       }
+```
 
 The annotation [@RequestParam](http://static.springsource.org/spring/docs/3.2.x/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) works the same way as in Spring MVC. The parameter *id* from handleMessage2 is mandatory and an exception will be thrown if it's missing in the request. In handleMessage3 the parameter is optional and will be set to 1 if it's missing. In handleMessage4 the parameter is optional too, but will be set to null if it's missing. 
 
 The signature of a polling method can also contain server object parameters (see also [[Simple method]]).
 
+```java
     @ExtDirectMethod(value = ExtDirectMethodType.POLL)
     public String message5(HttpServletResponse response, HttpServletRequest request,
                            HttpSession session, Locale locale, 
                            @RequestParam(value = "id") int id) {
         ...
     }
+```
 
 The parameters may appear in any order and the name of the parameter is irrelevant. 
 
@@ -48,6 +52,7 @@ The parameters may appear in any order and the name of the parameter is irreleva
 
 In JavaScript you have the option of configuring a polling provider either directly via new or with a config object.
 
+```javascript
       var pollProvider = new Ext.direct.PollingProvider({
         type:'polling',
         url: Ext.app.POLLING_URLS.message1
@@ -76,9 +81,11 @@ In JavaScript you have the option of configuring a polling provider either direc
           id: 1
         }
       });
+```
 
 *baseParams* specifies an object containing properties which are sent as parameters with every polling request.
 
+```javascript
       //Ext JS 3.x 
       Ext.Direct.addProvider({
         id: 'myPollingProvider',
@@ -93,7 +100,8 @@ In JavaScript you have the option of configuring a polling provider either direc
         type: 'polling',
         url: Ext.app.POLLING_URLS.message3,
         interval : 9000
-      });  
+      });
+```
 
 *interval* specifies how often the server method will be called. The configuration above will call handleMessage3 every 9 seconds (9000 milliseconds). 
 If the *interval* property is omitted it defaults to 3000 (3 seconds). Polling starts immediately after the call to addProvider(). 
@@ -105,6 +113,7 @@ returns the PollingProvider instance.
 #### Ext JS 3
 Every time JavaScript polls the server method it creates an event containing the result. With **Ext.Direct.on** a listener can be registered on these events and do something with the result.
 
+```javascript
     Ext.Direct.on({
       message1: function(e) {
         if (true === e.status) {
@@ -121,10 +130,12 @@ Every time JavaScript polls the server method it creates an event containing the
           ...
         },
     });
+```
 
 #### Ext JS 4.x and Sencha Touch 2
 With these two libraries add the listener directly to the PollingProvers *data* event. Either adding the listener direct in the config object or at a later time with addListener.
 
+```javascript
     Ext.direct.Manager.addProvider({
       type: 'polling',
       url: Ext.app.POLLING_URLS.message3,
@@ -144,7 +155,7 @@ With these two libraries add the listener directly to the PollingProvers *data* 
     });
     
     pollProvider.addListener('data', callback, scope);
-
+```
 
 The event e contains these properties
 
