@@ -4,10 +4,12 @@ ExtDirectSpring supports different kind of read requests from a DirectStore. Req
 
 A method that handles a simple read request from a DirectStore looks like this
 
+```java
       @ExtDirectMethod(ExtDirectMethodType.STORE_READ)
       public List<Person> loadAllPersons() {
          ...
       }
+```
 
 A simple read method is annotated with `@ExtDirectMethod(ExtDirectMethodType.STORE_READ)` and returns a 
 collection of any object (may also return null).
@@ -15,20 +17,24 @@ collection of any object (may also return null).
 To support filtering, sorting and/or paging the method needs an additional parameter 
 of type [ExtDirectStoreReadRequest](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) that contains all the necessary informations. For this parameter the name does not matter.
 
+```java
       @ExtDirectMethod(ExtDirectMethodType.STORE_READ)
       public List<Person> loadAllPersons(ExtDirectStoreReadRequest request) {
         ...
       }
+```
 
 
 If the client needs to support paging the method has to return an instance of the 
 class [ExtDirectStoreResult](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreResult.html). This class wraps the collection and the total number of available rows.
 
+```java
       @ExtDirectMethod(ExtDirectMethodType.STORE_READ)
       public ExtDirectStoreResult<Person> loadAllPersons(ExtDirectStoreReadRequest request) {
         ...
         return new ExtDirectStoreResult<Person>(totalSize, persons);
       }
+```
 
 
 [ExtDirectStoreReadRequest](http://rasc.ch/eds/apidocs/ch/ralscha/extdirectspring/bean/ExtDirectStoreReadRequest.html) contains these properties
@@ -122,6 +128,7 @@ Don't set the **restful** property to true. ExtDirect does not work with restful
 
 A store with paging support 
 
+```javascript
       var directStoreWithPaging = new Ext.data.DirectStore( {
         id: 'myStore',
         paramsAsHash: true,
@@ -131,6 +138,7 @@ A store with paging support
         directFn: personAction.loadAllPersons,
         fields: ['id', 'firstName', 'lastName']
       });
+```
 
 There is an additional property *totalProperty* which specifies the name of a field in the response that provides 
 the total number of available rows. The name of this property corresponds with the names of the 
@@ -142,18 +150,21 @@ to true. If this property is true the store will load all data immediately. Inst
 or set it to false and manually call the load method with the desired *start* and *limit* parameters. 
 This is only necessary for the first call, subsequent calls will be handled by the paging GridPanel.
 
+```javascript
       Ext.StoreMgr.get('myStore').load( {
         params: {
           start: 0,
           limit: 20
         }
       });
+```
 
 ## Client Ext JS 4.x and Sencha Touch 2.x
 
 A DirectStore can be created like this. The configuration usually consists of a Model and a Store object. 
 It's possible to omit the Model object and put everything into the Store configuration.
 
+```javascript
     Ext.define('MyModel', {
       extend: 'Ext.data.Model',
       fields: [ 'id', 'firstName', 'lastName' ]
@@ -192,6 +203,7 @@ It's possible to omit the Model object and put everything into the Store configu
         directFn: personAction.loadAllPersons
       }
     });
+```
     
 
 My preferred solution is putting the proxy configuration into the model. This way it's possible to use the model class independently of a store and methods like save() and destroy() are working.
@@ -200,6 +212,7 @@ A store supports auto loading and remote sorting. The following configuration wi
 after creation. Sorting will happen on the server and the data is initially sorted by *lastName* and
 *firstName*.
 
+```javascript
     var store = Ext.create('Ext.data.Store', {
       model: 'MyModel',
       autoLoad: true,
@@ -212,6 +225,7 @@ after creation. Sorting will happen on the server and the data is initially sort
         direction: 'DESC'
       } ]
     });
+```
 
 **Be aware** that even the above examples do not specify any paging the client sends paging information. 
 The default values are page=1, start=0 and limit=25 and the ExtDirectStoreReadRequest object contains this values.
@@ -219,17 +233,20 @@ If paging is not supported the server method can simply ignore these values.
 
 The default paging size of 25 can be overridden with pageSize. The following configuration sets the size to 50 rows. 
 
+```javascript
     var store = Ext.create('Ext.data.Store', {
     	model: 'MyModel',
     	pageSize: 50,
     	remoteSort: true,
     	autoLoad: true
     });
+```
 
 To support paging it's mandatory to specify the root property of the proxy reader.
 With ExtDirectSpring this is always `reader: { root: 'records'}` and the server method
 has to return a ExtDirectStoreResult instance.
 
+```javascript
     Ext.define('MyModel', {
       extend: 'Ext.data.Model',
       fields: [ 'id', 'firstName', 'lastName' ],
@@ -241,6 +258,7 @@ has to return a ExtDirectStoreResult instance.
         }
       }  
     });
+```
 
 It's possibly to always specify `reader: { root: 'records'}` even when the server method returns
 a simple collection and not a ExtDirectStoreResult. Ext JS is able to handle both responses.
@@ -249,12 +267,14 @@ This way the same model can be used in a paging and a non-paging grid.
 Infinite scrolling is a new feature in Ext JS 4.x and is also supported. It only needs an additional
 property `buffered: true` in the store configuration.
 
+```javascript
     var store = Ext.create('Ext.data.Store', {
       pageSize: 200,
       autoLoad: true,
       model: 'MyModel',
       remoteSort: true,
       buffered: true
+```
 
 Because infinite scrolling loads the data in pages the server method needs to support paging and
 returns ExtDirectStoreResult. Also the root property of the proxy reader has to be 'records'.
