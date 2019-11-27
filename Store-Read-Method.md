@@ -110,12 +110,14 @@ DateFilter and NumericFilter contain an additional property (*comparison*) that 
 
 A DirectStore without paging can be build like this.
 
+```javascript
       var simpleStore = new Ext.data.DirectStore( {
         paramsAsHash: true,
         root: 'records',
         directFn: personAction.loadAllPersons,
         fields: ['id', 'firstName', 'lastName']
       });
+```
 
 The property *paramsAsHash* must be set to true. root property is always 'records'. 
 *directFn* specifies the server method to call for reading the data. 
