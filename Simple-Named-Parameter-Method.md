@@ -67,7 +67,3 @@ Calling the server method is similar to calling simple methods. Instead of addin
     namedService.showDetails(values, callbackFunction, this);
 ```
 
-## Examples
-
-- https://demo.rasc.ch/eds/extjs42/named-arguments.html
-- https://demo.rasc.ch/eds/extjs5/named-arguments.html

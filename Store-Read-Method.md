@@ -281,28 +281,6 @@ property `buffered: true` in the store configuration.
 Because infinite scrolling loads the data in pages the server method needs to support paging and
 returns ExtDirectStoreResult. Also the root property of the proxy reader has to be 'records'.
 
-## Examples
 
-- https://demo.rasc.ch/eds/extjs3/grid.html
-- https://demo.rasc.ch/eds/extjs3/combobox.html
-- https://demo.rasc.ch/eds/extjs3/rowexpander.html
-- https://demo.rasc.ch/eds/extjs3/pie.html
-- https://demo.rasc.ch/eds/extjs3/gridfilter.html
-- https://demo.rasc.ch/eds/extjs42/gridfilter.html
-- https://demo.rasc.ch/eds/extjs42/infinite.html
-- https://demo.rasc.ch/eds/extjs42/combobox.html
-- https://demo.rasc.ch/eds/extjs42/rowedit.html
-- https://demo.rasc.ch/eds/extjs42/roweditpaging.html
-- https://demo.rasc.ch/eds/extjs42/grouping.html
-- https://demo.rasc.ch/eds/extjs42/area.html
-- https://demo.rasc.ch/eds/extjs42/grid.html
-- https://demo.rasc.ch/eds/extjs5/gridfilter.html
-- https://demo.rasc.ch/eds/extjs5/infinite.html
-- https://demo.rasc.ch/eds/extjs5/combobox.html
-- https://demo.rasc.ch/eds/extjs5/rowedit.html
-- https://demo.rasc.ch/eds/extjs5/roweditpaging.html
-- https://demo.rasc.ch/eds/extjs5/grouping.html
-- https://demo.rasc.ch/eds/extjs5/area.html
-- https://demo.rasc.ch/eds/extjs5/grid.html
 
   

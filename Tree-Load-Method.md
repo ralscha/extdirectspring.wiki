@@ -83,8 +83,3 @@ has to match the name of the parameter on the server side.
         //...
       });
 
-## Examples
-
-- https://demo.rasc.ch/eds/extjs3/tree.html
-- https://demo.rasc.ch/eds/extjs42/tree.html
-- https://demo.rasc.ch/eds/extjs5/tree.html

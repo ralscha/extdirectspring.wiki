@@ -164,11 +164,3 @@ The event e contains these properties
 - **status** - *true* if call was successful or *false* something went wrong
 - **type** - *'event'* or *'exception'* if there was an error
 
-## Examples
-
-- https://demo.rasc.ch/eds/extjs3/direct.html
-- https://demo.rasc.ch/eds/extjs3/dynamic.html
-- https://demo.rasc.ch/eds/extjs42/direct.html
-- https://demo.rasc.ch/eds/extjs42/live.html
-- https://demo.rasc.ch/eds/extjs5/direct.html
-- https://demo.rasc.ch/eds/extjs5/live.html

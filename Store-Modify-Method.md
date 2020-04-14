@@ -216,10 +216,3 @@ but the prefered solution is to create a model class with a proxy configuration.
 ```
 
 
-## Examples
-
-- https://demo.rasc.ch/eds/extjs3/grid.html
-- https://demo.rasc.ch/eds/extjs42/rowedit.html
-- https://demo.rasc.ch/eds/extjs42/roweditpaging.html
-- https://demo.rasc.ch/eds/extjs5/rowedit.html
-- https://demo.rasc.ch/eds/extjs5/roweditpaging.html

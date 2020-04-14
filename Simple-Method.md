@@ -110,9 +110,3 @@ A program can simply listen to those events by adding listeners to the Ext.direc
         //do something here
       });	
 
-## Examples
-
-- https://demo.rasc.ch/eds/extjs3/simple.html
-- https://demo.rasc.ch/eds/extjs3/direct.html
-- https://demo.rasc.ch/eds/extjs5/direct.html
-- https://demo.rasc.ch/eds/extjs42/direct.html
