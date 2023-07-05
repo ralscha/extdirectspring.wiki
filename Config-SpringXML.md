@@ -1,6 +1,7 @@
 ExtDirectSpring has to be embedded in a Spring MVC application. 
 Spring MVC needs a dispatcher servlet, which is specified in web.xml
 
+```xml
     <servlet>
       <servlet-name>action</servlet-name>
       <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
@@ -11,10 +12,12 @@ Spring MVC needs a dispatcher servlet, which is specified in web.xml
       <servlet-name>action</servlet-name>
       <url-pattern>/action/*</url-pattern>
     </servlet-mapping>
+```
 
 With this configuration the corresponding Spring context file must be located in the same directory as web.xml and the name is action-servlet.xml. Another possibility is to specify the name and location of the file with the *contextConfigLocation* 
 init parameter.
 
+```xml
     <servlet>
       <servlet-name>controller</servlet-name>
       <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
@@ -24,6 +27,7 @@ init parameter.
       </init-param>
       <load-on-startup>1</load-on-startup>
     </servlet>
+```
 
 Either way the Spring context file should look like this.
 
