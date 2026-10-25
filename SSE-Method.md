@@ -99,7 +99,7 @@ response.setHeader("Access-Control-Allow-Origin", "*");
 And the server has to send 2 KB of some data as the first message. One way to do that is sending a comment message
 with 2048 spaces. 
  
-For an example see the sse method of the [Poll](https://github.com/ralscha/extdirectspring-demo/blob/master/src/main/java/ch/rasc/extdirectspring/demo/Poll.java) class from the [extdirectspring-demo](https://github.com/ralscha/extdirectspring-demo) project.
+For an example see the sse method of the [Poll](https://github.com/ralscha/extdirectspring-demo/blob/main/src/main/java/ch/rasc/extdirectspring/demo/Poll.java) class from the [extdirectspring-demo](https://github.com/ralscha/extdirectspring-demo) project.
 
 
 ## More informations

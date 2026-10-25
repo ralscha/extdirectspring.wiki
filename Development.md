@@ -2,12 +2,12 @@
 
 [[BranchStrategy.png]]
 
-#### master
+#### main
 Contains the source for the latest released version.
 
 
 #### next
-This branch contains the latest changes. If a feature is small the development could happen directly on this branch but a topic branch is the preferred way for new features. When everything is stable and we release a new version this branch will be merged with `master`.
+This branch contains the latest changes. If a feature is small the development could happen directly on this branch but a topic branch is the preferred way for new features. When everything is stable and we release a new version this branch will be merged with `main`.
 SNAPSHOT builds take the source code from this branch.
 
 
